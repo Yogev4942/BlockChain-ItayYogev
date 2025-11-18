@@ -18,6 +18,15 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="files\CryptoUtils.cpp" />
+    <ClCompile Include="files\Source.cpp" />
+    <ClCompile Include="files\Wallet.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="files\CryptoUtils.h" />
+    <ClInclude Include="files\Wallet.h" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
@@ -126,12 +135,6 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClInclude Include="Wallet.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="Wallet.cpp" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
