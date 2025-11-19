@@ -26,6 +26,7 @@
   <ItemGroup>
     <ClInclude Include="files\CryptoUtils.h" />
     <ClInclude Include="files\Wallet.h" />
+    <ClInclude Include="Transaction.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
