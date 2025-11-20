@@ -22,10 +22,13 @@
     <ClCompile Include="files\CryptoUtils.cpp" />
     <ClCompile Include="files\Source.cpp" />
     <ClCompile Include="files\Wallet.cpp" />
+    <ClCompile Include="SerializationUtils.cpp" />
+    <ClCompile Include="Transaction.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="files\CryptoUtils.h" />
     <ClInclude Include="files\Wallet.h" />
+    <ClInclude Include="SerializationUtils.h" />
     <ClInclude Include="Transaction.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

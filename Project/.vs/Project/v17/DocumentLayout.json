@@ -3,16 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\files\\CryptoUtils.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:files\\CryptoUtils.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{B3EC8380-AE9E-4D25-B3A1-B7118475BBAF}|Project.vcxproj|C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\Transaction.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{B3EC8380-AE9E-4D25-B3A1-B7118475BBAF}|Project.vcxproj|solutionrelative:Transaction.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\files\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:files\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{B3EC8380-AE9E-4D25-B3A1-B7118475BBAF}|Project.vcxproj|C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\Transaction.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{B3EC8380-AE9E-4D25-B3A1-B7118475BBAF}|Project.vcxproj|solutionrelative:Transaction.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\files\\Wallet.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:files\\Wallet.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{B3EC8380-AE9E-4D25-B3A1-B7118475BBAF}|Project.vcxproj|C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\files\\Wallet.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{B3EC8380-AE9E-4D25-B3A1-B7118475BBAF}|Project.vcxproj|solutionrelative:files\\Wallet.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3EC8380-AE9E-4D25-B3A1-B7118475BBAF}|Project.vcxproj|C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\files\\Wallet.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{B3EC8380-AE9E-4D25-B3A1-B7118475BBAF}|Project.vcxproj|solutionrelative:files\\Wallet.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3EC8380-AE9E-4D25-B3A1-B7118475BBAF}|Project.vcxproj|C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\files\\CryptoUtils.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{B3EC8380-AE9E-4D25-B3A1-B7118475BBAF}|Project.vcxproj|solutionrelative:files\\CryptoUtils.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3EC8380-AE9E-4D25-B3A1-B7118475BBAF}|Project.vcxproj|C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\files\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{B3EC8380-AE9E-4D25-B3A1-B7118475BBAF}|Project.vcxproj|solutionrelative:files\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -27,6 +39,45 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "Transaction.cpp",
+              "DocumentMoniker": "C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\Transaction.cpp",
+              "RelativeDocumentMoniker": "Transaction.cpp",
+              "ToolTip": "C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\Transaction.cpp",
+              "RelativeToolTip": "Transaction.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-11-19T17:11:36.844Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Wallet.h",
+              "DocumentMoniker": "C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\files\\Wallet.h",
+              "RelativeDocumentMoniker": "files\\Wallet.h",
+              "ToolTip": "C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\files\\Wallet.h",
+              "RelativeToolTip": "files\\Wallet.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-11-19T16:54:03.207Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Transaction.h",
+              "DocumentMoniker": "C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\Transaction.h",
+              "RelativeDocumentMoniker": "Transaction.h",
+              "ToolTip": "C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\Transaction.h",
+              "RelativeToolTip": "Transaction.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-11-19T16:51:48.895Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "CryptoUtils.h",
               "DocumentMoniker": "C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\files\\CryptoUtils.h",
               "RelativeDocumentMoniker": "files\\CryptoUtils.h",
@@ -39,7 +90,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "Source.cpp",
               "DocumentMoniker": "C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\files\\Source.cpp",
               "RelativeDocumentMoniker": "files\\Source.cpp",
@@ -51,7 +102,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Wallet.cpp",
               "DocumentMoniker": "C:\\Users\\Cyber_User\\Desktop\\blockchain-itayyogev1006\\Project\\files\\Wallet.cpp",
               "RelativeDocumentMoniker": "files\\Wallet.cpp",
@@ -59,7 +110,8 @@
               "RelativeToolTip": "files\\Wallet.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-11-18T17:32:03.41Z"
+              "WhenOpened": "2025-11-18T17:32:03.41Z",
+              "EditorCaption": ""
             }
           ]
         },
