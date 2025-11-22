@@ -38,12 +38,15 @@ std::vector<uint8_t> Transaction::serialize() const
 
 std::string Transaction::hashTransaction() const 
 {
-    std::vector<uint8_t> data = serialize();
+    //using the serialize func to serialize the Transaction
+    std::vector<uint8_t> data = serialize(); 
 
-    unsigned char hash[SHA256_DIGEST_LENGTH];
-    SHA256(data.data(), data.size(), hash);
+    unsigned char hash[SHA256_DIGEST_LENGTH]; 
+    //use SHA256 on Transaction
+    SHA256(data.data(), data.size(), hash); 
 
-    std::stringstream ss;
+    std::stringstream ss;     
+    // convert hash bytes -> hex string
     for (int i = 0; i < SHA256_DIGEST_LENGTH; i++)
         ss << std::hex << std::setw(2) << std::setfill('0') << (int)hash[i];
 
