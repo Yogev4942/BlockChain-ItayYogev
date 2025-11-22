@@ -25,6 +25,6 @@ public:
 		uint64_t timestamp,
 		const std::string& signature);
 	std::vector<uint8_t> serialize() const;
-	std::string hasTransaction() const;
+	std::string hashTransaction() const;
 	bool verifySignature() const;
 };

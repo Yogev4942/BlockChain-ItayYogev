@@ -1,5 +1,9 @@
 #include "Transaction.h"
 #include "SerializationUtils.h"
+#include <openssl/sha.h>
+#include <sstream>
+#include <iomanip>
+
 
 Transaction::Transaction(const std::string& sender,
     const std::string& receiver,
@@ -11,17 +15,18 @@ Transaction::Transaction(const std::string& sender,
     _amount(amount),
     _signature(signature),
     _timestamp(timestamp),
-    _transactionHash("") 
+    _transactionId("") 
 {
 }
 
-
+//Serialize the Transaction Object into binary
 std::vector<uint8_t> Transaction::serialize() const
 {
     std::vector<uint8_t> out;
     SerializationUtils helper;
 
     //serializing all fields into binary
+    // senderadd,recieveradd,amount,timestamp,signature
     helper.appendString(out, _senderAddress);
     helper.appendString(out, _receiverAddress);
     helper.appendBytes(out, &_amount, sizeof(_amount));
@@ -29,4 +34,23 @@ std::vector<uint8_t> Transaction::serialize() const
     helper.appendString(out, _signature);
 
     return out;
+}
+
+std::string Transaction::hashTransaction() const 
+{
+    std::vector<uint8_t> data = serialize();
+
+    unsigned char hash[SHA256_DIGEST_LENGTH];
+    SHA256(data.data(), data.size(), hash);
+
+    std::stringstream ss;
+    for (int i = 0; i < SHA256_DIGEST_LENGTH; i++)
+        ss << std::hex << std::setw(2) << std::setfill('0') << (int)hash[i];
+
+    return ss.str();
+}
+
+bool Transaction::verifySignature() const
+{
+
 }
