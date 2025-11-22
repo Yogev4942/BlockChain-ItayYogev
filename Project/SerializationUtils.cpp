@@ -8,7 +8,7 @@ void SerializationUtils::appendBytes(std::vector<uint8_t>& buf, const void* data
 
 void SerializationUtils::appendString(std::vector<uint8_t>& buf, const std::string& s)
 {
-    uint32_t len = s.size();
+    uint64_t len = s.size();
     appendBytes(buf, &len, sizeof(len));
     appendBytes(buf, s.data(), len);
 }

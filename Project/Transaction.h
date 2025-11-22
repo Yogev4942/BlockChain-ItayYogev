@@ -13,7 +13,7 @@ class Transaction
 private:
 	std::string _senderAddress;
 	std::string _receiverAddress;
-	unsigned int _amount;
+	double _amount;
 	uint64_t _timestamp;
 	std::string _signature; 
 	std::string _transactionId;     
@@ -27,4 +27,5 @@ public:
 	std::vector<uint8_t> serialize() const;
 	std::string hashTransaction() const;
 	bool verifySignature() const;
+	void computeId();
 };

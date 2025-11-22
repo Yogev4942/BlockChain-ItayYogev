@@ -1,4 +1,5 @@
 #include "Transaction.h"
+#include "CryptoUtils.h"
 #include "SerializationUtils.h"
 #include <openssl/sha.h>
 #include <sstream>
@@ -55,5 +56,20 @@ std::string Transaction::hashTransaction() const
 
 bool Transaction::verifySignature() const
 {
+    // Convert serialized bytes to a string
+    std::vector<uint8_t> serialized = serialize();
+    std::string data(serialized.begin(), serialized.end());
 
+    // Use the *public key* to verify signature
+    return CryptoUtils::verifySignature(
+        _senderAddress,   // your public key
+        data,             // serialized transaction data
+        _signature        // stored signature
+    );
+
+}
+
+void Transaction::computeId()
+{
+    _transactionId = hashTransaction();
 }
