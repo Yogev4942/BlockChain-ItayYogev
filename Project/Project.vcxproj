@@ -21,6 +21,7 @@
   <ItemGroup>
     <ClCompile Include="CryptoUtils.cpp" />
     <ClCompile Include="SerializationUtils.cpp" />
+    <ClCompile Include="Source.cpp" />
     <ClCompile Include="Transaction.cpp" />
     <ClCompile Include="Wallet.cpp" />
   </ItemGroup>
@@ -121,7 +122,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Program Files\OpenSSL-Win64\lib</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>C:\Program Files\OpenSSL-Win64\lib\VC\x64\MDd</AdditionalLibraryDirectories>
       <AdditionalDependencies>libssl.lib;libcrypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
