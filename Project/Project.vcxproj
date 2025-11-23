@@ -26,6 +26,7 @@
     <ClCompile Include="Wallet.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Block.h" />
     <ClInclude Include="CryptoUtils.h" />
     <ClInclude Include="SerializationUtils.h" />
     <ClInclude Include="Transaction.h" />
