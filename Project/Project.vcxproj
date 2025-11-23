@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Block.cpp" />
     <ClCompile Include="CryptoUtils.cpp" />
     <ClCompile Include="SerializationUtils.cpp" />
     <ClCompile Include="Source.cpp" />

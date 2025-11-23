@@ -18,6 +18,7 @@ Transaction::Transaction(const std::string& sender,
     _timestamp(timestamp),
     _transactionId("") 
 {
+    computeId();
 }
 
 //Serialize the Transaction Object into binary

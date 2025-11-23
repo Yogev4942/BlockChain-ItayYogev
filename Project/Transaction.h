@@ -28,4 +28,5 @@ public:
 	std::string hashTransaction() const;
 	bool verifySignature() const;
 	void computeId();
+	const std::string& getTransactionId() const { return this->_transactionId; }
 };
