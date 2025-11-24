@@ -28,4 +28,12 @@ public:
 	std::string hashTransaction() const;
 	bool verifySignature() const;
 	void computeId();
+	
+	//getters
+	std::string getSenderAddress();
+	std::string getReceiverAddress();
+	uint64_t getTimestamp();
+	std::string getSignature();
+	std::string getTransactionId();
+	double getAmount();
 };

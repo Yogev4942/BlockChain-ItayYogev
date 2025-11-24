@@ -1,7 +1,7 @@
 #include "Transaction.h"
 #include "CryptoUtils.h"
 #include "SerializationUtils.h"
-#include <openssl/sha.h>
+#include "picosha2.h"
 #include <sstream>
 #include <iomanip>
 
@@ -37,21 +37,18 @@ std::vector<uint8_t> Transaction::serialize() const
     return out;
 }
 
-std::string Transaction::hashTransaction() const 
+std::string Transaction::hashTransaction() const
 {
-    //using the serialize func to serialize the Transaction
-    std::vector<uint8_t> data = serialize(); 
+    // serialize to bytes
+    std::vector<uint8_t> data = serialize();
 
-    unsigned char hash[SHA256_DIGEST_LENGTH]; 
-    //use SHA256 on Transaction
-    SHA256(data.data(), data.size(), hash); 
+    // convert bytes to std::string (binary data)
+    std::string bin(data.begin(), data.end());
 
-    std::stringstream ss;     
-    // convert hash bytes -> hex string
-    for (int i = 0; i < SHA256_DIGEST_LENGTH; i++)
-        ss << std::hex << std::setw(2) << std::setfill('0') << (int)hash[i];
+    // use picosha2 to compute SHA-256 hex string
+    std::string hex = picosha2::hash256_hex_string(bin);
 
-    return ss.str();
+    return hex;
 }
 
 bool Transaction::verifySignature() const
@@ -72,4 +69,38 @@ bool Transaction::verifySignature() const
 void Transaction::computeId()
 {
     _transactionId = hashTransaction();
+}
+
+
+
+
+//geters
+std::string Transaction::getTransactionId()
+{
+    return this->_transactionId;
+}
+
+std::string Transaction::getSenderAddress()
+{
+    return this->_senderAddress;
+}
+
+std::string Transaction::getReceiverAddress()
+{
+    return this->_receiverAddress;
+}
+
+uint64_t Transaction::getTimestamp()
+{
+    return this->_timestamp;
+}
+
+std::string Transaction::getSignature()
+{
+    return this->_signature;
+}
+
+double Transaction::getAmount()
+{
+    return this->_amount;
 }
