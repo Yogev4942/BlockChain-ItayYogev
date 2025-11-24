@@ -28,6 +28,7 @@ public:
 	std::string hashTransaction() const;
 	bool verifySignature() const;
 	void computeId();
+<<<<<<< HEAD
 	
 	//getters
 	std::string getSenderAddress();
@@ -36,4 +37,7 @@ public:
 	std::string getSignature();
 	std::string getTransactionId();
 	double getAmount();
+=======
+	const std::string& getTransactionId() const { return this->_transactionId; }
+>>>>>>> 354dec1de8a4ae84b4cdc112e1805a729f2a4c0a
 };
