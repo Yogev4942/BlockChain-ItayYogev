@@ -1,46 +1,41 @@
 #include "Wallet.h"
-#include "CryptoUtils.h"
+#include "CryptoUtils.h" // your provided file: generateKeyPair(), signData(), verifySignature() etc.
+#include "AESUtils.h"
+#include "Storage.h"
 #include <iostream>
 
-Wallet::Wallet() {
-    auto keys = CryptoUtils::generateKeyPair();
-    privateKey = keys.first;
-    publicKey = keys.second;
-    address = publicKey;
+bool Wallet::createNewKeys() {
+    // CryptoUtils::generateKeyPair returns pair<privBase64,pubBase64>
+    auto p = CryptoUtils::generateKeyPair();
+    m_privBase64 = p.first;
+    m_pubBase64 = p.second;
+    return true;
 }
-
-void Wallet::lock() {
-    isLocked = true;
+std::string Wallet::getPublicKey() const { return m_pubBase64; }
+std::string Wallet::getPrivateKey() const { return m_privBase64; }
+std::string Wallet::signMessage(const std::string& data) const {
+    if (m_privBase64.empty()) return "";
+    return CryptoUtils::signData(m_privBase64, data);
 }
-
-bool Wallet::unlock(const std::string& passphrase) {
-    /// Placeholder passphrase logic
-    if (passphrase == "1234") {
-        isLocked = false;
-        return true;
-    }
-    return false;
+void Wallet::setKeys(const std::string& privBase64, const std::string& pubBase64) {
+    m_privBase64 = privBase64; m_pubBase64 = pubBase64;
 }
-
-std::string Wallet::getPublicKey() const {
-    return publicKey;
+bool Wallet::saveToStorage(const std::string& dbPath, const std::string& name, const std::string& passphrase) {
+    Storage st(dbPath);
+    if (!st.init()) return false;
+    std::string salt_b64, iv_b64;
+    std::string enc_priv_b64 = encryptBase64(m_privBase64, passphrase, salt_b64, iv_b64);
+    int outId = 0;
+    return st.saveWallet(name, m_pubBase64, enc_priv_b64, salt_b64, iv_b64, outId);
 }
-
-std::string Wallet::getAddress() const {
-    return address;
-}
-
-std::string Wallet::getPrivateKey() const {
-    if (isLocked)
-        return "[LOCKED]";
-    return privateKey;
-}
-
-std::string Wallet::signMessage(const std::string& msg) const {
-    if (isLocked) return "[WALLET_LOCKED]";
-    return CryptoUtils::signData(privateKey, msg);
-}
-
-bool Wallet::verifyMessage(const std::string& msg, const std::string& signature) const {
-    return CryptoUtils::verifySignature(publicKey, msg, signature);
+bool Wallet::loadFromStorage(const std::string& dbPath, const std::string& name, const std::string& passphrase) {
+    Storage st(dbPath);
+    if (!st.init()) return false;
+    StoredWallet w;
+    if (!st.loadWalletByName(name, w)) return false;
+    std::string priv = decryptBase64(w.enc_priv_b64, passphrase, w.salt_b64, w.iv_b64);
+    if (priv.empty()) return false;
+    m_privBase64 = priv;
+    m_pubBase64 = w.pubkey_base64;
+    return true;
 }

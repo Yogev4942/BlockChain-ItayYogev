@@ -1,10 +1,10 @@
 #pragma once
 #include <vector>
 #include <string>
+#include <cstdint>
 
-class SerializationUtils 
-{
+class SerializationUtils {
 public:
-	static void appendBytes(std::vector<uint8_t>& buf, const void* data, size_t size);
-	static void appendString(std::vector<uint8_t>& buf, const std::string& s);
+    void appendString(std::vector<uint8_t>& out, const std::string& s);
+    void appendBytes(std::vector<uint8_t>& out, const void* data, size_t len);
 };

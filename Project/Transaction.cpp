@@ -1,107 +1,49 @@
 #include "Transaction.h"
-#include "CryptoUtils.h"
 #include "SerializationUtils.h"
 #include "picosha2.h"
-#include <sstream>
-#include <iomanip>
+#include "CryptoUtils.h" // uses your existing CryptoUtils interface
+#include <string>
 
-
-Transaction::Transaction(const std::string& sender,
-    const std::string& receiver,
+Transaction::Transaction(const std::string& senderPubKey,
+    const std::string& receiverPubKey,
     double amount,
     uint64_t timestamp,
     const std::string& signature)
-    : _senderAddress(sender),
-    _receiverAddress(receiver),
-    _amount(amount),
-    _signature(signature),
-    _timestamp(timestamp),
-    _transactionId("") 
-{
-    computeId();
-}
+    : _senderPublicKey(senderPubKey), _receiverPublicKey(receiverPubKey),
+    _amount(amount), _signature(signature), _timestamp(timestamp), _transactionId("") {}
 
-//Serialize the Transaction Object into binary
-std::vector<uint8_t> Transaction::serialize() const
-{
-    std::vector<uint8_t> out;
+std::vector<uint8_t> Transaction::serialize() const {
     SerializationUtils helper;
-
-    //serializing all fields into binary
-    // senderadd,recieveradd,amount,timestamp,signature
-    helper.appendString(out, _senderAddress);
-    helper.appendString(out, _receiverAddress);
+    std::vector<uint8_t> out;
+    helper.appendString(out, _senderPublicKey);
+    helper.appendString(out, _receiverPublicKey);
     helper.appendBytes(out, &_amount, sizeof(_amount));
     helper.appendBytes(out, &_timestamp, sizeof(_timestamp));
     helper.appendString(out, _signature);
-
+    return out;
+}
+std::vector<uint8_t> Transaction::serializeWithoutSignature() const {
+    SerializationUtils helper;
+    std::vector<uint8_t> out;
+    helper.appendString(out, _senderPublicKey);
+    helper.appendString(out, _receiverPublicKey);
+    helper.appendBytes(out, &_amount, sizeof(_amount));
+    helper.appendBytes(out, &_timestamp, sizeof(_timestamp));
     return out;
 }
 
-std::string Transaction::hashTransaction() const
-{
-    // serialize to bytes
-    std::vector<uint8_t> data = serialize();
-
-    // convert bytes to std::string (binary data)
+std::string Transaction::hashTransaction() const {
+    auto data = serializeWithoutSignature();
     std::string bin(data.begin(), data.end());
-
-    // use picosha2 to compute SHA-256 hex string
-    std::string hex = picosha2::hash256_hex_string(bin);
-
-    return hex;
+    return picosha2::hash256_hex_string(bin);
 }
 
-bool Transaction::verifySignature() const
-{
-    // Convert serialized bytes to a string
-    std::vector<uint8_t> serialized = serialize();
-    std::string data(serialized.begin(), serialized.end());
+void Transaction::computeId() { _transactionId = hashTransaction(); }
+void Transaction::setSignature(const std::string& s) { _signature = s; }
 
-    // Use the *public key* to verify signature
-    return CryptoUtils::verifySignature(
-        _senderAddress,   // your public key
-        data,             // serialized transaction data
-        _signature        // stored signature
-    );
-
-}
-
-void Transaction::computeId()
-{
-    _transactionId = hashTransaction();
-}
-
-
-
-
-//geters
-std::string Transaction::getTransactionId()
-{
-    return this->_transactionId;
-}
-
-std::string Transaction::getSenderAddress()
-{
-    return this->_senderAddress;
-}
-
-std::string Transaction::getReceiverAddress()
-{
-    return this->_receiverAddress;
-}
-
-uint64_t Transaction::getTimestamp()
-{
-    return this->_timestamp;
-}
-
-std::string Transaction::getSignature()
-{
-    return this->_signature;
-}
-
-double Transaction::getAmount()
-{
-    return this->_amount;
+bool Transaction::verifySignature() const {
+    auto data = serializeWithoutSignature();
+    std::string bin(data.begin(), data.end());
+    // CryptoUtils::verifySignature(publicKey, data, signature) expected interface
+    return CryptoUtils::verifySignature(_senderPublicKey, bin, _signature);
 }
