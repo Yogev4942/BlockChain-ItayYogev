@@ -1,0 +1,29 @@
+#pragma once
+#include <string>
+#include <vector>
+#include <cstdint>
+
+class Transaction {
+public:
+    Transaction(const std::string& senderPubKey,
+        const std::string& receiverPubKey,
+        double amount,
+        uint64_t timestamp,
+        const std::string& signature);
+
+    std::vector<uint8_t> serialize() const;
+    std::vector<uint8_t> serializeWithoutSignature() const;
+    std::string hashTransaction() const;
+    void computeId();
+    void setSignature(const std::string& s);
+    std::string getId() const { return _transactionId; }
+    bool verifySignature() const;
+
+private:
+    std::string _senderPublicKey;
+    std::string _receiverPublicKey;
+    double _amount;
+    std::string _signature;
+    uint64_t _timestamp;
+    std::string _transactionId;
+};

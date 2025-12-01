@@ -19,13 +19,30 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="files\CryptoUtils.cpp" />
-    <ClCompile Include="files\Source.cpp" />
-    <ClCompile Include="files\Wallet.cpp" />
+    <ClCompile Include="AESUtils.cpp" />
+    <ClCompile Include="CryptoUtils.cpp" />
+    <ClCompile Include="KeystoreCrypto.cpp" />
+    <ClCompile Include="SerializationUtils.cpp" />
+    <ClCompile Include="Source.cpp" />
+    <ClCompile Include="sqlite3.c" />
+    <ClCompile Include="Storage.cpp" />
+    <ClCompile Include="tiny_aes.c" />
+    <ClCompile Include="Transaction.cpp" />
+    <ClCompile Include="Wallet.cpp" />
+    <ClCompile Include="WalletManager.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="files\CryptoUtils.h" />
-    <ClInclude Include="files\Wallet.h" />
+    <ClInclude Include="AESUtils.h" />
+    <ClInclude Include="CryptoUtils.h" />
+    <ClInclude Include="KeystoreCrypto.h" />
+    <ClInclude Include="picosha2.h" />
+    <ClInclude Include="SerializationUtils.h" />
+    <ClInclude Include="sqlite3.h" />
+    <ClInclude Include="Storage.h" />
+    <ClInclude Include="tiny_aes.h" />
+    <ClInclude Include="Transaction.h" />
+    <ClInclude Include="Wallet.h" />
+    <ClInclude Include="WalletManager.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
@@ -113,10 +130,16 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>
+      </AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>
+      </AdditionalLibraryDirectories>
+      <AdditionalDependencies>
+      </AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
