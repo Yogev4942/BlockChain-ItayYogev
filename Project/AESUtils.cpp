@@ -1,3 +1,4 @@
+// AESUtils.cpp  (fixed)
 #include "AESUtils.h"
 #include "tiny_aes.h"
 #include "picosha2.h"
@@ -7,7 +8,7 @@
 #include <sstream>
 #include <iomanip>
 
-// Minimal base64 helpers (encode/decode)
+// base64 helper functions (same as before)
 static const char* b64_table = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 static std::string to_base64(const std::vector<unsigned char>& data) {
     std::string out;
@@ -48,7 +49,6 @@ static std::vector<unsigned char> genRandom(size_t n) {
 static std::vector<unsigned char> derive_key(const std::string& pass, const std::vector<unsigned char>& salt) {
     std::vector<unsigned char> data(pass.begin(), pass.end());
     data.insert(data.end(), salt.begin(), salt.end());
-    // use picosha2::hash256_hex_string to get hex; then convert hex->bytes (simple)
     std::string hex = picosha2::hash256_hex_string(std::string(data.begin(), data.end()));
     std::vector<unsigned char> key(32, 0);
     for (size_t i = 0; i < 32 && i * 2 + 1 < hex.size(); ++i) {
@@ -63,13 +63,22 @@ std::string encryptBase64(const std::string& plaintext, const std::string& passp
     auto iv = genRandom(16);
     auto key = derive_key(passphrase, salt);
 
-    // pad plaintext to 16 bytes
-    std::vector<unsigned char> in(plaintext.begin(), plaintext.end());
-    size_t pad = 16 - (in.size() % 16);
-    for (size_t i = 0; i < pad; i++) in.push_back((unsigned char)pad);
+    // ORIGINAL length (without padding)
+    size_t original_len = plaintext.size();
 
-    std::vector<unsigned char> out(in.size());
-    AES_CBC_encrypt_buffer(out.data(), in.data(), in.size(), key.data(), iv.data());
+    // compute padding and total size to allocate output buffer correctly
+    size_t pad = 16 - (original_len % 16);
+    if (pad == 0) pad = 16;
+    size_t total = original_len + pad;
+
+    // prepare input buffer WITHOUT padding - AES_CBC_encrypt_buffer will apply padding internally
+    std::vector<unsigned char> in(plaintext.begin(), plaintext.end());
+
+    // allocate output buffer to the exact total size (after padding)
+    std::vector<unsigned char> out(total);
+
+    // call encrypt with original length (function will add padding itself)
+    AES_CBC_encrypt_buffer(out.data(), in.data(), original_len, key.data(), iv.data());
 
     out_salt_b64 = to_base64(salt);
     out_iv_b64 = to_base64(iv);
@@ -81,10 +90,19 @@ std::string decryptBase64(const std::string& cipher_b64, const std::string& pass
     auto salt = from_base64(salt_b64);
     auto iv = from_base64(iv_b64);
     auto key = derive_key(passphrase, salt);
+
+    if (cipher.empty()) return "";
+    // cipher length must be multiple of 16
+    if (cipher.size() % 16 != 0) return "";
+
     std::vector<unsigned char> out(cipher.size());
     AES_CBC_decrypt_buffer(out.data(), cipher.data(), cipher.size(), key.data(), iv.data());
     if (out.empty()) return "";
     unsigned char pad = out.back();
     if (pad >= 1 && pad <= 16) out.resize(out.size() - pad);
+    else {
+        // invalid padding -> return empty (or handle error)
+        return "";
+    }
     return std::string(out.begin(), out.end());
 }

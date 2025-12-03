@@ -1,62 +1,43 @@
 #include "Block.h"
-#include <openssl/sha.h>
-#include <sstream>
-#include <iomanip>
-#include <ctime>
+#include "picosha2.h"
 
-Block::Block(const std::string& prevHash,
-	const std::vector<Transaction>& txs,
-	unsigned int difficulty) : _previousBlockHash(prevHash),
-	_transactions(txs), _difficulty(difficulty)
-{}
-
-std::string Block::calculateHash() const 
+/**
+ * @brief Create new block with a previous hash reference.
+ */
+Block::Block(const std::string& prevHash, uint64_t timestamp)
+    : _prevHash(prevHash),
+    _timestamp(timestamp),
+    _hash("")
 {
-    std::stringstream ss;
+}
 
-    ss << _previousBlockHash
-        << _timestamp
-        << _nonce;
+/**
+ * @brief Add a transaction to this block (no validation yet).
+ */
+void Block::addTransaction(const Transaction& tx)
+{
+    _transactions.push_back(tx);
+}
 
+/**
+ * @brief Compute hash of the block.
+ * This is NOT PoW! Just a simple deterministic hash.
+ */
+std::string Block::computeHash() const
+{
+    std::string blockData = _prevHash + std::to_string(_timestamp);
+
+    // Add each transaction hash
     for (const auto& tx : _transactions)
-        ss << tx.getTransactionId();
+        blockData += tx.hashTransaction();
 
-    std::string input = ss.str();
-
-    unsigned char hash[SHA256_DIGEST_LENGTH];
-    SHA256(reinterpret_cast<const unsigned char*>(input.c_str()),
-        input.size(),
-        hash);
-
-    std::stringstream hex;
-    for (unsigned char c : hash)
-        hex << std::hex << std::setw(2) << std::setfill('0') << (int)c;
-
-    return hex.str();
-}
-void Block::mineBlock() 
-{
-    std::string target(this->_difficulty, '0');
-
-    do {
-        this->_nonce++;
-        this->_blockHash = calculateHash();
-    } while (this->_blockHash.substr(0, this->_difficulty) != target);
-
+    return picosha2::hash256_hex_string(blockData);
 }
 
-bool Block::validateBlock() const
+/**
+ * @brief Lock-in the block hash after building the block.
+ */
+void Block::finalize()
 {
-    std::string target(this->_difficulty, '0');
-    if (_blockHash.substr(0, this->_difficulty) != target)
-        return false;
-
-    if (calculateHash() != this->_blockHash)
-        return false;
-
-    for (const auto& tx : this->_transactions)
-        if (!tx.verifySignature())
-            return false;
-
-    return true;
+    _hash = computeHash();
 }

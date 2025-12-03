@@ -1,39 +1,89 @@
 #include <iostream>
-#include "WalletManager.h"
+#include <ctime>
+#include "Wallet.h"
 #include "Transaction.h"
+#include "Block.h"
+#include "Blockchain.h"
 
-int main() {
-    std::cout << "=== Wallet + Transaction Demo ===\n";
-    const std::string DB = "wallets_demo.db";
-    WalletManager mgr(DB);
+int main()
+{
+    std::cout << "===== DEMO: Wallet + Transaction + Block + Blockchain =====\n\n";
 
-    std::string name = "alice";
-    std::string pass = "test-pass-123";
+    // -----------------------------
+    // 1. Create two wallets
+    // -----------------------------
+    Wallet alice;
+    Wallet bob;
 
-    std::cout << "Creating and saving wallet '" << name << "'...\n";
-    if (!mgr.createAndSave(name, pass)) { std::cerr << "Failed to create wallet\n"; return 1; }
-    std::cout << "Saved.\n";
+    std::cout << "[1] Generating keys...\n";
+    alice.createNewKeys();
+    bob.createNewKeys();
 
-    auto names = mgr.listWalletNames();
-    std::cout << "Stored wallets:\n";
-    for (auto& n : names) std::cout << " - " << n << "\n";
+    std::cout << "Alice Public Key: " << alice.getPublicKey() << "\n";
+    std::cout << "Bob   Public Key: " << bob.getPublicKey() << "\n\n";
 
-    Wallet w;
-    std::cout << "Loading wallet '" << name << "'...\n";
-    if (!mgr.loadWalletByName(name, pass, w)) { std::cerr << "Load failed\n"; return 1; }
-    std::cout << "Loaded. Pubkey: " << w.getPublicKey() << "\n";
+    // -----------------------------
+    // 2. Save wallets to storage
+    // -----------------------------
+    //std::cout << "[2] Saving wallets to storage...\n";
 
-    // Create and sign transaction
-    uint64_t ts = 1234567890;
-    Transaction tx(w.getPublicKey(), "receiver_pubkey_123", 10.5, ts, "");
-    auto data = tx.serializeWithoutSignature();
-    std::string dataStr(data.begin(), data.end());
-    std::string sig = w.signMessage(dataStr);
-    tx.setSignature(sig);
+    alice.saveToStorage("wallets.db", "alice_wallet", "1234");
+    bob.saveToStorage("wallets.db", "bob_wallet", "1234");
+
+    // -----------------------------
+    // 3. Load wallets again to verify
+    // -----------------------------
+    Wallet aliceLoaded, bobLoaded;
+   // std::cout << "[3] Loading wallets from storage...\n";
+
+    aliceLoaded.loadFromStorage("wallets.db", "alice_wallet", "1234");
+    bobLoaded.loadFromStorage("wallets.db", "bob_wallet", "1234");
+
+//    std::cout << "Loaded Alice Public Key: " << aliceLoaded.getPublicKey() << "\n";
+  //  std::cout << "Loaded Bob   Public Key: " << bobLoaded.getPublicKey() << "\n\n";
+
+
+    // -----------------------------
+    // 4. Create a transaction
+    // -----------------------------
+    std::cout << "[4] Creating a transaction...\n";
+
+    Transaction tx(
+        aliceLoaded.getPublicKey(),
+        bobLoaded.getPublicKey(),
+        50.0,
+        time(nullptr),
+        ""
+    );
+
+    // Sign the transaction data (serialized inside)
+    std::vector<uint8_t> ser = tx.serialize();
+    std::string dataToSign(ser.begin(), ser.end());
+
+    std::string signature = aliceLoaded.signMessage(dataToSign);
+    tx.setSignature(signature);
     tx.computeId();
-    std::cout << "TXID: " << tx.getId() << "\n";
-    bool ok = tx.verifySignature();
-    std::cout << "Signature valid? " << (ok ? "YES" : "NO") << "\n";
+
+    std::cout << "Transaction ID: " << tx.getId() << "\n\n";
+
+
+    // -----------------------------
+    // 5. Create blockchain + new block
+    // -----------------------------
+    std::cout << "[5] Creating blockchain + block...\n";
+
+    Blockchain chain;
+
+    Block newBlock(chain.getLatestBlock().getHash(), time(nullptr));
+    newBlock.addTransaction(tx);
+    newBlock.finalize();
+
+    chain.addBlock(newBlock);
+
+    std::cout << "New Block Hash:   " << newBlock.getHash() << "\n";
+    std::cout << "Previous Block:   " << newBlock.getPrevHash() << "\n";
+    std::cout << "Blockchain valid: "
+        << (chain.validateChain() ? "YES" : "NO") << "\n";
 
     return 0;
 }
