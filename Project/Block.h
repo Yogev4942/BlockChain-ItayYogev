@@ -39,6 +39,9 @@ public:
 
     // Finalize without PoW (optional)
     void finalize();
+    //serialize block into binary
+    std::vector<uint8_t> serializeData() const;
+
 
     // Getters
     const std::string& getHash() const { return _hash; }

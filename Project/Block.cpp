@@ -2,6 +2,7 @@
 #include "picosha2.h"
 #include <sstream>
 #include <iomanip>
+#include "SerializationUtils.h"
 
 Block::Block(const std::string& prevHash,
     uint64_t timestamp,
@@ -59,4 +60,31 @@ void Block::mine()
 void Block::finalize()
 {
     _hash = computeHash();
+}
+
+std::vector<uint8_t> Block::serializeData() const
+{
+    std::vector<uint8_t> out;
+    SerializationUtils helper;
+    // serialize timestamp
+    helper.appendBytes(out, &_timestamp, sizeof(_timestamp));
+
+    // serialize number of transactions
+    uint32_t count = (uint32_t)_transactions.size();
+    SerializationUtils::appendBytes(out, &count, sizeof(count));
+
+    // serialize each transaction as bytes
+    for (const auto& tx : _transactions)
+    {
+        std::vector<uint8_t> tbytes = tx.serialize();
+        uint32_t txlen = (uint32_t)tbytes.size();
+
+        // first length of transaction
+        SerializationUtils::appendBytes(out, &txlen, sizeof(txlen));
+
+        // then the actual serialized transaction
+        SerializationUtils::appendBytes(out, tbytes.data(), tbytes.size());
+    }
+
+    return out;
 }
