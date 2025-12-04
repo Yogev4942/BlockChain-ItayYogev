@@ -40,6 +40,54 @@ bool Storage::saveWallet(const std::string& name,
     return true;
 }
 
+bool Storage::saveTransaction(const Transaction& tx) 
+{
+    std::string q =
+        "INSERT INTO transactions (sender, receiver, amount, blockHash) "
+        "VALUES (?,?,?,?);";
+
+    sqlite3_stmt* stmt = nullptr;
+
+    if (sqlite3_prepare_v2((sqlite3*)m_db, q.c_str(), -1, &stmt, nullptr) != SQLITE_OK)
+        return false;
+
+    sqlite3_bind_text(stmt, 1, tx.getSender().c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 2, tx.getReciever().c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_double(stmt, 3, tx.getAmount());
+    sqlite3_bind_text(stmt, 4, tx.getHash().c_str(), -1, SQLITE_TRANSIENT);
+
+    bool ok = (sqlite3_step(stmt) == SQLITE_DONE);
+    sqlite3_finalize(stmt);
+
+    return ok;
+}
+
+bool Storage::saveBlock(const Block& block) 
+{
+    std::string q =
+        "INSERT OR REPLACE INTO blocks (hash, prevHash, timestamp, nonce, difficulty, data) "
+        "VALUES (?,?,?,?,?,?);";
+
+    sqlite3_stmt* stmt = nullptr;
+
+    if (sqlite3_prepare_v2((sqlite3*)m_db, q.c_str(), -1, &stmt, nullptr) != SQLITE_OK)
+        return false;
+
+    sqlite3_bind_text(stmt, 1, block.getHash().c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 2, block.getPrevHash().c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int(stmt, 3, block.getTimestamp());
+    sqlite3_bind_int(stmt, 4, block.getNonce());
+    sqlite3_bind_int(stmt, 5, block.getDifficulty());
+    sqlite3_bind_text(stmt, 6, block.serializeData().c_str(), -1, SQLITE_TRANSIENT);
+
+    bool ok = (sqlite3_step(stmt) == SQLITE_DONE);
+    sqlite3_finalize(stmt);
+
+    return ok;
+
+}
+
+
 bool Storage::loadWalletByName(const std::string& name, StoredWallet& out) {
     const char* sql = "SELECT id,name,pubkey_base64,enc_priv_b64,salt_b64,iv_b64 FROM wallets WHERE name=? LIMIT 1;";
     sqlite3_stmt* stmt = nullptr;

@@ -19,6 +19,11 @@ public:
     std::string getId() const { return _transactionId; }
     bool verifySignature() const;
 
+    std::string getSender() const { return this->_senderPublicKey; }
+    std::string getReciever() const { return this->_receiverPublicKey; }
+    double getAmount() const { return this->_amount; }
+    std::string getHash() const { return this->hashTransaction(); }
+
 private:
     std::string _senderPublicKey;
     std::string _receiverPublicKey;
