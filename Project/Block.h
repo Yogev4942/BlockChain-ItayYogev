@@ -24,8 +24,10 @@ private:
 public:
     // Constructor
     Block(const std::string& prevHash,
+        const std::string& hash,
         uint64_t timestamp,
         const std::vector<Transaction>& txs,
+        uint32_t nonce,
         unsigned int difficulty);
 
     // Add transaction
@@ -39,8 +41,12 @@ public:
 
     // Finalize without PoW (optional)
     void finalize();
+
+
     //serialize block into binary
     std::vector<uint8_t> serializeData() const;
+    //deserialize block from binary
+    static Block deserialize(const std::vector<uint8_t>& buffer);
 
 
     // Getters

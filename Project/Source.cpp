@@ -74,7 +74,7 @@ int main()
 
     Blockchain chain;
 
-    Block newBlock(chain.getLatestBlock().getHash(), time(nullptr));
+    Block newBlock(chain.getLatestBlock().getHash(),"", time(nullptr),{},0,3);
     newBlock.addTransaction(tx);
     newBlock.finalize();
 

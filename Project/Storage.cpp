@@ -142,6 +142,58 @@ bool Storage::loadWalletByName(const std::string& name, StoredWallet& out) {
     return found;
 }
 
+bool Storage::loadBlock(const std::string& hash, Block& outBlock)
+{
+    const char* sql =
+        "SELECT hash, prevHash, timestamp, nonce, difficulty, data "
+        "FROM blocks WHERE hash=? LIMIT 1;";
+
+    sqlite3_stmt* stmt = nullptr;
+
+    if (sqlite3_prepare_v2((sqlite3*)m_db, sql, -1, &stmt, nullptr) != SQLITE_OK) {
+        std::cerr << "Load Block Prepare failed: "
+            << sqlite3_errmsg((sqlite3*)m_db) << "\n";
+        return false;
+    }
+
+    // bind input hash
+    sqlite3_bind_text(stmt, 1, hash.c_str(), -1, SQLITE_TRANSIENT);
+
+    bool found = false;
+
+    if (sqlite3_step(stmt) == SQLITE_ROW) {
+        found = true;
+
+        // Read DB fields
+        std::string loadedHash = (const char*)sqlite3_column_text(stmt, 0);
+        std::string prevHash = (const char*)sqlite3_column_text(stmt, 1);
+        uint64_t timestamp = sqlite3_column_int64(stmt, 2);
+        uint32_t nonce = sqlite3_column_int(stmt, 3);
+        unsigned int difficulty = sqlite3_column_int(stmt, 4);
+
+        // Read BLOB
+        const uint8_t* blob_data = (const uint8_t*)sqlite3_column_blob(stmt, 5);
+        int blob_size = sqlite3_column_bytes(stmt, 5);
+
+        std::vector<uint8_t> bin(blob_data, blob_data + blob_size);
+
+        // Deserialize the block
+        Block b = Block::deserialize(bin);
+
+        // IMPORTANT:
+        // The serialized block contains ALL fields *except the computed hash*
+        // We must restore the DB hash explicitly:
+        // (You need a private-setter or friend class for this)
+        *(std::string*)&b = loadedHash; 
+
+        outBlock = b;
+    }
+
+    sqlite3_finalize(stmt);
+    return found;
+}
+
+
 std::vector<StoredWallet> Storage::listWallets() {
     std::vector<StoredWallet> out;
     const char* sql = "SELECT id,name,pubkey_base64,enc_priv_b64,salt_b64,iv_b64 FROM wallets;";

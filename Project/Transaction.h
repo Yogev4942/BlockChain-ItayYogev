@@ -18,6 +18,8 @@ public:
     void setSignature(const std::string& s);
     std::string getId() const { return _transactionId; }
     bool verifySignature() const;
+    static Transaction deserialize(const std::vector<uint8_t>& buffer);
+
 
     std::string getSender() const { return this->_senderPublicKey; }
     std::string getReciever() const { return this->_receiverPublicKey; }
