@@ -21,13 +21,15 @@ bool Storage::init() {
         "iv_b64 TEXT"
         "); " 
         // 2. Transactions Table (Required for Storage::saveTransaction)
-        "CREATE TABLE IF NOT EXISTS transactions ("
-        "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-        "sender TEXT, "
-        "receiver TEXT, "
-        "amount REAL, " 
-        "blockHash TEXT" 
-        "); "
+        "CREATE TABLE IF NOT EXISTS transactions("
+            "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+            "senderPubKey   TEXT    NOT NULL,"
+            "receiverPubKey TEXT    NOT NULL,"
+            "amount         REAL    NOT NULL,"
+            "signature      TEXT    NOT NULL,"
+            "timestamp      INTEGER NOT NULL,"
+            "transactionId  TEXT    UNIQUE NOT NULL"
+        ");"
         // 3. Blocks Table (Required for Storage::saveBlock)
         "CREATE TABLE IF NOT EXISTS blocks ("
         "hash TEXT PRIMARY KEY, " // Hash serves as the primary key
@@ -35,7 +37,7 @@ bool Storage::init() {
         "timestamp INTEGER, "
         "nonce INTEGER, "
         "difficulty INTEGER, "
-        "data TEXT" // Assuming serialized block data is stored as TEXT
+        "data TEXT" 
         ");";
 
     char* err = nullptr;
@@ -67,27 +69,34 @@ bool Storage::saveWallet(const std::string& name,
     return true;
 }
 
-bool Storage::saveTransaction(const Transaction& tx) 
+bool Storage::saveTransaction(const Transaction& tx)
 {
-    std::string q =
-        "INSERT INTO transactions (sender, receiver, amount, blockHash) "
-        "VALUES (?,?,?,?);";
+    const char* sql =
+        "INSERT INTO transactions (senderPubKey, receiverPubKey, amount, signature, timestamp, transactionId) "
+        "VALUES (?, ?, ?, ?, ?, ?);";
 
     sqlite3_stmt* stmt = nullptr;
 
-    if (sqlite3_prepare_v2((sqlite3*)m_db, q.c_str(), -1, &stmt, nullptr) != SQLITE_OK)
+    if (sqlite3_prepare_v2((sqlite3*)m_db, sql, -1, &stmt, nullptr) != SQLITE_OK)
+    {
+        std::cerr << "SaveTransaction: Prepare failed: "
+            << sqlite3_errmsg((sqlite3*)m_db) << "\n";
         return false;
+    }
 
     sqlite3_bind_text(stmt, 1, tx.getSender().c_str(), -1, SQLITE_TRANSIENT);
     sqlite3_bind_text(stmt, 2, tx.getReciever().c_str(), -1, SQLITE_TRANSIENT);
     sqlite3_bind_double(stmt, 3, tx.getAmount());
-    sqlite3_bind_text(stmt, 4, tx.getHash().c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 4, tx.getSignature().c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int64(stmt, 5, (sqlite3_int64)tx.getTimestamp());
+    sqlite3_bind_text(stmt, 6, tx.getId().c_str(), -1, SQLITE_TRANSIENT);
 
-    bool ok = (sqlite3_step(stmt) == SQLITE_DONE);
+    bool ok = sqlite3_step(stmt) == SQLITE_DONE;
+
     sqlite3_finalize(stmt);
-
     return ok;
 }
+
 
 bool Storage::saveBlock(const Block& block)
 {
@@ -121,7 +130,6 @@ bool Storage::saveBlock(const Block& block)
 
     return ok;
 }
-
 
 bool Storage::loadWalletByName(const std::string& name, StoredWallet& out) {
     const char* sql = "SELECT id,name,pubkey_base64,enc_priv_b64,salt_b64,iv_b64 FROM wallets WHERE name=? LIMIT 1;";
@@ -180,10 +188,6 @@ bool Storage::loadBlock(const std::string& hash, Block& outBlock)
         // Deserialize the block
         Block b = Block::deserialize(bin);
 
-        // IMPORTANT:
-        // The serialized block contains ALL fields *except the computed hash*
-        // We must restore the DB hash explicitly:
-        // (You need a private-setter or friend class for this)
         *(std::string*)&b = loadedHash; 
 
         outBlock = b;
@@ -192,6 +196,47 @@ bool Storage::loadBlock(const std::string& hash, Block& outBlock)
     sqlite3_finalize(stmt);
     return found;
 }
+
+bool Storage::loadTransaction(const std::string& txId, Transaction& outTx)
+{
+    const char* sql =
+        "SELECT senderPubKey, receiverPubKey, amount, signature, timestamp, transactionId "
+        "FROM transactions WHERE transactionId = ? LIMIT 1;";
+
+    sqlite3_stmt* stmt = nullptr;
+
+    if (sqlite3_prepare_v2((sqlite3*)m_db, sql, -1, &stmt, nullptr) != SQLITE_OK)
+    {
+        std::cerr << "LoadTransaction: Prepare failed: "
+            << sqlite3_errmsg((sqlite3*)m_db) << "\n";
+        return false;
+    }
+
+    sqlite3_bind_text(stmt, 1, txId.c_str(), -1, SQLITE_TRANSIENT);
+
+    bool found = false;
+
+    if (sqlite3_step(stmt) == SQLITE_ROW)
+    {
+        std::string sender = (const char*)sqlite3_column_text(stmt, 0);
+        std::string receiver = (const char*)sqlite3_column_text(stmt, 1);
+        double amount = sqlite3_column_double(stmt, 2);
+        std::string signature = (const char*)sqlite3_column_text(stmt, 3);
+        uint64_t timestamp = (uint64_t)sqlite3_column_int64(stmt, 4);
+        std::string id = (const char*)sqlite3_column_text(stmt, 5);
+
+        // Reconstruct Transaction
+        outTx = Transaction(sender, receiver, amount, timestamp, signature);
+        outTx.computeId();          // recalc local hash
+        outTx._transactionId = id;  // restore original ID (requires friend)
+
+        found = true;
+    }
+
+    sqlite3_finalize(stmt);
+    return found;
+}
+
 
 
 std::vector<StoredWallet> Storage::listWallets() {

@@ -32,6 +32,7 @@ public:
     bool loadWalletByName(const std::string& name, StoredWallet& out);
     std::vector<StoredWallet> listWallets();
     bool loadBlock(const std::string& hash, Block& outBlock);
+    bool loadTransaction(const std::string& txId, Transaction& outTxs);
 
     //remove items from db
     bool removeWallet(const std::string& name);
