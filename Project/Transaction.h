@@ -10,6 +10,7 @@ public:
         double amount,
         uint64_t timestamp,
         const std::string& signature);
+    Transaction() = default;
 
     std::vector<uint8_t> serialize() const;
     std::vector<uint8_t> serializeWithoutSignature() const;

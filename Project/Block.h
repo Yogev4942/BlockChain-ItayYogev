@@ -29,6 +29,7 @@ public:
         const std::vector<Transaction>& txs,
         uint32_t nonce,
         unsigned int difficulty);
+    Block() = default;
 
     // Add transaction
     void addTransaction(const Transaction& tx);

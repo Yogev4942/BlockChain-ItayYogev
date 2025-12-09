@@ -86,9 +86,21 @@ int main()
     std::cout << "Blockchain valid: "
         << (chain.validateChain() ? "YES" : "NO") << "\n";
 
-    Storage storage("Transactions.db");
+    std::cout << "\n" << "Testing storage: \n";
+
+    //TESTING STORAGE => Initializing a new blockchain.db
+    Storage storage("Blockchain.db");
     storage.init();
-    std::cout << "Saving Transaction to storage, Status: " << storage.saveTransaction(tx) << "\n";
+
+    //saving both Transaction and Block
+    std::cout << "Saving Transaction to storage, Status: " << storage.saveTransaction(tx) << "\n"; 
     std::cout << "Saving block to storage, Status: " << storage.saveBlock(newBlock) << "\n";
+
+    Block loadedfromdb;
+    Transaction transactionfromdb;
+    std::cout << "Loading Block from data base Status: " << storage.loadBlock(newBlock.getHash(), loadedfromdb) << "\n";
+    std::cout << "Loading Transaction from data base Status: " << storage.loadTransaction(tx.getHash(), transactionfromdb) << "\n";
+    std::cout << loadedfromdb.getHash() << " " << transactionfromdb.getReciever() << " " << transactionfromdb.getSender() << "\n";
+
     return 0;
 }
