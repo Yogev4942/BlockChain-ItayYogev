@@ -4,6 +4,7 @@
 #include "Transaction.h"
 #include "Block.h"
 #include "Blockchain.h"
+#include "Storage.h"
 
 int main()
 {
@@ -85,5 +86,9 @@ int main()
     std::cout << "Blockchain valid: "
         << (chain.validateChain() ? "YES" : "NO") << "\n";
 
+    Storage storage("Transactions.db");
+    storage.init();
+    std::cout << "Saving Transaction to storage, Status: " << storage.saveTransaction(tx) << "\n";
+    std::cout << "Saving block to storage, Status: " << storage.saveBlock(newBlock) << "\n";
     return 0;
 }
