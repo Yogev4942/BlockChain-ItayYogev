@@ -4,6 +4,7 @@
 #include "Transaction.h"
 #include "Block.h"
 #include "Blockchain.h"
+#include "Storage.h"
 
 int main()
 {
@@ -74,7 +75,7 @@ int main()
 
     Blockchain chain;
 
-    Block newBlock(chain.getLatestBlock().getHash(), time(nullptr));
+    Block newBlock(chain.getLatestBlock().getHash(),"", time(nullptr),{},0,3);
     newBlock.addTransaction(tx);
     newBlock.finalize();
 
@@ -84,6 +85,22 @@ int main()
     std::cout << "Previous Block:   " << newBlock.getPrevHash() << "\n";
     std::cout << "Blockchain valid: "
         << (chain.validateChain() ? "YES" : "NO") << "\n";
+
+    std::cout << "\n" << "Testing storage: \n";
+
+    //TESTING STORAGE => Initializing a new blockchain.db
+    Storage storage("Blockchain.db");
+    storage.init();
+
+    //saving both Transaction and Block
+    std::cout << "Saving Transaction to storage, Status: " << storage.saveTransaction(tx) << "\n"; 
+    std::cout << "Saving block to storage, Status: " << storage.saveBlock(newBlock) << "\n";
+
+    Block loadedfromdb;
+    Transaction transactionfromdb;
+    std::cout << "Loading Block from data base Status: " << storage.loadBlock(newBlock.getHash(), loadedfromdb) << "\n";
+    std::cout << "Loading Transaction from data base Status: " << storage.loadTransaction(tx.getHash(), transactionfromdb) << "\n";
+    std::cout << loadedfromdb.getHash() << " " << transactionfromdb.getReciever() << " " << transactionfromdb.getSender() << "\n";
 
     return 0;
 }
