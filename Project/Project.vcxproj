@@ -22,6 +22,7 @@
     <ClCompile Include="AESUtils.cpp" />
     <ClCompile Include="Block.cpp" />
     <ClCompile Include="BlockChain.cpp" />
+    <ClCompile Include="Chainstate.cpp" />
     <ClCompile Include="CryptoUtils.cpp" />
     <ClCompile Include="KeystoreCrypto.cpp" />
     <ClCompile Include="SerializationUtils.cpp" />

@@ -16,7 +16,7 @@ struct UTXOEntry {
 class Chainstate 
 {
 private:
-	std::unordered_map<std::string, double> _balances;
+	std::unordered_map<std::string, UTXOEntry> _balances;
 	//map of adresses and their balance
 public:
 	Chainstate() = default;
