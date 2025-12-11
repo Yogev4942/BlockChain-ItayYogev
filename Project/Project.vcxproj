@@ -38,6 +38,7 @@
     <ClInclude Include="base64.h" />
     <ClInclude Include="Block.h" />
     <ClInclude Include="BlockChain.h" />
+    <ClInclude Include="Chainstate.h" />
     <ClInclude Include="CryptoUtils.h" />
     <ClInclude Include="KeystoreCrypto.h" />
     <ClInclude Include="picosha2.h" />
