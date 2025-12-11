@@ -86,21 +86,21 @@ int main()
     std::cout << "Blockchain valid: "
         << (chain.validateChain() ? "YES" : "NO") << "\n";
 
-    std::cout << "\n" << "Testing storage: \n";
+    std::cout << "\n" <<  "-----------------------------\n" << "Testing storage: \n";
 
     //TESTING STORAGE => Initializing a new blockchain.db
     Storage storage("Blockchain.db");
     storage.init();
 
     //saving both Transaction and Block
-    std::cout << "Saving Transaction to storage, Status: " << storage.saveTransaction(tx) << "\n"; 
-    std::cout << "Saving block to storage, Status: " << storage.saveBlock(newBlock) << "\n";
+    std::cout << " [1] Saving Transaction to storage, Status: " << storage.saveTransaction(tx) << "\n"; 
+    std::cout << " [2] Saving block to storage, Status: " << storage.saveBlock(newBlock) << "\n";
 
     Block loadedfromdb;
     Transaction transactionfromdb;
-    std::cout << "Loading Block from data base Status: " << storage.loadBlock(newBlock.getHash(), loadedfromdb) << "\n";
-    std::cout << "Loading Transaction from data base Status: " << storage.loadTransaction(tx.getHash(), transactionfromdb) << "\n";
-    std::cout << loadedfromdb.getHash() << " " << transactionfromdb.getReciever() << " " << transactionfromdb.getSender() << "\n";
+    std::cout << " [3] Loading Block from data base Status: " << storage.loadBlock(newBlock.getHash(), loadedfromdb) << "\n";
+    std::cout << " [4] Loading Transaction from data base Status: " << storage.loadTransaction(tx.getHash(), transactionfromdb) << "\n";
+    std::cout << "Loaded hash: " << loadedfromdb.getHash() << "\nLoaded reciever key: " << transactionfromdb.getReciever() << "\nLoaded sender key: " << transactionfromdb.getSender() << "\n";
 
     return 0;
 }
