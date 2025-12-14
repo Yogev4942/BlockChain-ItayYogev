@@ -6,6 +6,7 @@
 #include "Blockchain.h"
 #include "Storage.h"
 #include "Chainstate.h"
+#include <chrono>
 
 
 int main()
@@ -88,8 +89,9 @@ int main()
     std::cout << "Blockchain valid: "
         << (chain.validateChain() ? "YES" : "NO") << "\n";
 
-    std::cout << "\n" <<  "-----------------------------\n" << "Testing storage: \n";
-
+    std::cout << "\n" << "-----------------------------\n";
+    std::cout << " Testing Storage\n";
+    std::cout << "-----------------------------\n";
     //TESTING STORAGE => Initializing a new blockchain.db
     Storage storage("Blockchain.db");
     storage.init();
@@ -102,8 +104,7 @@ int main()
     Transaction transactionfromdb;
     std::cout << " [3] Loading Block from data base Status: " << storage.loadBlock(newBlock.getHash(), loadedfromdb) << "\n";
     std::cout << " [4] Loading Transaction from data base Status: " << storage.loadTransaction(tx.getHash(), transactionfromdb) << "\n";
-    std::cout << "Loaded hash: " << loadedfromdb.getHash() << "\nLoaded reciever key: " << transactionfromdb.getReciever() << "\nLoaded sender key: " << transactionfromdb.getSender() << "\n";
-
+    std::cout << "Loaded block hash: " << loadedfromdb.getHash() << "\nLoaded reciever key: " << transactionfromdb.getReciever() << "\nLoaded sender key: " << transactionfromdb.getSender() << "\n";
 
     std::cout << "\n" << "-----------------------------\n";
     std::cout << " Testing Chainstate class\n";
@@ -138,6 +139,21 @@ int main()
     std::cout << "\n * Creating another block and adding to the existing blockchain...\n";
     std::cout << " * Calculating balance for alice...\nBalance for alice: " << cs.calculateBalance(aliceLoaded.getPublicKey()) << "\n";
     std::cout << " * Calculating balance for bob...\nBalance for bob: " << cs.calculateBalance(bob.getPublicKey()) << "\n";
+
+    std::cout << "\n" << "-----------------------------\n" << 
+        " Testing dabase retrival speed\n" << 
+        "-----------------------------\n";
+    auto start = std::chrono::high_resolution_clock::now();
+
+    Transaction t;
+    storage.loadTransaction(tx.getId(), t);
+
+    auto end = std::chrono::high_resolution_clock::now();
+
+    std::cout << "Load Transaction time: "
+        << std::chrono::duration_cast<std::chrono::microseconds>(end - start).count()
+        << " (microseconds) us\n";
+
 
 
     return 0;
