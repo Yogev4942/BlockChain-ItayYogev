@@ -22,7 +22,6 @@
     <ClCompile Include="AESUtils.cpp" />
     <ClCompile Include="Block.cpp" />
     <ClCompile Include="BlockChain.cpp" />
-    <ClCompile Include="Chainstate.cpp" />
     <ClCompile Include="CryptoUtils.cpp" />
     <ClCompile Include="KeystoreCrypto.cpp" />
     <ClCompile Include="SerializationUtils.cpp" />
@@ -39,7 +38,6 @@
     <ClInclude Include="base64.h" />
     <ClInclude Include="Block.h" />
     <ClInclude Include="BlockChain.h" />
-    <ClInclude Include="Chainstate.h" />
     <ClInclude Include="CryptoUtils.h" />
     <ClInclude Include="KeystoreCrypto.h" />
     <ClInclude Include="picosha2.h" />

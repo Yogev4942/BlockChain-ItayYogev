@@ -10,15 +10,3 @@ void SerializationUtils::appendBytes(std::vector<uint8_t>& out, const void* data
     const uint8_t* p = (const uint8_t*)data;
     out.insert(out.end(), p, p + len);
 }
-
-std::string SerializationUtils::readString(const std::vector<uint8_t>& buf, size_t& offset)
-{
-    uint32_t len;
-    memcpy(&len, &buf[offset], sizeof(len));
-    offset += sizeof(len);
-
-    std::string s((const char*)&buf[offset], len);
-    offset += len;
-
-    return s;
-}
