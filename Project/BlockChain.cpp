@@ -1,8 +1,6 @@
 #include "Blockchain.h"
 #include <stdexcept>
 
-#define DIFFICULTY 3
-
 /**
  * @brief Create empty chain and add genesis block.
  */
@@ -16,7 +14,7 @@ Blockchain::Blockchain()
  */
 void Blockchain::createGenesisBlock()
 {
-    Block genesis("0","", static_cast<uint64_t>(time(nullptr)),{},0,DIFFICULTY);
+    Block genesis("0", static_cast<uint64_t>(time(nullptr)));
     genesis.finalize();
     _chain.push_back(genesis);
 }
