@@ -1,5 +1,8 @@
 #include "Chainstate.h"
 
+/*
+* calcuating user's balance based on his address, goes through all transactions and returns amount in possession of user
+*/
 double Chainstate::calculateBalance(const std::string& address) const
 {
     double balance = 0.0;
@@ -17,7 +20,9 @@ double Chainstate::calculateBalance(const std::string& address) const
     return balance;
 }
 
-
+/*
+* goes through the block and updates transactions into the unordered map
+*/
 void Chainstate::updateUTXO(const Block& block) 
 {
     //For each New transaction from the new block

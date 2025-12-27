@@ -13,6 +13,11 @@ struct UTXOEntry {
 };
 
 
+/*
+* A class that checks the chainstate of the users, its main purpose is to calculate
+* the remaining amount of coing a user got based on all of his transactions, (each block that contains transaction 
+will be saved in the chainstate for calculating)
+*/
 class Chainstate 
 {
 private:
