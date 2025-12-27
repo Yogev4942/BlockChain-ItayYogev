@@ -55,7 +55,7 @@ int main()
     Transaction tx(
         aliceLoaded.getPublicKey(),
         bobLoaded.getPublicKey(),
-        50.0,
+        32.0,
         time(nullptr),
         ""
     );
