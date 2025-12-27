@@ -4,6 +4,10 @@
 #include "Transaction.h"
 #include "Block.h"
 #include "Blockchain.h"
+#include "Storage.h"
+#include "Chainstate.h"
+#include <chrono>
+
 
 int main()
 {
@@ -74,7 +78,7 @@ int main()
 
     Blockchain chain;
 
-    Block newBlock(chain.getLatestBlock().getHash(), time(nullptr));
+    Block newBlock(chain.getLatestBlock().getHash(),"", time(nullptr),{},0,3);
     newBlock.addTransaction(tx);
     newBlock.finalize();
 
@@ -84,6 +88,73 @@ int main()
     std::cout << "Previous Block:   " << newBlock.getPrevHash() << "\n";
     std::cout << "Blockchain valid: "
         << (chain.validateChain() ? "YES" : "NO") << "\n";
+
+    std::cout << "\n" << "-----------------------------\n";
+    std::cout << " Testing Storage\n";
+    std::cout << "-----------------------------\n";
+    //TESTING STORAGE => Initializing a new blockchain.db
+    Storage storage("Blockchain.db");
+    storage.init();
+
+    //saving both Transaction and Block
+    std::cout << " [1] Saving Transaction to storage, Status: " << storage.saveTransaction(tx) << "\n"; 
+    std::cout << " [2] Saving block to storage, Status: " << storage.saveBlock(newBlock) << "\n";
+
+    Block loadedfromdb;
+    Transaction transactionfromdb;
+    std::cout << " [3] Loading Block from data base Status: " << storage.loadBlock(newBlock.getHash(), loadedfromdb) << "\n";
+    std::cout << " [4] Loading Transaction from data base Status: " << storage.loadTransaction(tx.getHash(), transactionfromdb) << "\n";
+    std::cout << "Loaded block hash: " << loadedfromdb.getHash() << "\nLoaded reciever key: " << transactionfromdb.getReciever() << "\nLoaded sender key: " << transactionfromdb.getSender() << "\n";
+
+    std::cout << "\n" << "-----------------------------\n";
+    std::cout << " Testing Chainstate class\n";
+    std::cout << "-----------------------------\n";
+    Chainstate cs;
+    //here below create a new trasnaction with output like one above
+    std::cout << " * Creating another transaction: \n";
+
+    Transaction tx2(
+        aliceLoaded.getPublicKey(),
+        bobLoaded.getPublicKey(),
+        23.0,
+        time(nullptr),
+        ""
+    ); 
+    std::vector<uint8_t> ser2 = tx2.serialize();
+    std::string dataToSign2(ser2.begin(), ser2.end());
+    tx2.setSignature(aliceLoaded.signMessage(dataToSign2));
+    tx2.computeId();
+
+    std::cout << " * Creating another block and adding to the existing blockchain...\n";
+    Block secondblock(chain.getLatestBlock().getHash(), "", time(nullptr), { tx2 },0,2 );
+    secondblock.finalize();
+    chain.addBlock(secondblock);
+
+    std::cout << " * Calculating the UTXO with all the blocks...\n";
+    for (const Block& block : chain.getChain())
+    {   
+        cs.updateUTXO(block);
+    }
+
+    std::cout << "\n * Creating another block and adding to the existing blockchain...\n";
+    std::cout << " * Calculating balance for alice...\nBalance for alice: " << cs.calculateBalance(aliceLoaded.getPublicKey()) << "\n";
+    std::cout << " * Calculating balance for bob...\nBalance for bob: " << cs.calculateBalance(bob.getPublicKey()) << "\n";
+
+    std::cout << "\n" << "-----------------------------\n" << 
+        " Testing dabase retrival speed\n" << 
+        "-----------------------------\n";
+    auto start = std::chrono::high_resolution_clock::now();
+
+    Transaction t;
+    storage.loadTransaction(tx.getId(), t);
+
+    auto end = std::chrono::high_resolution_clock::now();
+
+    std::cout << "Load Transaction time: "
+        << std::chrono::duration_cast<std::chrono::microseconds>(end - start).count()
+        << " (microseconds) us\n";
+
+
 
     return 0;
 }
