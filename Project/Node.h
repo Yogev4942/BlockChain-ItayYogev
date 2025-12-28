@@ -10,6 +10,7 @@ class Node
 private:
 	Chainstate* _chainstate;
 	Blockchain* _blockchain;
+	Storage* _storage;
 public:
 	Node(Blockchain* bc,
 		Chainstate* cs,
