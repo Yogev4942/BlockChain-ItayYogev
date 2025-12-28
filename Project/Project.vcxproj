@@ -42,6 +42,7 @@
     <ClInclude Include="Chainstate.h" />
     <ClInclude Include="CryptoUtils.h" />
     <ClInclude Include="KeystoreCrypto.h" />
+    <ClInclude Include="Node.h" />
     <ClInclude Include="picosha2.h" />
     <ClInclude Include="SerializationUtils.h" />
     <ClInclude Include="sqlite3.h" />
