@@ -16,4 +16,9 @@ public:
 		Storage* st);
 
 	bool handleNewTransaction(const Transaction& tx);
+	bool validateTransaction(const Transaction& tx);
+private:
+	bool isDuplicate(const Transaction& tx) const;
+	bool hasEnoughFunds(const Transaction& tx) const;
+
 };
