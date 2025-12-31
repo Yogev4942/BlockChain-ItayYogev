@@ -25,6 +25,7 @@
     <ClCompile Include="Chainstate.cpp" />
     <ClCompile Include="CryptoUtils.cpp" />
     <ClCompile Include="KeystoreCrypto.cpp" />
+    <ClCompile Include="Mempool.cpp" />
     <ClCompile Include="Node.cpp" />
     <ClCompile Include="SerializationUtils.cpp" />
     <ClCompile Include="Source.cpp" />
@@ -43,6 +44,7 @@
     <ClInclude Include="Chainstate.h" />
     <ClInclude Include="CryptoUtils.h" />
     <ClInclude Include="KeystoreCrypto.h" />
+    <ClInclude Include="Mempool.h" />
     <ClInclude Include="Node.h" />
     <ClInclude Include="picosha2.h" />
     <ClInclude Include="SerializationUtils.h" />
