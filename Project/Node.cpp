@@ -13,7 +13,11 @@ Node::Node(Blockchain* bc,
 
 bool Node::handleNewTransaction(const Transaction& tx) 
 {
-
+	if (!validateTransaction(tx)) {
+		return false;
+	}
+	//needs to validate the transaction before adding to mempool
+	return _mempool->addTransaction(tx);
 }
 
 bool Node::validateTransaction(const Transaction& tx)
