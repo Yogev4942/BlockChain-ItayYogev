@@ -22,7 +22,27 @@ bool Node::handleNewTransaction(const Transaction& tx)
 
 bool Node::validateTransaction(const Transaction& tx)
 {
-
+	if (!tx.verifySignature())
+	{
+		return false;
+	}
+	if (this->isDuplicate(tx))
+	{
+		return false;
+	}
+	if (!hasEnoughFunds(tx))
+	{
+		return false;
+	}
+	if (tx.getAmount() <= 0)
+	{
+		return false;
+	}
+	if (tx.getReciever().length() < 1 || tx.getSender().length() < 1)
+	{
+		return false;
+	}
+	return true;
 }
 
 bool Node::isDuplicate(const Transaction& tx) const 
