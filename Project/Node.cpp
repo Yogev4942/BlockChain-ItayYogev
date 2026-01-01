@@ -62,5 +62,20 @@ bool Node::isDuplicate(const Transaction& tx) const
 
 bool Node::hasEnoughFunds(const Transaction& tx) const 
 {
+	const std::string senderadd = tx.getSender();
+	double amountSent = tx.getAmount();
 
+	double amountOwned = this->_chainstate->calculateBalance(senderadd);
+
+	double pendingSpendings = 0.0; //spendings that havent been verified yet pending in mempool
+	std::vector<Transaction> pendingTxs = _mempool->getAllTransactions();
+
+	for (const Transaction& currtx : pendingTxs) 
+	{
+		if (currtx.getSender() == senderadd) 
+		{
+			pendingSpendings += currtx.getAmount();
+		}
+	}
+	return amountOwned > (pendingSpendings + amountSent); 
 }
