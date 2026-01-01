@@ -47,7 +47,17 @@ bool Node::validateTransaction(const Transaction& tx)
 
 bool Node::isDuplicate(const Transaction& tx) const 
 {
-
+	//check current mempool or storage
+	if (this->_mempool->hasTransaction(tx.getId()))
+	{
+		return true;
+	}
+	Transaction transactionfromdb;
+	if (this->_storage->loadTransaction(tx.getId(), transactionfromdb))
+	{
+		return true;
+	}
+	return false;
 }
 
 bool Node::hasEnoughFunds(const Transaction& tx) const 

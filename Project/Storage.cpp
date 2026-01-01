@@ -237,8 +237,6 @@ bool Storage::loadTransaction(const std::string& txId, Transaction& outTx)
     return found;
 }
 
-
-
 std::vector<StoredWallet> Storage::listWallets() {
     std::vector<StoredWallet> out;
     const char* sql = "SELECT id,name,pubkey_base64,enc_priv_b64,salt_b64,iv_b64 FROM wallets;";
