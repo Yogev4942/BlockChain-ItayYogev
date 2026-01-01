@@ -2,11 +2,31 @@
 
 Node::Node(Blockchain* bc,
 	Chainstate* cs,
-	Storage* st) : _chainstate(cs),_blockchain(bc),_storage(st)
-{
-}
+	Mempool* mp,
+	Storage* st) :
+	_chainstate(cs),
+	_blockchain(bc),
+	_mempool(mp),
+	_storage(st)
+{}
+
 
 bool Node::handleNewTransaction(const Transaction& tx) 
+{
+
+}
+
+bool Node::validateTransaction(const Transaction& tx)
+{
+
+}
+
+bool Node::isDuplicate(const Transaction& tx) const 
+{
+
+}
+
+bool Node::hasEnoughFunds(const Transaction& tx) const 
 {
 
 }
