@@ -5,13 +5,14 @@
 
 class Transaction {
 public:
+    Transaction() = default;
+
     Transaction(const std::string& senderPubKey,
         const std::string& receiverPubKey,
         double amount,
         uint64_t timestamp,
         const std::string& signature);
-    Transaction() = default;
-
+    Transaction(const Transaction& other) = default;
     std::vector<uint8_t> serialize() const;
     std::vector<uint8_t> serializeWithoutSignature() const;
     std::string hashTransaction() const;
@@ -31,10 +32,16 @@ public:
 
     friend class Storage;
 private:
+
     std::string _senderPublicKey;
     std::string _receiverPublicKey;
     double _amount;
     std::string _signature;
     uint64_t _timestamp;
     std::string _transactionId;
+};
+
+struct fulltx {
+    Transaction tx;
+    double fee;
 };
