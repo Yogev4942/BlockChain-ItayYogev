@@ -46,7 +46,7 @@ std::vector<Transaction> Mempool::getAllTransactions() const
 	return allTx;
 }
 
-std::vector<fulltx> Mempool::getTransactionsByFee(size_t minFee = 0) const
+std::vector<fulltx> Mempool::getTransactionsByFee(size_t minFee) const
 {
 	std::vector<fulltx> vectorTransactionsByFee;
 	for (const auto& val : m_transactions)
