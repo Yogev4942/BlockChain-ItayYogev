@@ -4,8 +4,8 @@
 #include <unordered_map>
 #include <vector>
 #include <ostream>
+#include "Transaction.h"
 
-class Transaction;
 
 class Mempool {
 public:
@@ -13,7 +13,7 @@ public:
 
     // Add a transaction to the mempool
     // Returns false if transaction already exists
-    bool addTransaction(const Transaction& tx);
+    bool addTransaction(const fulltx& fulltx);
 
     // Check if a transaction exists by txId
     bool hasTransaction(const std::string& txId) const;
@@ -28,8 +28,7 @@ public:
     std::vector<Transaction> getAllTransactions() const;
 
     // Get transactions ordered by fee (highest first)
-    // maxCount limits how many transactions are returned
-    std::vector<Transaction> getTransactionsByFee(size_t maxCount) const;
+    std::vector<fulltx> getTransactionsByFee(size_t minFee=0) const;
 
     // Clear mempool (used after block acceptance)
     void clear();
@@ -38,6 +37,7 @@ public:
     size_t size() const;
 
 private:
+
     // txId -> Transaction
-    std::unordered_map<std::string, Transaction> m_transactions;
+    std::unordered_map<std::string, fulltx> m_transactions;
 };
