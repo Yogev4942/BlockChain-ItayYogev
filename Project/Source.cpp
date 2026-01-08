@@ -93,7 +93,7 @@ int main()
     std::cout << " Testing Storage\n";
     std::cout << "-----------------------------\n";
     //TESTING STORAGE => Initializing a new blockchain.db
-    Storage storage("Blockchain.db");
+    Storage storage("Blockchain1.db");
     storage.init();
 
     //saving both Transaction and Block

@@ -18,6 +18,7 @@ public:
 		Mempool* mp,
 		Storage* st);
 
+	void bootstrap();
 	bool handleNewTransaction(const Transaction& tx);
 private:
 	bool validateTransaction(const Transaction& tx);

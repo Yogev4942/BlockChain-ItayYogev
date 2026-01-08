@@ -11,13 +11,25 @@ Node::Node(Blockchain* bc,
 {}
 
 
+void Node::bootstrap()
+{
+	this->_blockchain = new Blockchain(); //constructor has create genesis block inside
+	this->_mempool = new Mempool();
+	this->_chainstate = new Chainstate();
+	this->_storage = new Storage("Blockchain.db");
+}
+
+
 bool Node::handleNewTransaction(const Transaction& tx) 
 {
 	if (!validateTransaction(tx)) {
 		return false;
 	}
+	fulltx newtx;
+	newtx.tx = tx;
+	newtx.fee = 0;
 	//needs to validate the transaction before adding to mempool
-	return _mempool->addTransaction(tx);
+	return _mempool->addTransaction(newtx);
 }
 
 bool Node::validateTransaction(const Transaction& tx)
