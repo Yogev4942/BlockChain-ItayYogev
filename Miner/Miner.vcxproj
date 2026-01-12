@@ -125,7 +125,11 @@
   <ItemGroup>
     <ClInclude Include="Block.hpp" />
     <ClInclude Include="Miner.hpp" />
+    <ClInclude Include="picosha2.h" />
     <ClInclude Include="Transaction.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Miner.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
