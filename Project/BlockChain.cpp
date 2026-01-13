@@ -1,7 +1,7 @@
 #include "Blockchain.h"
 #include <stdexcept>
 
-#define DIFFICULTY 3
+#define DIFFICULTY 0
 
 /**
  * @brief Create empty chain and add genesis block.

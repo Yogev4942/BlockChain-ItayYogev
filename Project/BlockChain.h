@@ -3,9 +3,7 @@
 #include <vector>
 #include <ctime>
 
-/**
- * @brief A minimal blockchain (no PoW, no difficulty).
- */
+
 class Blockchain
 {
 private:
