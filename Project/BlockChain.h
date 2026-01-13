@@ -24,6 +24,9 @@ public:
 
     // Add block to chain
     void addBlock(const Block& block);
+    
+    //validate block added to chain on node level
+    bool validateBlock(const Block& block) const;
 
     // Validate chain integrity
     bool validateChain() const;
@@ -32,7 +35,7 @@ public:
     const Block& getLatestBlock() const;
 
     //get latest block height
-    int getLatestBlockHeight() const;
+    int getHeight() const;
 
     // Get full chain
     const std::vector<Block>& getChain() const { return _chain; }

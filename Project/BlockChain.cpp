@@ -37,10 +37,42 @@ void Blockchain::createGenesisBlock()
  */
 void Blockchain::addBlock(const Block& block)
 {
-    uint32_t height = _chain.size();
-    _chain.push_back(block);
-    _hashToHeight[block.getHash()] = height; 
+    if (validateBlock(block)) {
+        uint32_t height = _chain.size();
+        _chain.push_back(block);
+        _hashToHeight[block.getHash()] = height;
+        this->_currentDifficulty = calculateNewDifficulty();
+    }
 }
+
+/*
+* @brief takes a block that is being added and checks if it is valid to be inserted to the block chain
+*/
+bool Blockchain::validateBlock(const Block& block) const
+{
+    if (block.getPrevHash() != getLatestBlock().getHash())
+    {
+        return false;
+    }
+    //Check Proof of work 
+    std::string hash = block.getHash();
+    uint32_t difficulty = block.getDifficulty();
+    std::string target(difficulty, '0'); //creates a target by difficulty as length
+    if (hash.substr(0, difficulty) != target) {
+        return false;  // Insufficient proof of work
+    }
+    if (block.computeHash() != hash) {
+        return false;  // Hash mismatch (tampered block)
+    }
+
+    // 4. Validate all transactions
+    for (const auto& tx : block.getTransactions()) {
+        if (!tx.verifySignature()) {
+            return false;  // Invalid transaction
+        }
+    }
+}
+
 
 /**
  * @brief Very basic validation: each block's prevHash must match previous block.
@@ -66,7 +98,7 @@ const Block& Blockchain::getLatestBlock() const
     return _chain.back();
 }
 
-int Blockchain::getLatestBlockHeight() const 
+int Blockchain::getHeight() const
 {
     return _chain.empty() ? 0 : _chain.size() - 1;
 }
