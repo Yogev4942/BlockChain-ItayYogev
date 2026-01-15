@@ -44,20 +44,10 @@ int main(void)
     MineData dataForTest;
     dataForTest.previousBlockHash = "PrevBlockHash";
     dataForTest.blockHeight = 12;
-    dataForTest.difficulty = 2;
+    dataForTest.difficulty = 4;
     dataForTest.transactions = TxsForTest;
     testminer->SetMineData(dataForTest);
 
     testminer->constructblock();
-
-    for (int nonce = 0; nonce < 5; nonce++) {
-        std::string data = "test" + std::to_string(nonce);
-        std::string hash = picosha2::hash256_hex_string(data);
-
-        std::cout << "Data: " << data << std::endl;
-        std::cout << "Hash: " << hash << std::endl;
-        std::cout << std::endl;
-    }
-
-    //testminer->mineBlock();
+    testminer->mineBlock();
 }
