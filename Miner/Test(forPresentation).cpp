@@ -48,5 +48,5 @@ int main(void)
     testminer->SetMineData(dataForTest);
 
     testminer->constructblock();
-    testminer->
+    testminer->mineBlock();
 }

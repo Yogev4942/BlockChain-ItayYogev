@@ -76,16 +76,32 @@ void Miner::constructblock()
 */
 void Miner::mineBlock() 
 {
-    int nonce = 0;
-    std::cout << "\nMining Block\n";
-    std::string target(this->_blockInConstruction.getDifficulty(), '0');
-    do {
+    std::cout << "\nStarting To Mine Block\nDifficulty: " << this->_currentData.difficulty << "\n";
+
+    std::string target(_blockInConstruction.getDifficulty(), '0');
+    uint32_t nonce = 0;
+    uint32_t attempts = 0;
+    auto startTime = std::chrono::high_resolution_clock::now();
+    while (true) {
+        _blockInConstruction.setNonce(nonce);
+        // Get the hash
+        std::string hash = _blockInConstruction.getHash();
+        attempts++;
+        // Check if valid
+        if (hash.substr(0, _blockInConstruction.getDifficulty()) == target) {
+            auto endTime = std::chrono::high_resolution_clock::now();
+            auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(
+                endTime - startTime
+            );
+
+            std::cout << "\nBlock Mined succesfully\nAttempts: " << attempts
+                << "\nFinal Hash: " << hash << "\nTime Taken: " << duration.count() << "\n" <<  std::endl;
+            break;
+        }
+        std::cout << "Attempt: " << attempts << " Current hash: " << hash << std::endl;
+
         nonce++;
-        this->_blockInConstruction.setNonce(nonce);
-        std::cout << "nonce: " << nonce << "Hash: " << this->_blockInConstruction.getHash();
-        
-    } while (this->_blockInConstruction.getHash().substr(0, this->_blockInConstruction.getDifficulty()) != target);
-    this->_blockInConstruction.setNonce(nonce);
+    }
 }
 
 bool Miner::validateBlock() {
