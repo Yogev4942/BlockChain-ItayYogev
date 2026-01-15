@@ -81,6 +81,7 @@ void Miner::mineBlock()
     std::string target(this->_blockInConstruction.getDifficulty(), '0');
     do {
         nonce++;
+        this->_blockInConstruction.setNonce(nonce);
         this->_blockInConstruction.computeHash();
         std::cout << "nonce: " << nonce << "Hash: " << this->_blockInConstruction.getHash();
         
