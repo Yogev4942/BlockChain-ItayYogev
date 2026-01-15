@@ -5,36 +5,39 @@
 Miner::Miner(const std::string& address) : _minerAddress(address) 
 {}
 
-Transaction Miner::createCoinbaseTx(uint32_t blockHeight)
+Transaction Miner::createCoinbaseTx()
 {
-    double reward = calculateBlockReward(blockHeight);
+    double reward = calculateBlockReward(); 
+    Transaction coinbaseTx("", this->_minerAddress, reward, time(nullptr), "");
+    coinbaseTx.computeId();
+    return coinbaseTx;
 
-	return Transaction("", this->_minerAddress, reward, time(nullptr), "signature");
 }
 
-double Miner::calculateBlockReward(uint32_t blockHeight)
+double Miner::calculateBlockReward()
 {
     const double INITIAL_REWARD = 50.0;
     const uint32_t HALVING_INTERVAL = 210000;  // calculating reward in bitcoin
-    int halvings = blockHeight / HALVING_INTERVAL;
-
+    int halvings = _currentData.blockHeight / HALVING_INTERVAL;
     double reward = INITIAL_REWARD / (1 << halvings);
 
     return reward;
 }
 
 /*
-* @breif: building merkle tree and then returing the merkle root hash
+* @breif: building merkle tree and then returing the merkle root hash O(log2(logHeight)
 */
-std::string Miner::buildMerkleTree(std::vector<Transaction> allTransacstions)
+std::string Miner::buildMerkleTree(std::vector<Transaction> allTranasctions)
 {
+    std::vector<Transaction> allTransacstions = _currentData.transactions;
     if (allTransacstions.empty()) {
         return "";
     }
 
+
     //making a vector of all the hashes
     std::vector<std::string> allHashes;
-    for (Transaction tx : allTransacstions) 
+    for (Transaction tx : allTranasctions)
     {
         allHashes.push_back(tx.getHash());
     }
@@ -60,5 +63,9 @@ std::string Miner::buildMerkleTree(std::vector<Transaction> allTransacstions)
 
 void Miner::constructblockheader()
 {
-
+    Transaction coinbaseTx = createCoinbaseTx();
+    std::vector<Transaction> blockTransactions;
+    blockTransactions.push_back(coinbaseTx);
+    blockTransactions.insert(blockTransactions.end(), _currentData.transactions.begin(), _currentData.transactions.end());
+    this->_blockInConstruction = Block(_currentData.previousBlockHash, "", time(nullptr), blockTransactions, 0, _currentData.difficulty);
 }

@@ -26,7 +26,7 @@ public:
     std::string getSender() const { return this->_senderPublicKey; }
     std::string getReciever() const { return this->_receiverPublicKey; }
     double getAmount() const { return this->_amount; }
-    double getTimestamp() const { return this->_timestamp; }
+    uint64_t getTimestamp() const { return this->_timestamp; }
     std::string getSignature() const { return this->_signature; }
     std::string getHash() const { return this->hashTransaction(); }
 

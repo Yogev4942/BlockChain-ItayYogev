@@ -14,6 +14,7 @@ class Block
 private:
     std::string _prevHash;
     std::string _hash;
+    std::string _merkelroot;
     uint64_t _timestamp;
     std::vector<Transaction> _transactions;
 
@@ -25,6 +26,7 @@ public:
     // Constructor
     Block(const std::string& prevHash,
         const std::string& hash,
+        const std::string& merkelroot,
         uint64_t timestamp,
         const std::vector<Transaction>& txs,
         uint32_t nonce,

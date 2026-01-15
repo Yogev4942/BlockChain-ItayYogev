@@ -14,9 +14,9 @@ public:
 	Miner(const std::string& address);
 
 	//block builder
-	Transaction createCoinbaseTx(uint32_t blockHeight);
-	double calculateBlockReward(uint32_t blockHeight);
-	std::string buildMerkleTree(std::vector<Transaction> allTransacstions);
+	Transaction createCoinbaseTx();
+	double calculateBlockReward();
+	std::string buildMerkleTree(std::vector<Transaction> allTranasctions);
 	void constructblockheader();
 	//block mining
 	void mineBlock();
