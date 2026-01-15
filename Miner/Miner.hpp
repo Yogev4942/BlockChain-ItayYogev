@@ -6,7 +6,7 @@
 class Miner 
 {
 private:
-	Block* _blockInConstruction;
+	Block _blockInConstruction;
 	std::string _minerAddress;
 	std::string _minerSignature;
 	MineData _currentData;
@@ -17,7 +17,7 @@ public:
 	Transaction createCoinbaseTx();
 	double calculateBlockReward();
 	std::string buildMerkleTree(std::vector<Transaction> allTranasctions);
-	void constructblockheader();
+	void constructblock();
 	//block mining
 	void mineBlock();
 	//block validation

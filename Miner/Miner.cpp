@@ -52,7 +52,7 @@ std::string Miner::buildMerkleTree(std::vector<Transaction> allTranasctions)
                 newLevel.push_back(picosha2::hash256_hex_string(combined));
             }
             else {
-                std::string combined = allHashes[i] + allHashes[i];
+                std::string combined = allHashes[i] + allHashes[i]; //similar to bitcoin merkle tree creation
                 newLevel.push_back(picosha2::hash256_hex_string(combined));
             }
         }
@@ -61,7 +61,7 @@ std::string Miner::buildMerkleTree(std::vector<Transaction> allTranasctions)
     return allHashes[0]; //eventually only one will remain which is the merkle root
 }
 
-void Miner::constructblockheader()
+void Miner::constructblock()
 {
     Transaction coinbaseTx = createCoinbaseTx();
     std::vector<Transaction> blockTransactions;
