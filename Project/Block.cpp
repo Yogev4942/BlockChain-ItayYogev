@@ -35,14 +35,13 @@ void Block::addTransaction(const Transaction& tx)
  */
 std::string Block::computeHash() const
 {
-    std::string data = _prevHash +
-        std::to_string(_timestamp) +
-        std::to_string(_nonce);
-
-    // Add transaction hashes
-    for (const auto& tx : _transactions)
-        data += tx.hashTransaction();
-
+    std::stringstream ss;
+    ss << _prevHash
+        << _merkelroot
+        << _timestamp
+        << _difficulty
+        << _nonce;
+    std::string data = ss.str();
     return picosha2::hash256_hex_string(data);
 }
 
@@ -149,6 +148,6 @@ Block Block::deserialize(const std::vector<uint8_t>& buffer)
     }
 
     // create block
-    Block b(prevHash,hash, merkelroot,timestamp,txs,nonce,difficulty);
+    Block b(prevHash, hash, merkelroot, timestamp, txs, nonce, difficulty);
     return b;
 }

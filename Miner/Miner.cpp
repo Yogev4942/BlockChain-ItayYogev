@@ -26,11 +26,10 @@ double Miner::calculateBlockReward()
 }
 
 /*
-* @breif: building merkle tree and then returing the merkle root hash O(log2(logHeight)
+* @breif: building merkle tree and then returing the merkle root hash
 */
 std::string Miner::buildMerkleTree(std::vector<Transaction> allTransactions)
 {
-    std::vector<Transaction> allTransactions = _currentData.transactions;
     if (allTransactions.empty()) {
         return "";
     }
@@ -97,10 +96,10 @@ void Miner::mineBlock()
             );
 
             std::cout << "\nBlock Mined succesfully\nAttempts: " << attempts
-                << "\nFinal Hash: " << hash << "\nTime Taken: " << duration.count() << "\n" <<  std::endl;
+                << "\nFinal Hash: " << hash << "\nTime Taken: " << duration.count() << " milliseconds\n" <<  std::endl;
             break;
         }
-        if (attempts % 11110 == 0)
+        if (attempts % 10    == 0)
             std::cout << "Attempt: " << attempts << " Current hash: " << hash << std::endl;
 
         nonce++;
