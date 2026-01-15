@@ -1,4 +1,5 @@
 #include "Miner.hpp"
+#include "picosha2.h"
 #include <chrono>
 #include <iostream>
 
@@ -48,5 +49,15 @@ int main(void)
     testminer->SetMineData(dataForTest);
 
     testminer->constructblock();
-    testminer->mineBlock();
+
+    for (int nonce = 0; nonce < 5; nonce++) {
+        std::string data = "test" + std::to_string(nonce);
+        std::string hash = picosha2::hash256_hex_string(data);
+
+        std::cout << "Data: " << data << std::endl;
+        std::cout << "Hash: " << hash << std::endl;
+        std::cout << std::endl;
+    }
+
+    //testminer->mineBlock();
 }
