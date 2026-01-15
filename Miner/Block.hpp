@@ -46,7 +46,7 @@ public:
 
 
     //setter for miner in PoW
-    void setNonce(int nonce) { this->_nonce = nonce; }
+    void setNonce(int nonce) { this->_nonce = nonce; this->_hash = computeHash(); }
     // Getters
     const std::string& getHash() const { return _hash; }
     const std::string& getPrevHash() const { return _prevHash; }

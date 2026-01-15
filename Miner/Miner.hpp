@@ -21,5 +21,8 @@ public:
 	//block mining
 	void mineBlock();
 	//block validation
-	void validateBlock();
+	bool validateBlock();
+
+	//To show miner's logic in Sprint3 Presentation
+	void SetMineData(MineData dataForTest) { this->_currentData = dataForTest; }
 };
