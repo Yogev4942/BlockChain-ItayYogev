@@ -78,9 +78,9 @@ int main()
 
     Blockchain chain;
 
-    Block newBlock(chain.getLatestBlock().getHash(),"", time(nullptr),{},0,3);
+    Block newBlock(chain.getLatestBlock().getHash(),"","", time(nullptr),{},0,3);
     newBlock.addTransaction(tx);
-    newBlock.finalize();
+    newBlock.computeHash();
 
     chain.addBlock(newBlock);
 
@@ -126,8 +126,8 @@ int main()
     tx2.computeId();
 
     std::cout << " * Creating another block and adding to the existing blockchain...\n";
-    Block secondblock(chain.getLatestBlock().getHash(), "", time(nullptr), { tx2 },0,2 );
-    secondblock.finalize();
+    Block secondblock(chain.getLatestBlock().getHash(), "", "", time(nullptr), {tx2}, 0, 2);
+    secondblock.computeHash();
     chain.addBlock(secondblock);
 
     std::cout << " * Calculating the UTXO with all the blocks...\n";

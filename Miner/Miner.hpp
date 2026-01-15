@@ -22,8 +22,4 @@ public:
 	void mineBlock();
 	//block validation
 	void validateBlock();
-	//tcp connections:
-	void connectToNodes();
-	std::vector<Transaction> getTransactionsFromMempool();
-	void submitValidatedBlock();
 };

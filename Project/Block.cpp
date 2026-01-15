@@ -46,27 +46,6 @@ std::string Block::computeHash() const
     return picosha2::hash256_hex_string(data);
 }
 
-/**
- * @brief Mine until hash has <difficulty> leading zeros
- */
-void Block::mine()
-{
-    std::string target(_difficulty, '0');
-
-    do {
-        _nonce++;
-        _hash = computeHash();
-    } while (_hash.substr(0, _difficulty) != target);
-}
-
-/**
- * @brief Finalize (no mining, useful when loading from DB)
- */
-void Block::finalize()
-{
-    _hash = computeHash();
-}
-
 std::vector<uint8_t> Block::serializeData() const
 {
     std::vector<uint8_t> out;

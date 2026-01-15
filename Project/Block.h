@@ -39,19 +39,14 @@ public:
     // Hashing
     std::string computeHash() const;
 
-    // Mine block (find nonce)
-    void mine();
-
-    // Finalize without PoW (optional)
-    void finalize();
-
-
     //serialize block into binary
     std::vector<uint8_t> serializeData() const;
     //deserialize block from binary
     static Block deserialize(const std::vector<uint8_t>& buffer);
 
 
+    //setter for miner in PoW
+    void setNonce(int nonce) { this->_nonce = nonce; }
     // Getters
     const std::string& getHash() const { return _hash; }
     const std::string& getPrevHash() const { return _prevHash; }

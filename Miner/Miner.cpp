@@ -1,6 +1,7 @@
 #include "Miner.hpp"
 #include "picosha2.h"
 #include <chrono>
+#include <iostream>
 
 Miner::Miner(const std::string& address) : _minerAddress(address) 
 {}
@@ -67,5 +68,22 @@ void Miner::constructblock()
     std::vector<Transaction> blockTransactions;
     blockTransactions.push_back(coinbaseTx);
     blockTransactions.insert(blockTransactions.end(), _currentData.transactions.begin(), _currentData.transactions.end());
-    this->_blockInConstruction = Block(_currentData.previousBlockHash, "", time(nullptr), blockTransactions, 0, _currentData.difficulty);
+    this->_blockInConstruction = Block(_currentData.previousBlockHash, "",buildMerkleTree(blockTransactions), time(nullptr), blockTransactions, 0, _currentData.difficulty);
+}
+
+/*
+* @brief: "mining" the block, calculating proper hashes until the number of 0s is good
+*/
+void Miner::mineBlock() 
+{
+    int nonce = 0;
+    std::cout << "\nMining Block\n";
+    std::string target(this->_blockInConstruction.getDifficulty(), '0');
+    do {
+        nonce++;
+        this->_blockInConstruction.computeHash();
+        std::cout << "nonce: " << nonce << "Hash: " << this->_blockInConstruction.getHash();
+        
+    } while (this->_blockInConstruction.getHash().substr(0, this->_blockInConstruction.getDifficulty()) != target);
+    this->_blockInConstruction.setNonce(nonce);
 }

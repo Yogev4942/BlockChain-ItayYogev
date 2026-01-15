@@ -14,6 +14,7 @@ class Block
 private:
     std::string _prevHash;
     std::string _hash;
+    std::string _merkelroot;
     uint64_t _timestamp;
     std::vector<Transaction> _transactions;
 
@@ -25,6 +26,7 @@ public:
     // Constructor
     Block(const std::string& prevHash,
         const std::string& hash,
+        const std::string& merkelroot,
         uint64_t timestamp,
         const std::vector<Transaction>& txs,
         uint32_t nonce,
@@ -37,19 +39,14 @@ public:
     // Hashing
     std::string computeHash() const;
 
-    // Mine block (find nonce)
-    void mine();
-
-    // Finalize without PoW (optional)
-    void finalize();
-
-
     //serialize block into binary
     std::vector<uint8_t> serializeData() const;
     //deserialize block from binary
     static Block deserialize(const std::vector<uint8_t>& buffer);
 
 
+    //setter for miner in PoW
+    void setNonce(int nonce) { this->_nonce = nonce; }
     // Getters
     const std::string& getHash() const { return _hash; }
     const std::string& getPrevHash() const { return _prevHash; }
