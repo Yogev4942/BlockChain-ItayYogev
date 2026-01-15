@@ -22,8 +22,8 @@ int main(void)
         time(nullptr),
         ""
     );
-    tx.setSignature("signature");
-    tx.computeId();
+    tx1.setSignature("signature");
+    tx1.computeId();
     std::cout << "Created New Transaction, New Transaction's Hash: " << tx1.getId() << "\n";
     Transaction tx2(
         "SenderAddress",
@@ -32,8 +32,8 @@ int main(void)
         time(nullptr),
         ""
     );
-    tx.setSignature("signature");
-    tx.computeId();
+    tx2.setSignature("signature");
+    tx2.computeId();
     std::cout << "Created New Transaction, New Transaction's Hash: " << tx2.getId() << "\n";
     std::vector<Transaction> TxsForTest;
     TxsForTest.push_back(tx);

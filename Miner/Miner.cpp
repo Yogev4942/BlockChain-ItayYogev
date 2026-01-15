@@ -28,17 +28,19 @@ double Miner::calculateBlockReward()
 /*
 * @breif: building merkle tree and then returing the merkle root hash O(log2(logHeight)
 */
-std::string Miner::buildMerkleTree(std::vector<Transaction> allTranasctions)
+std::string Miner::buildMerkleTree(std::vector<Transaction> allTransactions)
 {
-    std::vector<Transaction> allTransacstions = _currentData.transactions;
-    if (allTransacstions.empty()) {
+    std::vector<Transaction> allTransactions = _currentData.transactions;
+    if (allTransactions.empty()) {
         return "";
     }
-
+    if (allTransactions.size() == 1) {
+        return allTransactions[0].getHash();
+    }
 
     //making a vector of all the hashes
     std::vector<std::string> allHashes;
-    for (Transaction tx : allTranasctions)
+    for (Transaction tx : allTransactions)
     {
         allHashes.push_back(tx.getHash());
     }
@@ -98,7 +100,8 @@ void Miner::mineBlock()
                 << "\nFinal Hash: " << hash << "\nTime Taken: " << duration.count() << "\n" <<  std::endl;
             break;
         }
-        std::cout << "Attempt: " << attempts << " Current hash: " << hash << std::endl;
+        if (attempts % 11110 == 0)
+            std::cout << "Attempt: " << attempts << " Current hash: " << hash << std::endl;
 
         nonce++;
     }
