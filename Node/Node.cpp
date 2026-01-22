@@ -1,0 +1,97 @@
+#include "Node.h"
+#include <cstring>
+#include <iostream>
+
+enum class MessageType : uint8_t { NewTransaction = 1, NewBlock = 2 };
+
+class Session : public std::enable_shared_from_this<Session> {
+public:
+	Session(tcp::socket socket, Node* node) : socket_(std::move(socket)), node_(node) {}
+	void start() { read_header(); }
+private:
+	void read_header() {
+		auto self = shared_from_this();
+		asio::async_read(socket_, asio::buffer(header_buffer_, 5), [this, self](std::error_code ec, std::size_t) {
+			if (!ec) {
+				type_ = static_cast<MessageType>(header_buffer_[0]);
+				std::memcpy(&length_, &header_buffer_[1], 4);
+				data_buffer_.resize(length_);
+				read_body();
+			}
+			});
+	}
+	void read_body() {
+		auto self = shared_from_this();
+		asio::async_read(socket_, asio::buffer(data_buffer_.data(), length_), [this, self](std::error_code ec, std::size_t) {
+			if (!ec) {
+				asio::async_write(socket_, asio::buffer(data_buffer_), [this, self](std::error_code, std::size_t) {
+					if (type_ == MessageType::NewTransaction) {
+						node_->handleNewTransaction(node_->unmarshalTransaction(data_buffer_));
+					}
+					read_header();
+					});
+			}
+			});
+	}
+	tcp::socket socket_;
+	Node* node_;
+	uint8_t header_buffer_[5];
+	MessageType type_;
+	uint32_t length_;
+	std::vector<uint8_t> data_buffer_;
+};
+
+Node::Node(Blockchain* bc, Chainstate* cs, Mempool* mp, Storage* st)
+	: _chainstate(cs), _blockchain(bc), _mempool(mp), _storage(st) {}
+
+void Node::bootstrap() {
+	_blockchain = new Blockchain();
+	_mempool = new Mempool();
+	_chainstate = new Chainstate();
+	_storage = new Storage("Blockchain.db");
+}
+
+void Node::runServer(int port) {
+	_acceptor = std::make_unique<tcp::acceptor>(_io_context, tcp::endpoint(tcp::v4(), port));
+	do_accept();
+	_server_thread = std::thread([this]() { _io_context.run(); });
+}
+
+void Node::do_accept() {
+	_acceptor->async_accept([this](std::error_code ec, tcp::socket socket) {
+		if (!ec) std::make_shared<Session>(std::move(socket), this)->start();
+		do_accept();
+		});
+}
+
+Transaction Node::unmarshalTransaction(const std::vector<uint8_t>& data) {
+	// ?????: ????? ?-deserialize ??? ????? Access Violation
+	return Transaction::deserialize(data);
+}
+
+bool Node::handleNewTransaction(const Transaction& tx) {
+	if (!validateTransaction(tx)) return false;
+	fulltx ntx = { tx, 0 };
+	return _mempool->addTransaction(ntx);
+}
+
+bool Node::validateTransaction(const Transaction& tx) {
+	if (!tx.verifySignature()) return false;
+	if (isDuplicate(tx)) return false;
+	if (!hasEnoughFunds(tx)) return false;
+	return tx.getAmount() > 0;
+}
+
+bool Node::isDuplicate(const Transaction& tx) const {
+	Transaction temp;
+	return _mempool->hasTransaction(tx.getId()) || _storage->loadTransaction(tx.getId(), temp);
+}
+
+bool Node::hasEnoughFunds(const Transaction& tx) const {
+	double balance = _chainstate->calculateBalance(tx.getSender());
+	double pending = 0;
+	for (const auto& ptx : _mempool->getAllTransactions()) {
+		if (ptx.getSender() == tx.getSender()) pending += ptx.getAmount();
+	}
+	return balance >= (pending + tx.getAmount());
+}

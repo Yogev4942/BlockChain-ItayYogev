@@ -60,10 +60,10 @@
     <ClCompile Include="Chainstate.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Node.cpp">
+    <ClCompile Include="Mempool.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Mempool.cpp">
+    <ClCompile Include="Protocol.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -113,10 +113,10 @@
     <ClInclude Include="Chainstate.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Node.h">
+    <ClInclude Include="Mempool.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Mempool.h">
+    <ClInclude Include="Protocol.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
