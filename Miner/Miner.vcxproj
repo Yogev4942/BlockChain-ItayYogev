@@ -125,7 +125,8 @@
   <ItemGroup>
     <ClInclude Include="Block.hpp" />
     <ClInclude Include="CryptoUtils.h" />
-    <ClInclude Include="MessageType.h" />
+    <ClInclude Include="json.hpp" />
+    <ClInclude Include="MessageType.hpp" />
     <ClInclude Include="MineData.h" />
     <ClInclude Include="Miner.hpp" />
     <ClInclude Include="picosha2.h" />

@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <cstdint>
+#include "json.hpp"
 
 class Transaction {
 public:
@@ -39,6 +40,9 @@ private:
     std::string _signature;
     uint64_t _timestamp;
     std::string _transactionId;
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(Transaction, _senderPublicKey, _receiverPublicKey,
+        _amount, _signature, _timestamp, _transactionId)
 };
 
 struct fulltx {
