@@ -1,11 +1,6 @@
 #pragma once
 #include "Message.hpp"
-
-enum class ResponseType {
-	HELLO,
-	GET_MINEDATA,
-	SUBMIT_BLOCK
-};
+#include "ResponseType.hpp"
 
 struct Response : public Message {
 	ResponseType type;

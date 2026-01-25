@@ -1,12 +1,6 @@
 #pragma once
 #include "Message.hpp"
-
-enum class RequestType {
-	HELLO,
-	GET_MINEDATA,
-	SUBMIT_BLOCK
-};
-
+#include "RequestType.hpp"
 
 struct Request : public Message {
 	RequestType type;

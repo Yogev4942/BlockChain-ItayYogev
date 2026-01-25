@@ -54,13 +54,16 @@
     <ClInclude Include="Message.hpp">
       <Filter>Header Files\Protocol</Filter>
     </ClInclude>
-    <ClInclude Include="MessageType.hpp">
-      <Filter>Header Files\Protocol</Filter>
-    </ClInclude>
     <ClInclude Include="Response.hpp">
       <Filter>Header Files\Protocol</Filter>
     </ClInclude>
     <ClInclude Include="Request.hpp">
+      <Filter>Header Files\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="RequestType.hpp">
+      <Filter>Header Files\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="ResponseType.hpp">
       <Filter>Header Files\Protocol</Filter>
     </ClInclude>
   </ItemGroup>
