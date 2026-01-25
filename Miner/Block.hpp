@@ -54,4 +54,6 @@ public:
     uint32_t getNonce() const { return _nonce; }
     uint64_t getTimestamp() const { return _timestamp; }
     unsigned int getDifficulty() const { return _difficulty; }
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(Block, _prevHash, _hash, _merkelroot, _timestamp, _transactions, _nonce, _difficulty)
 };

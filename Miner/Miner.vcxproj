@@ -128,6 +128,7 @@
     <ClInclude Include="json.hpp" />
     <ClInclude Include="JsonDeserializer.h" />
     <ClInclude Include="JsonSerializer.h" />
+    <ClInclude Include="Message.hpp" />
     <ClInclude Include="MessageType.hpp" />
     <ClInclude Include="MineData.h" />
     <ClInclude Include="Miner.hpp" />
