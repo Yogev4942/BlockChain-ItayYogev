@@ -60,10 +60,7 @@
     <ClInclude Include="Request.hpp">
       <Filter>Header Files\Protocol</Filter>
     </ClInclude>
-    <ClInclude Include="RequestType.hpp">
-      <Filter>Header Files\Protocol</Filter>
-    </ClInclude>
-    <ClInclude Include="ResponseType.hpp">
+    <ClInclude Include="MessageType.hpp">
       <Filter>Header Files\Protocol</Filter>
     </ClInclude>
   </ItemGroup>

@@ -1,9 +1,9 @@
 #pragma once
 #include "Message.hpp"
-#include "ResponseType.hpp"
+#include "MessageType.hpp"
 
 struct Response : public Message {
-	ResponseType type;
+	MessageType type;
 	std::string status; 
 	std::string error; 
 

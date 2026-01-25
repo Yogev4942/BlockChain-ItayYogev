@@ -1,5 +1,6 @@
 #pragma once
-enum class ResponseType {
+
+enum class MessageType {
 	HELLO,
 	GET_MINEDATA,
 	SUBMIT_BLOCK
