@@ -126,6 +126,8 @@
     <ClInclude Include="Block.hpp" />
     <ClInclude Include="CryptoUtils.h" />
     <ClInclude Include="json.hpp" />
+    <ClInclude Include="JsonDeserializer.h" />
+    <ClInclude Include="JsonSerializer.h" />
     <ClInclude Include="MessageType.hpp" />
     <ClInclude Include="MineData.h" />
     <ClInclude Include="Miner.hpp" />
