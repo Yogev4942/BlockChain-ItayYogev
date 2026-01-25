@@ -133,6 +133,8 @@
     <ClInclude Include="MineData.h" />
     <ClInclude Include="Miner.hpp" />
     <ClInclude Include="picosha2.h" />
+    <ClInclude Include="Request.hpp" />
+    <ClInclude Include="Response.hpp" />
     <ClInclude Include="SerializationUtils.h" />
     <ClInclude Include="Transaction.hpp" />
   </ItemGroup>
