@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -19,9 +19,26 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Project\Block.cpp" />
+    <ClCompile Include="..\Project\BlockChain.cpp" />
+    <ClCompile Include="..\Project\Chainstate.cpp" />
+    <ClCompile Include="..\Project\CryptoUtils.cpp" />
+    <ClCompile Include="..\Project\Mempool.cpp" />
+    <ClCompile Include="..\Project\Protocol.cpp" />
+    <ClCompile Include="..\Project\SerializationUtils.cpp" />
+    <ClCompile Include="..\Project\sqlite3.c" />
+    <ClCompile Include="..\Project\Storage.cpp" />
+    <ClCompile Include="..\Project\Transaction.cpp" />
     <ClCompile Include="Node.cpp" />
+    <ClCompile Include="NodeMain.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\Project\Block.h" />
+    <ClInclude Include="..\Project\CryptoUtils.h" />
+    <ClInclude Include="..\Project\Protocol.h" />
+    <ClInclude Include="..\Project\SerializationUtils.h" />
+    <ClInclude Include="..\Project\sqlite3.h" />
+    <ClInclude Include="..\Project\Transaction.h" />
     <ClInclude Include="Node.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
@@ -110,6 +127,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>..\Project</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>

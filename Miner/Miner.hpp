@@ -1,6 +1,5 @@
 #pragma once
-#include "Block.hpp"
-#include "Transaction.hpp"
+#include "..\Project\Block.h"
 #include "MineData.h"
 
 class Miner 

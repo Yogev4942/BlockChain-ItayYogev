@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "Transaction.hpp"
+#include "..\Project\Transaction.h"
 
 //A struct of all the data needed for the current mine
 struct MineData {

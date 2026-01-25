@@ -123,22 +123,19 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Block.hpp" />
     <ClInclude Include="CryptoUtils.h" />
-    <ClInclude Include="MessageType.h" />
     <ClInclude Include="MineData.h" />
     <ClInclude Include="Miner.hpp" />
     <ClInclude Include="picosha2.h" />
     <ClInclude Include="SerializationUtils.h" />
-    <ClInclude Include="Transaction.hpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Block.cpp" />
+    <ClCompile Include="..\Project\Block.cpp" />
+    <ClCompile Include="..\Project\Transaction.cpp" />
     <ClCompile Include="CryptoUtils.cpp" />
     <ClCompile Include="Miner.cpp" />
     <ClCompile Include="SerializationUtils.cpp" />
     <ClCompile Include="Test(forPresentation).cpp" />
-    <ClCompile Include="Transaction.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
