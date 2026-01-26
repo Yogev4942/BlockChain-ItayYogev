@@ -1,16 +1,21 @@
 #pragma once
 #include "Block.h"
 #include <vector>
+#include <unordered_map>
 #include <ctime>
 
-/**
- * @brief A minimal blockchain (no PoW, no difficulty).
- */
+
 class Blockchain
 {
 private:
     std::vector<Block> _chain;
+    std::unordered_map<std::string, uint32_t> _hashToHeight;
+    uint32_t _currentDifficulty; //changin difficulty
 
+    static const uint32_t INITIAL_DIFFICULTY = 4;
+    static const uint32_t DIFFICULTY_ADJUSTMENT_INTERVAL = 10;
+
+    uint32_t calculateNewDifficulty();
 public:
     Blockchain();
 
@@ -19,12 +24,18 @@ public:
 
     // Add block to chain
     void addBlock(const Block& block);
+    
+    //validate block added to chain on node level
+    bool validateBlock(const Block& block) const;
 
     // Validate chain integrity
     bool validateChain() const;
 
     // Get last block
     const Block& getLatestBlock() const;
+
+    //get latest block height
+    int getHeight() const;
 
     // Get full chain
     const std::vector<Block>& getChain() const { return _chain; }

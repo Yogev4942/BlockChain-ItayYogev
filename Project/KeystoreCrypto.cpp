@@ -16,10 +16,8 @@ std::string hashHex(const std::string& input) {
 
 // Wrapper: returns 32-byte hash as vector<uint8_t>
 std::vector<uint8_t> hashBytes(const std::string& input) {
-    std::vector<uint8_t> out;
-    out.reserve(32);
-    // picosha2::hash256(InputIt first, InputIt last, OutputIt out)
-    picosha2::hash256(input.begin(), input.end(), std::back_inserter(out));
+    std::vector<uint8_t> out(32); 
+    picosha2::hash256(input.begin(), input.end(), out.begin(), out.end());
     return out;
 }
 

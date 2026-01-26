@@ -6,12 +6,14 @@
 
 Block::Block(const std::string& prevHash,
     const std::string& hash,
+    const std::string& merkelroot,
     uint64_t timestamp,
     const std::vector<Transaction>& txs,
     uint32_t nonce,
     unsigned int difficulty)
     : _prevHash(prevHash),
     _hash(hash),
+    _merkelroot(merkelroot),
     _timestamp(timestamp),
     _transactions(txs),
     _nonce(nonce),
@@ -33,36 +35,14 @@ void Block::addTransaction(const Transaction& tx)
  */
 std::string Block::computeHash() const
 {
-    std::string data = _prevHash +
-        std::to_string(_timestamp) +
-        std::to_string(_nonce);
-
-    // Add transaction hashes
-    for (const auto& tx : _transactions)
-        data += tx.hashTransaction();
-
+    std::stringstream ss;
+    ss << _prevHash
+        << _merkelroot
+        << _timestamp
+        << _difficulty
+        << _nonce;
+    std::string data = ss.str();
     return picosha2::hash256_hex_string(data);
-}
-
-/**
- * @brief Mine until hash has <difficulty> leading zeros
- */
-void Block::mine()
-{
-    std::string target(_difficulty, '0');
-
-    do {
-        _nonce++;
-        _hash = computeHash();
-    } while (_hash.substr(0, _difficulty) != target);
-}
-
-/**
- * @brief Finalize (no mining, useful when loading from DB)
- */
-void Block::finalize()
-{
-    _hash = computeHash();
 }
 
 std::vector<uint8_t> Block::serializeData() const
@@ -123,22 +103,31 @@ Block Block::deserialize(const std::vector<uint8_t>& buffer)
     std::string hash((const char*)&buffer[offset], hashLen);
     offset += hashLen;
 
-    // 3. timestamp
+    //3. merkelroot
+    uint32_t merkelrootlen;
+    memcpy(&merkelrootlen, &buffer[offset], sizeof(merkelrootlen));
+    offset += sizeof(merkelrootlen);
+
+    std::string merkelroot((const char*)&buffer[offset], merkelrootlen);
+    offset += merkelrootlen;
+
+
+    // 4. timestamp
     uint64_t timestamp;
     memcpy(&timestamp, &buffer[offset], sizeof(timestamp));
     offset += sizeof(timestamp);
 
-    // 4. difficulty
+    // 5. difficulty
     unsigned int difficulty;
     memcpy(&difficulty, &buffer[offset], sizeof(difficulty));
     offset += sizeof(difficulty);
 
-    // 5. nonce
+    // 6. nonce
     uint32_t nonce;
     memcpy(&nonce, &buffer[offset], sizeof(nonce));
     offset += sizeof(nonce);
 
-    // 6. transactions
+    // 7. transactions
     uint32_t count;
     memcpy(&count, &buffer[offset], sizeof(count));
     offset += sizeof(count);
@@ -159,6 +148,6 @@ Block Block::deserialize(const std::vector<uint8_t>& buffer)
     }
 
     // create block
-    Block b(prevHash,hash,timestamp,txs,nonce,difficulty);
+    Block b(prevHash, hash, merkelroot, timestamp, txs, nonce, difficulty);
     return b;
 }
