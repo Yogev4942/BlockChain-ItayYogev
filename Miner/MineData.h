@@ -1,6 +1,8 @@
 #pragma once
 #include <string>
 #include <vector>
+#include "Transaction.hpp"
+#include "json.hpp"
 #include "..\Project\Transaction.h"
 
 //A struct of all the data needed for the current mine
@@ -9,4 +11,6 @@ struct MineData {
     std::string previousBlockHash;
     uint32_t difficulty;
     std::vector<Transaction> transactions;
+
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(MineData,blockHeight,previousBlockHash,difficulty,transactions)
 };

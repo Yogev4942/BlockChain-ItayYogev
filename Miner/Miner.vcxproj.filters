@@ -16,8 +16,17 @@
     <Filter Include="Header Files\Utils">
       <UniqueIdentifier>{6a5f4440-01c9-471b-825a-7139f3e7bac8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Protocol">
+      <UniqueIdentifier>{c010319b-e203-4f62-88e3-9fc07587f232}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Block.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Transaction.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Miner.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -33,6 +42,27 @@
     <ClInclude Include="SerializationUtils.h">
       <Filter>Header Files\Utils</Filter>
     </ClInclude>
+    <ClInclude Include="json.hpp">
+      <Filter>Header Files\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="JsonSerializer.h">
+      <Filter>Header Files\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="JsonDeserializer.h">
+      <Filter>Header Files\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Message.hpp">
+      <Filter>Header Files\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="Response.hpp">
+      <Filter>Header Files\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="Request.hpp">
+      <Filter>Header Files\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="MessageType.hpp">
+      <Filter>Header Files\Protocol</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Miner.cpp">
@@ -42,15 +72,19 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="SerializationUtils.cpp">
+    <ClCompile Include="Transaction.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CryptoUtils.cpp">
+    <ClCompile Include="Block.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\Project\Block.cpp">
+    <ClCompile Include="SerializationUtils.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\Project\Transaction.cpp">
+    <ClCompile Include="CryptoUtils.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
