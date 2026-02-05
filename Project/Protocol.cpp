@@ -48,7 +48,50 @@ Message Protocol::createMessage(MessageType type, const std::vector<uint8_t>& pa
 {
     Message msg;
     msg.header.type = type;
-    msg.header.payloadSize = static_cast<uint32_t>(payload.size());
+    msg.header.payloadSize = static_cast<uint8_t>(payload.size());
     msg.payload = payload;
     return msg;
 }
+
+/*
+
+
+*
+*
+*   SPECIAUL SELERIZATION FUNCTIONS 
+*
+*
+
+//emptyqs
+std::vector<uint8_t> Protocol::serializeString(const Transaction& tx)
+{
+    return std::vector<uint8_t>();
+}
+
+std::vector<uint8_t> Protocol::serializeTransactionPayload(const Transaction& tx)
+{
+    std::vector<uint8_t> payload;
+
+    auto appendString = [&](const std::string& s) {
+        uint32_t len = static_cast<uint32_t>(s.size());
+        for (int i = 0; i < 4; ++i) payload.push_back((len >> (i * 8)) & 0xFF);
+        payload.insert(payload.end(), s.begin(), s.end());
+    };
+
+    auto appendRaw = [&](const void* data, size_t size) {
+        const uint8_t* bytes = static_cast<const uint8_t*>(data);
+        payload.insert(payload.end(), bytes, bytes + size);
+    };
+
+
+    
+    appendString(tx.getSender());
+    appendString(tx.getReciever());
+    appendRaw(&(tx.getAmount()), sizeof(double));
+    appendString(tx._signature);
+    appendRaw(&tx._timestamp, sizeof(uint64_t));
+    appendString(tx._transactionId);
+    
+    return payload;
+}
+*/
