@@ -16,6 +16,15 @@
     <Filter Include="Header Files\Utils">
       <UniqueIdentifier>{1de25fc3-7c6f-48fb-ab28-1e910dc92cd0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Protocol">
+      <UniqueIdentifier>{e53116f0-317a-4804-a8d3-9e4a74935a2d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Protocol\Requests">
+      <UniqueIdentifier>{1cbbff14-9a21-4f16-b65b-ab1da8d44905}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Protocol\Responses">
+      <UniqueIdentifier>{6e1125a7-1c6c-4dba-bad6-5a9b6bfaaf50}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="SerializationUtils.cpp">
@@ -64,7 +73,7 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Transaction.cpp">
-      <Filter>Resource Files</Filter>
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -118,6 +127,15 @@
     </ClInclude>
     <ClInclude Include="Transaction.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Message.h">
+      <Filter>Header Files\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="Json.h">
+      <Filter>Header Files\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="MessageType.h">
+      <Filter>Header Files\Protocol</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

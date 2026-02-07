@@ -1,0 +1,29 @@
+#pragma once
+#include "json.hpp"
+
+enum class MessageType {
+    // Requests
+    HELLO_REQUEST,
+    GET_WORK_REQUEST,
+    SUBMIT_BLOCK_REQUEST,
+    PING_REQUEST,
+
+    // Responses
+    HELLO_RESPONSE,
+    WORK_DATA_RESPONSE,
+    BLOCK_RESULT_RESPONSE,
+    PONG_RESPONSE,
+    ERROR_RESPONSE
+};
+
+NLOHMANN_JSON_SERIALIZE_ENUM(MessageType, {
+    {MessageType::HELLO_REQUEST, "HELLO_REQUEST"},
+    {MessageType::GET_WORK_REQUEST, "GET_WORK_REQUEST"},
+    {MessageType::SUBMIT_BLOCK_REQUEST, "SUBMIT_BLOCK_REQUEST"},
+    {MessageType::PING_REQUEST, "PING_REQUEST"},
+    {MessageType::HELLO_RESPONSE, "HELLO_RESPONSE"},
+    {MessageType::WORK_DATA_RESPONSE, "WORK_DATA_RESPONSE"},
+    {MessageType::BLOCK_RESULT_RESPONSE, "BLOCK_RESULT_RESPONSE"},
+    {MessageType::PONG_RESPONSE, "PONG_RESPONSE"},
+    {MessageType::ERROR_RESPONSE, "ERROR_RESPONSE"}
+    })

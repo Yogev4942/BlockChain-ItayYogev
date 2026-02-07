@@ -43,8 +43,11 @@
     <ClInclude Include="BlockChain.h" />
     <ClInclude Include="Chainstate.h" />
     <ClInclude Include="CryptoUtils.h" />
+    <ClInclude Include="Json.h" />
     <ClInclude Include="KeystoreCrypto.h" />
     <ClInclude Include="Mempool.h" />
+    <ClInclude Include="Message.h" />
+    <ClInclude Include="MessageType.h" />
     <ClInclude Include="picosha2.h" />
     <ClInclude Include="Protocol.h" />
     <ClInclude Include="SerializationUtils.h" />
