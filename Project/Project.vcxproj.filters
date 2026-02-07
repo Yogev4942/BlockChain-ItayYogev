@@ -137,5 +137,14 @@
     <ClInclude Include="MessageType.h">
       <Filter>Header Files\Protocol</Filter>
     </ClInclude>
+    <ClInclude Include="IRequest.h">
+      <Filter>Header Files\Protocol\Responses</Filter>
+    </ClInclude>
+    <ClInclude Include="JsonDeserializer.h">
+      <Filter>Header Files\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="JsonSerializer.h">
+      <Filter>Header Files\Utils</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
