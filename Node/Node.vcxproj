@@ -29,8 +29,8 @@
     <ClCompile Include="..\Project\sqlite3.c" />
     <ClCompile Include="..\Project\Storage.cpp" />
     <ClCompile Include="..\Project\Transaction.cpp" />
-    <ClCompile Include="Node.cpp" />
     <ClCompile Include="NodeMain.cpp" />
+    <ClCompile Include="‏‏Node.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Project\Block.h" />

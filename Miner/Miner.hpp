@@ -1,5 +1,6 @@
 #pragma once
 #include "..\Project\Block.h"
+#include "..\Project\picosha2.h"
 #include "MineData.h"
 
 class Miner 

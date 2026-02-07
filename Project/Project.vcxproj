@@ -45,6 +45,7 @@
     <ClInclude Include="CryptoUtils.h" />
     <ClInclude Include="KeystoreCrypto.h" />
     <ClInclude Include="Mempool.h" />
+    <ClInclude Include="NetworkSession.h" />
     <ClInclude Include="picosha2.h" />
     <ClInclude Include="Protocol.h" />
     <ClInclude Include="SerializationUtils.h" />

@@ -42,7 +42,7 @@ enum class MessageType : uint8_t
 struct MessageHeader
 {
     MessageType type;
-    uint8_t payloadSize;
+    uint32_t payloadSize;
 };
 
 struct Message
@@ -60,7 +60,7 @@ public:
     // Deserialize to Message
     static bool deserialize(const std::vector<uint8_t>& buffer, Message& outMsg);
 
-    static Message createMessage(MessageType type, const std::vector<uint8_t>& payload);
+    static Message createMessage(MessageType type, const std::vector<uint8_t>& payload = {});
 
 
 

@@ -1,6 +1,21 @@
-#include "Node.h"
+﻿#include "Node.h"
 #include <cstring>
 #include <iostream>
+
+
+
+/**
+ *       _____               _
+ *      / ____|             (_)
+ *     | (___   ___  ___ ___ _  ___  _ __
+ *      \___ \ / _ \/ __/ __| |/ _ \| '_ \
+ *      ____) |  __/\__ \__ \ | (_) | | | |
+ *     |_____/ \___||___/___/_|\___/|_| |_|
+ *
+ *
+ */
+
+
 
 class Session : public std::enable_shared_from_this<Session> {
 public:
@@ -31,9 +46,37 @@ private:
             });
     }
 
+
+
+
     void handle_message() {
-        //SWITCH CASE
+        /**
+         * @brief Dispatcher for incoming network messages based on Protocol types.
+         */
+        switch (type_) {
+        case MessageType::USER_TO_NODE_SEND_TX: {
+            // Logic: Parse transaction and add to Mempool
+            std::cout << "[Node] Received Transaction from Guest." << std::endl;
+            // Transaction tx = Protocol::deserializeTransaction(data_buffer_);
+            // node_->handleNewTransaction(tx);
+            break;
+        }
+
+        case MessageType::MINER_TO_NODE_GET_WORK: {
+            // Logic: Node acts as a provider, sending current Mempool data to Miner
+            std::cout << "[Node] Sending work data to Miner." << std::endl;
+            // Message work = Protocol::createMessage(MessageType::NODE_TO_MINER_WORK_DATA, someData);
+            // this->send(work); 
+            break;
+        }
+        }
+        read_header(); // Continue the loop
     }
+
+
+
+
+
 
     tcp::socket socket_;
     Node* node_;
@@ -43,6 +86,20 @@ private:
     std::vector<uint8_t> data_buffer_;
 };
 
+
+
+
+
+
+/*
+                 | |                        
+  _ __   ___   __| | ___    ___ _ __  _ __  
+ | '_ \ / _ \ / _` |/ _ \  / __| '_ \| '_ \ 
+ | | | | (_) | (_| |  __/ | (__| |_) | |_) |
+ |_| |_|\___/ \__,_|\___|  \___| .__/| .__/ 
+                               | |   | |    
+                               |_|   |_|    
+*/
 
 // Constructor implementation
 Node::Node(Blockchain* bc, Chainstate* cs, Mempool* mp, Storage* st)

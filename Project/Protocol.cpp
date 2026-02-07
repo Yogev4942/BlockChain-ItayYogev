@@ -1,24 +1,30 @@
 #include "Protocol.h"
 #include <cstring>
+#include "Protocol.h"
+#include <cstring>
 
-std::vector<uint8_t> Protocol::serialize(const Message& msg)
-{
+/**
+ * @brief Converts a Message object into a raw byte vector for transmission.
+ * Format: [Type (1 byte)] [PayloadSize (4 bytes)] [Payload (N bytes)]
+ */
+    std::vector<uint8_t> Protocol::serialize(const Message& msg) {
     std::vector<uint8_t> buffer;
 
-    // Header
+    // 1. Pack Message Type
     buffer.push_back(static_cast<uint8_t>(msg.header.type));
 
+    // 2. Pack Payload Size as 4-byte Little Endian
     uint32_t size = msg.header.payloadSize;
-    for (int i = 0; i < 4; ++i)
-    {
+    for (int i = 0; i < 4; ++i) {
         buffer.push_back(static_cast<uint8_t>((size >> (i * 8)) & 0xFF));
     }
 
-    // Payload
+    // 3. Pack Payload Data
     buffer.insert(buffer.end(), msg.payload.begin(), msg.payload.end());
 
     return buffer;
 }
+
 
 bool Protocol::deserialize(const std::vector<uint8_t>& buffer, Message& outMsg)
 {
@@ -44,15 +50,15 @@ bool Protocol::deserialize(const std::vector<uint8_t>& buffer, Message& outMsg)
     return true;
 }
 
-Message Protocol::createMessage(MessageType type, const std::vector<uint8_t>& payload)
-{
+/* @brief Factory method to create a Message object with proper header initialization.
+ */
+Message Protocol::createMessage(MessageType type, const std::vector<uint8_t>& payload) {
     Message msg;
     msg.header.type = type;
-    msg.header.payloadSize = static_cast<uint8_t>(payload.size());
+    msg.header.payloadSize = static_cast<uint32_t>(payload.size()); // Corrected to uint32
     msg.payload = payload;
     return msg;
 }
-
 /*
 
 
