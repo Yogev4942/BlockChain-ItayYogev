@@ -1,9 +1,8 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "Transaction.hpp"
-#include "..\Project\Json.h"
 #include "..\Project\Transaction.h"
+#include "..\Project\Json.h"
 
 //A struct of all the data needed for the current mine
 struct MineData {

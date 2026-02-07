@@ -1,4 +1,4 @@
-#include "Miner.hpp"
+#include "Miner.h"
 #include "..\Project\picosha2.h"
 #include <chrono>
 #include <iostream>

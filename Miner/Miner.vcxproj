@@ -124,12 +124,11 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="MineData.h" />
-    <ClInclude Include="Miner.hpp" />
+    <ClInclude Include="Miner.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Project\Block.cpp" />
     <ClCompile Include="..\Project\Transaction.cpp" />
-    <ClCompile Include="CryptoUtils.cpp" />
     <ClCompile Include="Miner.cpp" />
     <ClCompile Include="Test(forPresentation).cpp" />
   </ItemGroup>
