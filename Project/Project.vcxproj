@@ -43,6 +43,8 @@
     <ClInclude Include="BlockChain.h" />
     <ClInclude Include="Chainstate.h" />
     <ClInclude Include="CryptoUtils.h" />
+    <ClInclude Include="HelloRequest.h" />
+    <ClInclude Include="HelloResponse.h" />
     <ClInclude Include="IRequest.h" />
     <ClInclude Include="IResponse.h" />
     <ClInclude Include="Json.h" />
@@ -52,11 +54,16 @@
     <ClInclude Include="Mempool.h" />
     <ClInclude Include="Message.h" />
     <ClInclude Include="MessageType.h" />
+    <ClInclude Include="MineData.h" />
+    <ClInclude Include="MineDataRequest.h" />
+    <ClInclude Include="MineDataResponse.h" />
     <ClInclude Include="picosha2.h" />
     <ClInclude Include="Protocol.h" />
     <ClInclude Include="SerializationUtils.h" />
     <ClInclude Include="sqlite3.h" />
     <ClInclude Include="Storage.h" />
+    <ClInclude Include="SubmitBlockRequest.h" />
+    <ClInclude Include="SubmitBlockResponse.h" />
     <ClInclude Include="tiny_aes.h" />
     <ClInclude Include="Transaction.h" />
     <ClInclude Include="Wallet.h" />

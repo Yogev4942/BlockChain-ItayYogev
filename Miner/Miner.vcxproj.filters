@@ -7,7 +7,6 @@
     <ClCompile Include="Test(forPresentation).cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="MineData.h" />
     <ClInclude Include="Miner.h" />
   </ItemGroup>
 </Project>

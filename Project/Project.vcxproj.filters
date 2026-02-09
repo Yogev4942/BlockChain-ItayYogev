@@ -137,14 +137,38 @@
     <ClInclude Include="MessageType.h">
       <Filter>Header Files\Protocol</Filter>
     </ClInclude>
-    <ClInclude Include="IRequest.h">
-      <Filter>Header Files\Protocol\Responses</Filter>
-    </ClInclude>
     <ClInclude Include="JsonDeserializer.h">
       <Filter>Header Files\Utils</Filter>
     </ClInclude>
     <ClInclude Include="JsonSerializer.h">
       <Filter>Header Files\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="IRequest.h">
+      <Filter>Header Files\Protocol\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="IResponse.h">
+      <Filter>Header Files\Protocol\Responses</Filter>
+    </ClInclude>
+    <ClInclude Include="MineDataRequest.h">
+      <Filter>Header Files\Protocol\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="HelloRequest.h">
+      <Filter>Header Files\Protocol\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="SubmitBlockRequest.h">
+      <Filter>Header Files\Protocol\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="HelloResponse.h">
+      <Filter>Header Files\Protocol\Responses</Filter>
+    </ClInclude>
+    <ClInclude Include="MineDataResponse.h">
+      <Filter>Header Files\Protocol\Responses</Filter>
+    </ClInclude>
+    <ClInclude Include="MineData.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SubmitBlockResponse.h">
+      <Filter>Header Files\Protocol\Responses</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

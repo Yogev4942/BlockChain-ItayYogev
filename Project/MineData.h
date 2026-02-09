@@ -11,5 +11,5 @@ struct MineData {
     uint32_t difficulty;
     std::vector<Transaction> transactions;
 
-    NLOHMANN_DEFINE_TYPE_INTRUSIVE(MineData,blockHeight,previousBlockHash,difficulty,transactions)
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(MineData, blockHeight, previousBlockHash, difficulty, transactions)
 };
