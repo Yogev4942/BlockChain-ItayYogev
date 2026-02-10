@@ -7,6 +7,16 @@
     <ClCompile Include="Test(forPresentation).cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Miner.h" />
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{cfc32db9-a133-45c3-adc1-d89a719d5d65}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Miner.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TcpClient.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
