@@ -2,14 +2,14 @@
 #include <string>
 #include <vector>
 #include <cstdint>
-
+//Using either widnows or linux's API accordingly (so code will be able to run on either OS)
 #ifdef _WIN32
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #pragma comment(lib, "ws2_32.lib")
 typedef SOCKET SocketHandle;
 #define INVALID_SOCKET_HANDLE INVALID_SOCKET
-#else
+#else 
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>

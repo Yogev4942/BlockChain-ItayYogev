@@ -1,5 +1,5 @@
-#include "Miner.hpp"
-#include "picosha2.h"
+#include "Miner.h"
+#include "..\Project\picosha2.h"
 #include <chrono>
 #include <iostream>
 

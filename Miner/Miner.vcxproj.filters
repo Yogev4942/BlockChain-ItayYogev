@@ -5,6 +5,7 @@
     <ClCompile Include="..\Project\Transaction.cpp" />
     <ClCompile Include="Miner.cpp" />
     <ClCompile Include="Test(forPresentation).cpp" />
+    <ClCompile Include="TcpClient.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Header Files">
