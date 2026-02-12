@@ -2,9 +2,7 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="..\Project\Block.cpp" />
-    <ClCompile Include="..\Project\Transaction.cpp" />
     <ClCompile Include="Miner.cpp" />
-    <ClCompile Include="Test(forPresentation).cpp" />
     <ClCompile Include="TcpClient.cpp" />
     <ClCompile Include="MinerConnection.cpp" />
   </ItemGroup>
