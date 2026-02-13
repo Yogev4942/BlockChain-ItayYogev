@@ -6,10 +6,22 @@
     <ClCompile Include="TcpClient.cpp" />
     <ClCompile Include="MinerConnection.cpp" />
     <ClCompile Include="MinerMain.cpp" />
+    <ClCompile Include="..\Project\CryptoUtils.cpp">
+      <Filter>FromProject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\SerializationUtils.cpp">
+      <Filter>FromProject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\Transaction.cpp">
+      <Filter>FromProject</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Header Files">
       <UniqueIdentifier>{cfc32db9-a133-45c3-adc1-d89a719d5d65}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="FromProject">
+      <UniqueIdentifier>{6d7ed61c-0c5f-4f48-b9f3-55d95f983a0f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

@@ -16,6 +16,7 @@ public:
 	Message() = default;
 	Message(MessageType t) : type(t), id(generateId()) {}
 
+	std::string getId() { return this->id; }
 	virtual nlohmann::json toJson() const = 0;
 	virtual void fromJson(const nlohmann::json& j) = 0;
 };

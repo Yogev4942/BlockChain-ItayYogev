@@ -129,6 +129,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Project\Block.cpp" />
+    <ClCompile Include="..\Project\CryptoUtils.cpp" />
+    <ClCompile Include="..\Project\SerializationUtils.cpp" />
+    <ClCompile Include="..\Project\Transaction.cpp" />
     <ClCompile Include="Miner.cpp" />
     <ClCompile Include="MinerConnection.cpp" />
     <ClCompile Include="MinerMain.cpp" />

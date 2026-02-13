@@ -73,7 +73,7 @@ void Miner::constructBlock()
 }
 
 /*
-* @brief: "mining" the block, calculating proper hashes until the number of 0s is good
+* @brief: "mining" the block, calculating proper hashes until the number of 0s in the beginning is the same as difficulty
 */
 void Miner::mineBlock() 
 {
@@ -99,7 +99,7 @@ void Miner::mineBlock()
                 << "\nFinal Hash: " << hash << "\nTime Taken: " << duration.count() << " milliseconds\n" <<  std::endl;
             break;
         }
-        if (attempts % 10    == 0)
+        if (attempts % 100    == 0)
             std::cout << "Attempt: " << attempts << " Current hash: " << hash << std::endl;
 
         nonce++;
