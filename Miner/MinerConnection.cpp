@@ -1,8 +1,10 @@
 #include "MinerConnection.h"
 #include <iostream>
 
-MinerConnection::MinerConnection(const std::string& nodeAddress, int port)
-    : _client(std::make_unique<TcpClient>(nodeAddress, port))
+MinerConnection::MinerConnection(const std::string& minerAddress, const std::string& nodeAddress, int port)
+    : _client(std::make_unique<TcpClient>(nodeAddress, port)),
+    _miner(std::make_unique<Miner>(minerAddress)),
+    _minerId(minerAddress)
 {
 }
 
@@ -59,24 +61,24 @@ bool MinerConnection::receiveJson(nlohmann::json& message) {
     }
 }
 
-bool MinerConnection::connect(const std::string& minerId) {
-    _minerId = minerId;
-
+bool MinerConnection::connect() {
     if (!_client->connect()) {
         std::cerr << "Failed to connect to node" << std::endl;
         return false;
     }
 
-    HelloRequest req(minerId);
+    HelloRequest req(_minerId);
     HelloResponse resp;
 
     if (!sendAndWait(req, resp)) {
         std::cerr << "Handshake failed" << std::endl;
+        disconnect();
         return false;
     }
 
     if (resp.isError()) {
         std::cerr << "Handshake rejected: " << resp.error << std::endl;
+        disconnect();
         return false;
     }
 
@@ -124,6 +126,74 @@ bool MinerConnection::submitBlock(const Block& block, BlockSubmitResult& resultO
     resultOut.reason = resp.getReason();
 
     return !resp.isError();
+}
+
+bool MinerConnection::mineNextBlock() {
+
+    // Step 1: Request work
+    std::cout << "Requesting work from node..." << std::endl;
+    MineData work;
+    if (!requestWork(work)) {
+        std::cerr << "Failed to get work" << std::endl;
+        return false;
+    }
+
+    std::cout << "   Received work:" << std::endl;
+    std::cout << "   Block Height: " << work.blockHeight << std::endl;
+    std::cout << "   Difficulty: " << work.difficulty << std::endl;
+    std::cout << "   Transactions: " << work.transactions.size() << std::endl;
+    std::cout << std::endl;
+
+    _miner->setMineData(work);
+
+    // Step 3: Build block
+    std::cout << "Building block #" << work.blockHeight << "..." << std::endl;
+    _miner->constructBlock(); 
+    std::cout << "Block constructed" << std::endl;
+    std::cout << std::endl;
+
+    // Step 4: Mine (Proof of Work)
+    std::cout << "Mining block (difficulty " << work.difficulty << ")..." << std::endl;
+    auto startTime = std::chrono::high_resolution_clock::now();
+
+    _miner->mineBlock();
+
+    auto endTime = std::chrono::high_resolution_clock::now();
+    auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(endTime - startTime);
+    std::cout << "Mining completed in " << duration.count() << "ms" << std::endl;
+    std::cout << std::endl;
+
+    // Step 5: Validate our own work
+    std::cout << "Validating block..." << std::endl;
+    if (!_miner->validateBlock()) {
+        std::cerr << "Self-validation failed!" << std::endl;
+        std::cerr << "   This is a bug in the miner code." << std::endl;
+        return false;
+    }
+    std::cout << "Block validated" << std::endl;
+    std::cout << std::endl;
+
+    // Step 6: Submit to node
+    std::cout << "Submitting block to node..." << std::endl;
+    BlockSubmitResult result;
+    if (!submitBlock(_miner->getMinedBlock(), result)) {  
+        std::cerr << "  Failed to submit (network error)" << std::endl;
+        return false;
+    }
+
+    // Step 7: Report result
+    std::cout << std::endl;
+    if (result.accepted) {
+        std::cout << "  BLOCK ACCEPTED!" << std::endl;
+        std::cout << "  - Block Hash: " << result.blockHash << std::endl;
+    }
+    else {
+        std::cout << "  Block rejected: " << result.reason << std::endl;
+        std::cout << "   (Likely someone else mined the block first)" << std::endl;
+    }
+    std::cout << std::endl;
+
+    return result.accepted;
 }
 
 template<typename TRequest, typename TResponse>

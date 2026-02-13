@@ -63,7 +63,7 @@ std::string Miner::buildMerkleTree(std::vector<Transaction> allTransactions)
     return allHashes[0]; //eventually only one will remain which is the merkle root
 }
 
-void Miner::constructblock()
+void Miner::constructBlock()
 {
     Transaction coinbaseTx = createCoinbaseTx();
     std::vector<Transaction> blockTransactions;

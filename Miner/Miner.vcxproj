@@ -131,6 +131,7 @@
     <ClCompile Include="..\Project\Block.cpp" />
     <ClCompile Include="Miner.cpp" />
     <ClCompile Include="MinerConnection.cpp" />
+    <ClCompile Include="MinerMain.cpp" />
     <ClCompile Include="TcpClient.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
