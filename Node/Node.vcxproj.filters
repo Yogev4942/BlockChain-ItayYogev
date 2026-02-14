@@ -27,9 +27,6 @@
     <ClCompile Include="..\Project\CryptoUtils.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project\Protocol.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="..\Project\SerializationUtils.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -72,9 +69,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\Project\CryptoUtils.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Project\Protocol.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\Project\SerializationUtils.h">

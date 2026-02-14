@@ -1,4 +1,5 @@
 #include "ClientHandler.h"
+#include "..\Project\MessageType.h"
 #include <iostream>
 
 ClientHandler::ClientHandler(ClientConnection* conn, Node* node)
@@ -148,7 +149,7 @@ void ClientHandler::handleHello(const HelloRequest& req) {
     _clientId = req.getMinerId();
     _authenticated = true;
 
-    resp.setNodeInfo("node_main", "1.0.0");
+    resp.setNodeInfo("node_main");
     resp.success = true;
 
     sendJson(resp.toJson());
@@ -162,7 +163,7 @@ void ClientHandler::handleMineDataRequest(const MineDataRequest& req) {
 
     try {
         // Use Node to get mining work
-        MineData work = _node->getMiningWork();
+        MineData work = _node->getMiningWorkData();
 
         resp.setMineData(work);
         resp.success = true;

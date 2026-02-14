@@ -24,7 +24,6 @@
     <ClCompile Include="..\Project\Chainstate.cpp" />
     <ClCompile Include="..\Project\CryptoUtils.cpp" />
     <ClCompile Include="..\Project\Mempool.cpp" />
-    <ClCompile Include="..\Project\Protocol.cpp" />
     <ClCompile Include="..\Project\SerializationUtils.cpp" />
     <ClCompile Include="..\Project\sqlite3.c" />
     <ClCompile Include="..\Project\Storage.cpp" />
@@ -38,7 +37,6 @@
   <ItemGroup>
     <ClInclude Include="..\Project\Block.h" />
     <ClInclude Include="..\Project\CryptoUtils.h" />
-    <ClInclude Include="..\Project\Protocol.h" />
     <ClInclude Include="..\Project\SerializationUtils.h" />
     <ClInclude Include="..\Project\sqlite3.h" />
     <ClInclude Include="..\Project\Transaction.h" />

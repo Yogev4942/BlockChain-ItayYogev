@@ -1,47 +1,48 @@
 #include "Node.h"
+#include "..\Project\MessageType.h"
 #include <cstring>
 #include <iostream>
 
-class Session : public std::enable_shared_from_this<Session> {
-public:
-    Session(tcp::socket socket, Node* node) : socket_(std::move(socket)), node_(node) {}
-    void start() { read_header(); }
-
-private:
-    void read_header() {
-        auto self = shared_from_this();
-        asio::async_read(socket_, asio::buffer(header_buffer_, 5), [this, self](std::error_code ec, std::size_t) {
-            if (!ec) {
-                type_ = static_cast<MessageType>(header_buffer_[0]);
-
-                std::memcpy(&length_, &header_buffer_[1], 4);
-
-                data_buffer_.resize(length_);
-                read_body();
-            }
-            });
-    }
-
-    void read_body() {
-        auto self = shared_from_this();
-        asio::async_read(socket_, asio::buffer(data_buffer_.data(), length_), [this, self](std::error_code ec, std::size_t) {
-            if (!ec) {
-                handle_message();
-            }
-            });
-    }
-
-    void handle_message() {
-        //SWITCH CASE
-    }
-
-    tcp::socket socket_;
-    Node* node_;
-    uint8_t header_buffer_[5];
-    MessageType type_;
-    uint32_t length_;
-    std::vector<uint8_t> data_buffer_;
-};
+//class Session : public std::enable_shared_from_this<Session> {
+//public:
+//    Session(tcp::socket socket, Node* node) : socket_(std::move(socket)), node_(node) {}
+//    void start() { read_header(); }
+//
+//private:
+//    void read_header() {
+//        auto self = shared_from_this();
+//        asio::async_read(socket_, asio::buffer(header_buffer_, 5), [this, self](std::error_code ec, std::size_t) {
+//            if (!ec) {
+//                type_ = static_cast<MessageType>(header_buffer_[0]);
+//
+//                std::memcpy(&length_, &header_buffer_[1], 4);
+//
+//                data_buffer_.resize(length_);
+//                read_body();
+//            }
+//            });
+//    }
+//
+//    void read_body() {
+//        auto self = shared_from_this();
+//        asio::async_read(socket_, asio::buffer(data_buffer_.data(), length_), [this, self](std::error_code ec, std::size_t) {
+//            if (!ec) {
+//                handle_message();
+//            }
+//            });
+//    }
+//
+//    void handle_message() {
+//        //SWITCH CASE
+//    }
+//
+//    tcp::socket socket_;
+//    Node* node_;
+//    uint8_t header_buffer_[5];
+//    MessageType type_;
+//    uint32_t length_;
+//    std::vector<uint8_t> data_buffer_;
+//};
 
 
 // Constructor implementation
@@ -57,54 +58,74 @@ void Node::runServer(int port) {
     _server_thread = std::thread([this]() { _io_context.run(); });
 }
 
-void Node::do_accept() {
-    _acceptor->async_accept([this](std::error_code ec, tcp::socket socket) {
-        if (!ec) std::make_shared<Session>(std::move(socket), this)->start();
-        do_accept();
-        });
-}
+//void Node::do_accept() {
+//    _acceptor->async_accept([this](std::error_code ec, tcp::socket socket) {
+//        if (!ec) std::make_shared<Session>(std::move(socket), this)->start();
+//        do_accept();
+//        });
+//}
 
 bool Node::handleNewTransaction(const Transaction& tx) {
+    // Lock mempool and storage for validation
+    std::lock_guard<std::mutex> mempoolLock(_mempoolMutex);
+    std::lock_guard<std::mutex> storageLock(_storageMutex);
+    std::lock_guard<std::mutex> chainstateLock(_chainstateMutex);
+
     if (!validateTransaction(tx)) return false;
-    // ntx = { tx, 0 }; 
-    // return _mempool->addTransaction(ntx);
+
+    fulltx ntx;
+    ntx.tx = tx;
+    ntx.fee = 0; //not using fees for this point in time
+    _mempool->addTransaction(ntx);
     std::cout << "[Node Logic] Transaction validated and added to mempool." << std::endl;
     return true;
 }
 
 bool Node::handleNewBlock(const Block& b) {
+    // Lock blockchain for writing
+    std::lock_guard<std::mutex> blockchainLock(_blockchainMutex);
+    std::lock_guard<std::mutex> mempoolLock(_mempoolMutex);
+    std::lock_guard<std::mutex> chainstateLock(_chainstateMutex);
+    
+    
     std::cout << "[Node Logic] Received new block. Hash: " << b.getHash() << std::endl;
     return true;
 }
 
-// validateTransaction, isDuplicate, hasEnoughFunds
-
 bool Node::validateTransaction(const Transaction& tx) {
-	if (!tx.verifySignature()) return false;
-	if (isDuplicate(tx)) return false;
-	if (!hasEnoughFunds(tx)) return false;
-	return tx.getAmount() > 0;
+    // Note: Mutexes already locked by caller (handleNewTransaction)
+    if (!tx.verifySignature()) return false;
+    if (isDuplicate(tx)) return false;
+    if (!hasEnoughFunds(tx)) return false;
+    return tx.getAmount() > 0;
 }
 
 bool Node::isDuplicate(const Transaction& tx) const {
-	Transaction temp;
-	return _mempool->hasTransaction(tx.getId()) || _storage->loadTransaction(tx.getId(), temp);
+    // Note: Mutexes already locked by caller
+    Transaction temp;
+    return _mempool->hasTransaction(tx.getId()) || _storage->loadTransaction(tx.getId(), temp);
 }
 
 bool Node::hasEnoughFunds(const Transaction& tx) const {
-	double balance = _chainstate->calculateBalance(tx.getSender());
-	double pending = 0;
-	for (const auto& ptx : _mempool->getAllTransactions()) {
-		if (ptx.getSender() == tx.getSender()) pending += ptx.getAmount();
-	}
-	return balance >= (pending + tx.getAmount());
+    // Note: Mutexes already locked by caller
+    double balance = _chainstate->calculateBalance(tx.getSender());
+    double pending = 0;
+    for (const auto& ptx : _mempool->getAllTransactions()) {
+        if (ptx.getSender() == tx.getSender()) pending += ptx.getAmount();
+    }
+    return balance >= (pending + tx.getAmount());
 }
 
-MineData Node::getMiningWorkData() 
-{
+MineData Node::getMiningWorkData() {
+    // Lock blockchain and mempool for reading
+    std::lock_guard<std::mutex> blockchainLock(_blockchainMutex);
+    std::lock_guard<std::mutex> mempoolLock(_mempoolMutex);
+
     MineData currData;
-    currData.blockHeight = this->_blockchain->getHeight();
-    currData.difficulty = this->_blockchain->getDifficulty();
-    currData.previousBlockHash = this->_blockchain->getLatestBlock().getHash();
-    currData.transactions = this->_mempool->getAllTransactions();
+    currData.blockHeight = _blockchain->getHeight();
+    currData.difficulty = _blockchain->getDifficulty();
+    currData.previousBlockHash = _blockchain->getLatestBlock().getHash();
+    currData.transactions = _mempool->getAllTransactions();
+
+    return currData; 
 }
