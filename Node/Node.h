@@ -10,7 +10,7 @@
 #include "Transaction.h"
 #include "Block.h"
 #include "Protocol.h"
-
+#include "..\Project\MineData.h"
 #include <iostream>
 #include <vector>
 #include <memory>
@@ -40,4 +40,5 @@ public:
     void runServer(int port);
     bool handleNewTransaction(const Transaction& tx);
     bool handleNewBlock(const Block& b);
+    MineData getMiningWorkData();
 };

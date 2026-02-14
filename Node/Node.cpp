@@ -99,3 +99,12 @@ bool Node::hasEnoughFunds(const Transaction& tx) const {
 	}
 	return balance >= (pending + tx.getAmount());
 }
+
+MineData Node::getMiningWorkData() 
+{
+    MineData currData;
+    currData.blockHeight = this->_blockchain->getHeight();
+    currData.difficulty = 3;
+    currData.previousBlockHash = this->_blockchain->getLatestBlock().getHash();
+    currData.transactions = this->_mempool->getAllTransactions();
+}
