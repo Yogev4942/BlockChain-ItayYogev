@@ -68,7 +68,7 @@ void NodeServer::cleanupDisconnectedClients() {
     );
 }
 
-size_t NodeServer::getClientCount() const {
+size_t NodeServer::getClientCount() {
     std::lock_guard<std::mutex> lock(_clientsMutex);
     return _clients.size();
 }

@@ -6,8 +6,7 @@
 #include <thread>
 #include <mutex>
 #include <atomic>
-
-class Node;
+#include "Node.h"
 
 // Manages all miner/client connections
 class NodeServer {
@@ -31,6 +30,6 @@ public:
     bool start();
     void stop();
 
-    size_t getClientCount() const;
+    size_t getClientCount();
     bool isRunning() const { return _running; }
 };

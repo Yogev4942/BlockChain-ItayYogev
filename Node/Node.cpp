@@ -58,12 +58,12 @@ void Node::runServer(int port) {
     _server_thread = std::thread([this]() { _io_context.run(); });
 }
 
-//void Node::do_accept() {
-//    _acceptor->async_accept([this](std::error_code ec, tcp::socket socket) {
-//        if (!ec) std::make_shared<Session>(std::move(socket), this)->start();
-//        do_accept();
-//        });
-//}
+void Node::do_accept() {
+    /*_acceptor->async_accept([this](std::error_code ec, tcp::socket socket) {
+        if (!ec) std::make_shared<Session>(std::move(socket), this)->start();
+        do_accept();
+        });*/
+}
 
 bool Node::handleNewTransaction(const Transaction& tx) {
     // Lock mempool and storage for validation
