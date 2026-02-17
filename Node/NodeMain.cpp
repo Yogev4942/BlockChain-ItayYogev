@@ -82,13 +82,13 @@ int main() {
         std::cout << "          NODE IS RUNNING" << std::endl;
         std::cout << "========================================" << std::endl;
         std::cout << "Port 8080: P2P Network (Node <-> Node)" << std::endl;
-        std::cout << "Port 8334: Miner/Client Server" << std::endl;
+        std::cout << "Port 8334: Miner/Client Server (Miner/Client <-> Node)" << std::endl;
         std::cout << "========================================" << std::endl;
         std::cout << std::endl;
 
         // Status monitoring
         while (true) {
-            std::this_thread::sleep_for(std::chrono::seconds(30));
+            std::this_thread::sleep_for(std::chrono::seconds(10));
 
             std::cout << "[Status] Height: " << blockchain->getHeight()
                 << " | Miners: " << minerServer.getClientCount()

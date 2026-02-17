@@ -87,9 +87,13 @@ bool Node::handleNewBlock(const Block& b) {
     std::lock_guard<std::mutex> mempoolLock(_mempoolMutex);
     std::lock_guard<std::mutex> chainstateLock(_chainstateMutex);
     
-    
-    std::cout << "[Node Logic] Received new block. Hash: " << b.getHash() << std::endl;
-    return true;
+    if (_blockchain->validateBlock(b)) {
+        std::cout << "[Node Logic] Received new block. Hash: " << b.getHash() << std::endl;
+        _blockchain->addBlock(b);
+        return true;
+    }
+    std::cout << "[Node Logic] Received Invalid block." << std::endl;
+    return false;
 }
 
 bool Node::validateTransaction(const Transaction& tx) {

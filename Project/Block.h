@@ -5,7 +5,7 @@
 #include "Transaction.h"
 
 /**
- * @brief Simple block structure (no PoW yet).
+ * @brief Simple block structure.
  * This block only groups transactions and links to the previous block.
  */
 

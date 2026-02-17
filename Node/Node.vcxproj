@@ -35,7 +35,6 @@
     <ClCompile Include="TcpServer.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\Project\Block.h" />
     <ClInclude Include="..\Project\CryptoUtils.h" />
     <ClInclude Include="..\Project\SerializationUtils.h" />
     <ClInclude Include="..\Project\sqlite3.h" />
