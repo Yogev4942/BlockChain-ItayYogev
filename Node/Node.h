@@ -40,7 +40,9 @@ public:
     Node(Blockchain* bc, Chainstate* cs, Mempool* mp, Storage* st);
 
     void runServer(int port);
+    //handling client
     bool handleNewTransaction(const Transaction& tx);
+    //handling miner
     bool handleNewBlock(const Block& b);
     MineData getMiningWorkData();
 };

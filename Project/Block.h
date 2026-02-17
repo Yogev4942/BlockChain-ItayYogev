@@ -21,7 +21,7 @@ private:
     // Proof-of-Work fields
     uint32_t _nonce;
     unsigned int _difficulty;
-    NLOHMANN_DEFINE_TYPE_INTRUSIVE(Block, _prevHash, _hash, _merkelroot, _timestamp, _transactions)
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(Block, _prevHash, _hash, _merkelroot, _timestamp, _transactions,_nonce,_difficulty)
 
 public:
     // Constructor

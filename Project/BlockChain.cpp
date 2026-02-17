@@ -71,6 +71,7 @@ bool Blockchain::validateBlock(const Block& block) const
             return false;  // Invalid transaction
         }
     }
+    return true;
 }
 
 

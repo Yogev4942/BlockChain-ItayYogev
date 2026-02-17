@@ -10,6 +10,7 @@ Transaction Miner::createCoinbaseTx()
 {
     double reward = calculateBlockReward(); 
     Transaction coinbaseTx("", this->_minerAddress, reward, time(nullptr), "");
+    coinbaseTx.setSignature("SIG");
     coinbaseTx.computeId();
     return coinbaseTx;
 
@@ -69,6 +70,14 @@ void Miner::constructBlock()
     std::vector<Transaction> blockTransactions;
     blockTransactions.push_back(coinbaseTx);
     blockTransactions.insert(blockTransactions.end(), _currentData.transactions.begin(), _currentData.transactions.end());
+    for (const auto& tx : blockTransactions)
+    {
+        if (tx.verifySignature()) //extra verifiction although mempool txs should be verified
+        {
+            blockTransactions.push_back(tx);
+        }
+    }
+
     this->_blockInConstruction = Block(_currentData.previousBlockHash, "",buildMerkleTree(blockTransactions), time(nullptr), blockTransactions, 0, _currentData.difficulty);
 }
 

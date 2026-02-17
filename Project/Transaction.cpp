@@ -43,6 +43,9 @@ void Transaction::computeId() { _transactionId = hashTransaction(); }
 void Transaction::setSignature(const std::string& s) { _signature = s; }
 
 bool Transaction::verifySignature() const {
+    if (this->_senderPublicKey == "") {
+        return true; //coinbase exception for test
+    }
     auto data = serializeWithoutSignature();
     std::string bin(data.begin(), data.end());
     // CryptoUtils::verifySignature(publicKey, data, signature) expected interface

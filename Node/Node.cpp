@@ -105,13 +105,11 @@ bool Node::validateTransaction(const Transaction& tx) {
 }
 
 bool Node::isDuplicate(const Transaction& tx) const {
-    // Note: Mutexes already locked by caller
     Transaction temp;
     return _mempool->hasTransaction(tx.getId()) || _storage->loadTransaction(tx.getId(), temp);
 }
 
 bool Node::hasEnoughFunds(const Transaction& tx) const {
-    // Note: Mutexes already locked by caller
     double balance = _chainstate->calculateBalance(tx.getSender());
     double pending = 0;
     for (const auto& ptx : _mempool->getAllTransactions()) {
