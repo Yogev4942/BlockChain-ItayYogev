@@ -30,7 +30,7 @@ void printMenu() {
 void pause() {
     std::cout << std::endl;
     std::cout << "Press Enter to continue...";
-    std::cin.ignore();
+    //std::cin.ignore();
     std::cin.get();
 }
 
@@ -62,12 +62,12 @@ int main() {
         nodeHost = "127.0.0.1";
     }
 
-    std::cout << "Enter node port (default: 8080): ";
+    std::cout << "Enter node port (default: 8334): ";
     std::string portStr;
     std::getline(std::cin, portStr);
 
     if (portStr.empty()) {
-        nodePort = 8080;
+        nodePort = 8334;
     }
     else {
         try {
