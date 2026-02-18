@@ -123,30 +123,19 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Block.hpp" />
-    <ClInclude Include="CryptoUtils.h" />
-    <ClInclude Include="json.hpp" />
-    <ClInclude Include="JsonDeserializer.h" />
-    <ClInclude Include="JsonSerializer.h" />
-    <ClInclude Include="Message.hpp" />
-    <ClInclude Include="MineData.h" />
-    <ClInclude Include="Miner.hpp" />
-    <ClInclude Include="picosha2.h" />
-    <ClInclude Include="Request.hpp" />
-    <ClInclude Include="MessageType.hpp" />
-    <ClInclude Include="Response.hpp" />
-    <ClInclude Include="SerializationUtils.h" />
-    <ClInclude Include="Transaction.hpp" />
+    <ClInclude Include="Miner.h" />
+    <ClInclude Include="MinerConnection.h" />
+    <ClInclude Include="TcpClient.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Project\Block.cpp" />
+    <ClCompile Include="..\Project\CryptoUtils.cpp" />
+    <ClCompile Include="..\Project\SerializationUtils.cpp" />
     <ClCompile Include="..\Project\Transaction.cpp" />
-    <ClCompile Include="Block.cpp" />
-    <ClCompile Include="CryptoUtils.cpp" />
     <ClCompile Include="Miner.cpp" />
-    <ClCompile Include="SerializationUtils.cpp" />
-    <ClCompile Include="Test(forPresentation).cpp" />
-    <ClCompile Include="Transaction.cpp" />
+    <ClCompile Include="MinerConnection.cpp" />
+    <ClCompile Include="MinerMain.cpp" />
+    <ClCompile Include="TcpClient.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,20 +1,17 @@
 #pragma once
-
-// Networking
 #include "..\asio-master\asio\include\asio.hpp" 
-
-#include "BlockChain.h"
-#include "Chainstate.h"
-#include "Mempool.h"
-#include "Storage.h"
-#include "Transaction.h"
-#include "Block.h"
-#include "Protocol.h"
-
+#include "..\Project\BlockChain.h"
+#include "..\Project\Chainstate.h"
+#include "..\Project\Mempool.h"
+#include "..\Project\Storage.h"
+#include "..\Project\Transaction.h"
+#include "..\Project\Block.h"
+#include "..\Project\MineData.h"
 #include <iostream>
 #include <vector>
 #include <memory>
 #include <thread>
+#include <mutex>
 
 using asio::ip::tcp;
 
@@ -29,6 +26,11 @@ private:
     std::unique_ptr<tcp::acceptor> _acceptor;
     std::thread _server_thread;
 
+    mutable std::mutex _blockchainMutex;
+    mutable std::mutex _mempoolMutex;
+    mutable std::mutex _chainstateMutex;
+    mutable std::mutex _storageMutex;
+
     bool validateTransaction(const Transaction& tx);
     bool isDuplicate(const Transaction& tx) const;
     bool hasEnoughFunds(const Transaction& tx) const;
@@ -38,6 +40,9 @@ public:
     Node(Blockchain* bc, Chainstate* cs, Mempool* mp, Storage* st);
 
     void runServer(int port);
+    //handling client
     bool handleNewTransaction(const Transaction& tx);
+    //handling miner
     bool handleNewBlock(const Block& b);
+    MineData getMiningWorkData();
 };

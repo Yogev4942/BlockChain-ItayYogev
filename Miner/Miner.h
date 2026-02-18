@@ -1,6 +1,6 @@
 #pragma once
 #include "..\Project\Block.h"
-#include "MineData.h"
+#include "..\Project\MineData.h"
 
 class Miner 
 {
@@ -16,12 +16,16 @@ public:
 	Transaction createCoinbaseTx();
 	double calculateBlockReward();
 	std::string buildMerkleTree(std::vector<Transaction> allTranasctions);
-	void constructblock();
+	void constructBlock();
 	//block mining
 	void mineBlock();
 	//block validation
 	bool validateBlock();
 
-	//To show miner's logic in Sprint3 Presentation
-	void SetMineData(MineData dataForTest) { this->_currentData = dataForTest; }
+	//Setters
+	void setMineData(MineData dataForTest) { this->_currentData = dataForTest; }
+	//Getters
+	Block getMinedBlock() { return this->_blockInConstruction; }
+	std::string getMinerAddress() const { return _minerAddress; }
+	const MineData& getCurrentMineData() const { return _currentData; }
 };
