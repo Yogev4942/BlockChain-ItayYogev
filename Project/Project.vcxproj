@@ -43,6 +43,8 @@
     <ClInclude Include="BlockChain.h" />
     <ClInclude Include="Chainstate.h" />
     <ClInclude Include="CryptoUtils.h" />
+    <ClInclude Include="GetBalanceRequest.h" />
+    <ClInclude Include="GetBalanceResponse.h" />
     <ClInclude Include="HelloRequest.h" />
     <ClInclude Include="HelloResponse.h" />
     <ClInclude Include="IRequest.h" />
