@@ -9,6 +9,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Miner", "..\Miner\Miner.vcx
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Node", "..\Node\Node.vcxproj", "{6C419B31-1E17-44DF-896B-5D91BC30519D}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Client", "..\Client\Client.vcxproj", "{AA6BED86-28E7-42F3-8603-6B8782F66CED}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -41,6 +43,14 @@ Global
 		{6C419B31-1E17-44DF-896B-5D91BC30519D}.Release|x64.Build.0 = Release|x64
 		{6C419B31-1E17-44DF-896B-5D91BC30519D}.Release|x86.ActiveCfg = Release|Win32
 		{6C419B31-1E17-44DF-896B-5D91BC30519D}.Release|x86.Build.0 = Release|Win32
+		{AA6BED86-28E7-42F3-8603-6B8782F66CED}.Debug|x64.ActiveCfg = Debug|x64
+		{AA6BED86-28E7-42F3-8603-6B8782F66CED}.Debug|x64.Build.0 = Debug|x64
+		{AA6BED86-28E7-42F3-8603-6B8782F66CED}.Debug|x86.ActiveCfg = Debug|Win32
+		{AA6BED86-28E7-42F3-8603-6B8782F66CED}.Debug|x86.Build.0 = Debug|Win32
+		{AA6BED86-28E7-42F3-8603-6B8782F66CED}.Release|x64.ActiveCfg = Release|x64
+		{AA6BED86-28E7-42F3-8603-6B8782F66CED}.Release|x64.Build.0 = Release|x64
+		{AA6BED86-28E7-42F3-8603-6B8782F66CED}.Release|x86.ActiveCfg = Release|Win32
+		{AA6BED86-28E7-42F3-8603-6B8782F66CED}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
