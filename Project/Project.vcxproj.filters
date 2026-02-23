@@ -170,5 +170,8 @@
     <ClInclude Include="SubmitBlockResponse.h">
       <Filter>Header Files\Protocol\Responses</Filter>
     </ClInclude>
+    <ClInclude Include="GetBalanceRequest.h">
+      <Filter>Header Files\Protocol\Requests</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
