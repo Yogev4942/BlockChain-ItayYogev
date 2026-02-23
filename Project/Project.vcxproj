@@ -52,6 +52,8 @@
     <ClInclude Include="JsonDeserializer.h" />
     <ClInclude Include="JsonSerializer.h" />
     <ClInclude Include="KeystoreCrypto.h" />
+    <ClInclude Include="LoginRequest.h" />
+    <ClInclude Include="LoginResponse.h" />
     <ClInclude Include="Mempool.h" />
     <ClInclude Include="Message.h" />
     <ClInclude Include="MessageType.h" />
@@ -60,6 +62,8 @@
     <ClInclude Include="MineDataResponse.h" />
     <ClInclude Include="picosha2.h" />
     <ClInclude Include="Protocol.h" />
+    <ClInclude Include="RegisterRequest.h" />
+    <ClInclude Include="RegisterResponse.h" />
     <ClInclude Include="SerializationUtils.h" />
     <ClInclude Include="sqlite3.h" />
     <ClInclude Include="Storage.h" />

@@ -179,5 +179,17 @@
     <ClInclude Include="SubmitTransactionResponse.h">
       <Filter>Header Files\Protocol\Responses</Filter>
     </ClInclude>
+    <ClInclude Include="LoginRequest.h">
+      <Filter>Header Files\Protocol\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="LoginResponse.h">
+      <Filter>Header Files\Protocol\Responses</Filter>
+    </ClInclude>
+    <ClInclude Include="RegisterRequest.h">
+      <Filter>Header Files\Protocol\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="RegisterResponse.h">
+      <Filter>Header Files\Protocol\Responses</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
