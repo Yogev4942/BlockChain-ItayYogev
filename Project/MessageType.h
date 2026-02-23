@@ -6,34 +6,22 @@ enum class MessageType {
     HELLO_REQUEST,
     MINEDATA_REQUEST,
     SUBMIT_BLOCK_REQUEST,
+    GetBalanceRequest,
 
     // Responses
     HELLO_RESPONSE,
     MINEDATA_RESPONSE,
     SUBMIT_BLOCK_RESPONSE,
-
-
-
-    //new
-
-    GET_BALANCE_REQUEST,
-    GET_BALANCE_RESPONSE,
-    SEND_TX_REQUEST,
-    SEND_TX_RESPONSE,
+    GetBalanceResponse,
 };
 
 NLOHMANN_JSON_SERIALIZE_ENUM(MessageType, {
     {MessageType::HELLO_REQUEST, "HELLO_REQUEST"},
     {MessageType::MINEDATA_REQUEST, "GET_WORK_REQUEST"},
     {MessageType::SUBMIT_BLOCK_REQUEST, "SUBMIT_BLOCK_REQUEST"},
+    {MessageType::GetBalanceRequest, "GetBalanceRequest"},
     {MessageType::HELLO_RESPONSE, "HELLO_RESPONSE"},
     {MessageType::MINEDATA_RESPONSE, "WORK_DATA_RESPONSE"},
     {MessageType::SUBMIT_BLOCK_RESPONSE, "BLOCK_RESULT_RESPONSE"},
-    
-    
-    //new
-    {MessageType::GET_BALANCE_REQUEST, "GET_BALANCE_REQUEST"},
-    {MessageType::GET_BALANCE_RESPONSE, "GET_BALANCE_RESPONSE"},
-    {MessageType::SEND_TX_REQUEST, "SEND_TX_REQUEST"},
-    {MessageType::SEND_TX_RESPONSE, "SEND_TX_RESPONSE"},
+    {MessageType::GetBalanceResponse, "GetBalanceResponse"},
     })
