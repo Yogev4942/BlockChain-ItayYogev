@@ -173,5 +173,11 @@
     <ClInclude Include="GetBalanceRequest.h">
       <Filter>Header Files\Protocol\Requests</Filter>
     </ClInclude>
+    <ClInclude Include="SubmitTransactionRequest.h">
+      <Filter>Header Files\Protocol\Requests</Filter>
+    </ClInclude>
+    <ClInclude Include="SubmitTransactionResponse.h">
+      <Filter>Header Files\Protocol\Responses</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

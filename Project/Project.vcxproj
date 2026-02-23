@@ -65,6 +65,8 @@
     <ClInclude Include="Storage.h" />
     <ClInclude Include="SubmitBlockRequest.h" />
     <ClInclude Include="SubmitBlockResponse.h" />
+    <ClInclude Include="SubmitTransactionRequest.h" />
+    <ClInclude Include="SubmitTransactionResponse.h" />
     <ClInclude Include="tiny_aes.h" />
     <ClInclude Include="Transaction.h" />
     <ClInclude Include="Wallet.h" />
