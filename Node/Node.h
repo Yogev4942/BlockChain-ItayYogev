@@ -36,8 +36,6 @@ private:
     bool validateTransaction(const Transaction& tx);
     bool isDuplicate(const Transaction& tx) const;
     bool hasEnoughFunds(const Transaction& tx) const;
-    bool createWallet(std::string username, std::string password);
-    bool loginIntoWallet(std::string username, std::string password, Wallet& wallet);
 
     void do_accept();
 
@@ -47,6 +45,8 @@ public:
     void runServer(int port);
     //handling client
     bool handleNewTransaction(const Transaction& tx);
+    bool createWallet(std::string username, std::string password);
+    bool loginIntoWallet(std::string username, std::string password, Wallet& wallet);
     //handling miner
     bool handleNewBlock(const Block& b);
     MineData getMiningWorkData();
