@@ -46,8 +46,8 @@
 
 
 // Constructor implementation
-Node::Node(Blockchain* bc, Chainstate* cs, Mempool* mp, Storage* st)
-    : _blockchain(bc), _chainstate(cs), _mempool(mp), _storage(st)
+Node::Node(Blockchain* bc, Chainstate* cs, Mempool* mp, Storage* st,WalletManager* wm)
+    : _blockchain(bc), _chainstate(cs), _mempool(mp), _storage(st), _walletmanager(wm)
 {
     // Logic inside constructor stays exactly as you wrote it
 }
@@ -130,4 +130,14 @@ MineData Node::getMiningWorkData() {
     currData.transactions = _mempool->getAllTransactions();
 
     return currData; 
+}
+
+bool Node::createWallet(std::string username, std::string password) 
+{
+    return this->_walletmanager->createAndSave(username, password);
+}
+
+bool Node::loginIntoWallet(std::string username, std::string password,Wallet& wallet)
+{
+    return this->_walletmanager->loadWalletByName(username, password, wallet);
 }

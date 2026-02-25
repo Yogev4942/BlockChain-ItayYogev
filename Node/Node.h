@@ -6,6 +6,7 @@
 #include "..\Project\Storage.h"
 #include "..\Project\Transaction.h"
 #include "..\Project\Block.h"
+#include "..\Project\WalletManager.h"
 #include "..\Project\MineData.h"
 #include <iostream>
 #include <vector>
@@ -21,6 +22,7 @@ private:
     Blockchain* _blockchain;
     Mempool* _mempool;
     Storage* _storage;
+    WalletManager* _walletmanager;
 
     asio::io_context _io_context;
     std::unique_ptr<tcp::acceptor> _acceptor;
@@ -34,10 +36,13 @@ private:
     bool validateTransaction(const Transaction& tx);
     bool isDuplicate(const Transaction& tx) const;
     bool hasEnoughFunds(const Transaction& tx) const;
+    bool createWallet(std::string username, std::string password);
+    bool loginIntoWallet(std::string username, std::string password, Wallet& wallet);
+
     void do_accept();
 
 public:
-    Node(Blockchain* bc, Chainstate* cs, Mempool* mp, Storage* st);
+    Node(Blockchain* bc, Chainstate* cs, Mempool* mp, Storage* st,WalletManager* wm);
 
     void runServer(int port);
     //handling client

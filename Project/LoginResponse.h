@@ -1,10 +1,12 @@
 #pragma once
 #include "IResponse.h"
+#include "Wallet.h"
 #include <string>
 
 class LoginResponse : public IResponse {
 private:
     std::string _nodeId;
+    Wallet _wallet;
 public:
     LoginResponse() : IResponse(MessageType::Login_Response) {}
 
@@ -20,8 +22,11 @@ public:
             j["error"] = error;
         }
         else {
+            nlohmann::json walletjson;
+            nlohmann::to_json(walletjson, _wallet);
             j["payload"] = {
                 {"node_id", _nodeId},
+                {"wallet", _wallet},
             };
         }
 
@@ -39,6 +44,9 @@ public:
         }
         else if (j.contains("payload")) {
             _nodeId = j["payload"]["node_id"];
+            if (j.contains("payload") && j["payload"].contains("wallet")) {
+                nlohmann::from_json(j["payload"]["wallet"], _wallet);
+            }
         }
     }
 
@@ -46,7 +54,11 @@ public:
     void setNodeInfo(const std::string& nodeId) {
         _nodeId = nodeId;
     }
+    void setWallet(const Wallet& wallet) {
+        _wallet = wallet;
+    }
 
     // Getters
     const std::string& getNodeId() const { return _nodeId; }
+    const Wallet& getWallet() const { return _wallet; }
 };
