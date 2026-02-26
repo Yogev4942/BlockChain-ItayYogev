@@ -212,3 +212,54 @@ void ClientHandler::handleSubmitBlock(const SubmitBlockRequest& req) {
 
     sendJson(resp.toJson());
 }
+
+void ClientHandler::handleRegisterRequest(const RegisterRequest& req) 
+{
+    RegisterResponse resp;
+    resp.requestId = req.getId();
+
+    try
+    {
+        Wallet* newWallet;
+        resp.success = this->_node->createWallet(req.getUsername(), req.getPassword());
+        if (!resp.success)
+        {
+            resp.error = "Error Registering New Wallet";
+        }
+    }
+    catch (const std::exception& e)
+    {
+        resp.success = false;
+        resp.error = e.what();
+        std::cerr << "[ClientHandler] Error Registering User: " << e.what() << std::endl;
+    }
+    sendJson(resp.toJson());
+}
+
+void ClientHandler::handleLoginRequest(const LoginRequest& req) 
+{
+    RegisterResponse resp;
+    resp.requestId = req.getId();
+
+    try
+    {
+        Wallet newWallet;
+        resp.success = this->_node->loginIntoWallet(req.getUsername(), req.getPassword(), newWallet);
+        if (!resp.success)
+        {
+            resp.error = "Error Registering New Wallet";
+        }
+    }
+    catch (const std::exception& e)
+    {
+        resp.success = false;
+        resp.error = e.what();
+        std::cerr << "[ClientHandler] Error Registering User: " << e.what() << std::endl;
+    }
+    sendJson(resp.toJson());
+}
+
+void ClientHandler::handleSubmitTransactionRequest(const SubmitTransactionRequest& req) 
+{
+
+}
