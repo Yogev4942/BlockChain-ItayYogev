@@ -294,20 +294,15 @@ void ClientHandler::handleSubmitTransactionRequest(const SubmitTransactionReques
     sendJson(resp.toJson());
 }
 
-void handleGetBalanceRequest(const GetBalanceRequest& req) 
+void ClientHandler::handleGetBalanceRequest(const GetBalanceRequest& req) 
 {
     GetBalanceResponse resp;
     resp.requestId = req.getId();
 
     try
     {
-        resp.
-
-        resp.success = this->_node->createWallet(req.getUsername(), req.getPassword());
-        if (!resp.success)
-        {
-            resp.error = "Error Registering New Wallet";
-        }
+        resp.setBalance(this->_node->getUserBalance(req.getAddress()));
+        resp.success = true;
     }
     catch (const std::exception& e)
     {

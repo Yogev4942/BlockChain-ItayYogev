@@ -32,6 +32,7 @@ private:
     mutable std::mutex _mempoolMutex;
     mutable std::mutex _chainstateMutex;
     mutable std::mutex _storageMutex;
+    mutable std::mutex _walletmanagerMutex;
 
     bool validateTransaction(const Transaction& tx);
     bool isDuplicate(const Transaction& tx) const;
@@ -47,6 +48,7 @@ public:
     bool handleNewTransaction(const Transaction& tx);
     bool createWallet(std::string username, std::string password);
     bool loginIntoWallet(std::string username, std::string password, Wallet& wallet);
+    int getUserBalance(std::string address);
     //handling miner
     bool handleNewBlock(const Block& b);
     MineData getMiningWorkData();

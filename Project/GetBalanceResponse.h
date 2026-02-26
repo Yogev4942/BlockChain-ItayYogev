@@ -45,5 +45,5 @@ public:
     }
 
     // Getter for miner to use
-    const int getMineData() const { return _balance; }
+    const int getBalance() const { return _balance; }
 };

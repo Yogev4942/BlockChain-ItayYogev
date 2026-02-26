@@ -134,10 +134,16 @@ MineData Node::getMiningWorkData() {
 
 bool Node::createWallet(std::string username, std::string password) 
 {
+    std::lock_guard<std::mutex> walletmanagermutex(_walletmanagerMutex);
     return this->_walletmanager->createAndSave(username, password);
 }
 
 bool Node::loginIntoWallet(std::string username, std::string password,Wallet& wallet)
 {
+    std::lock_guard<std::mutex> walletmanagermutex(_walletmanagerMutex);
     return this->_walletmanager->loadWalletByName(username, password, wallet);
+}
+int Node::getUserBalance(std::string address) {
+    std::lock_guard<std::mutex> chainstatemutex(_chainstateMutex);
+    return this->_chainstate->calculateBalance(address);
 }
