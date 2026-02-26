@@ -126,7 +126,7 @@ void ClientHandler::handleLoop() {
                 handleSubmitBlock(req);
                 break;
             }
-
+            
             default:
                 std::cerr << "[ClientHandler] Unknown message type from " << getAddress() << std::endl;
                 break;
@@ -291,5 +291,29 @@ void ClientHandler::handleSubmitTransactionRequest(const SubmitTransactionReques
         std::cerr << "[ClientHandler] Error processing Transaction: " << e.what() << std::endl;
     }
 
+    sendJson(resp.toJson());
+}
+
+void handleGetBalanceRequest(const GetBalanceRequest& req) 
+{
+    GetBalanceResponse resp;
+    resp.requestId = req.getId();
+
+    try
+    {
+        resp.
+
+        resp.success = this->_node->createWallet(req.getUsername(), req.getPassword());
+        if (!resp.success)
+        {
+            resp.error = "Error Registering New Wallet";
+        }
+    }
+    catch (const std::exception& e)
+    {
+        resp.success = false;
+        resp.error = e.what();
+        std::cerr << "[ClientHandler] Error Registering User: " << e.what() << std::endl;
+    }
     sendJson(resp.toJson());
 }

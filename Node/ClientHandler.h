@@ -14,6 +14,8 @@
 #include "..\Project\LoginResponse.h"
 #include "..\Project\SubmitTransactionRequest.h"
 #include "..\Project\SubmitTransactionResponse.h"
+#include "..\Project\GetBalanceRequest.h"
+#include "..\Project\GetBalanceResponse.h"
 #include "..\Project\json.h"
 #include <memory>
 #include <thread>
@@ -46,6 +48,7 @@ private:
     void handleRegisterRequest(const RegisterRequest& req);
     void handleLoginRequest(const LoginRequest& req);
     void handleSubmitTransactionRequest(const SubmitTransactionRequest& req);
+    void handleGetBalanceRequest(const GetBalanceRequest& req);
 public:
     ClientHandler(ClientConnection* conn, Node* node);
     ~ClientHandler();
