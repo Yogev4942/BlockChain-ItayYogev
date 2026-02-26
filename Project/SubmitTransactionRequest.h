@@ -7,10 +7,10 @@ class SubmitTransactionRequest : public IRequest
 private:
 	Transaction _sentTx;
 public:
-    SubmitTransactionRequest() : IRequest(MessageType::SubmitTransactionRequest) {}
+    SubmitTransactionRequest() : IRequest(MessageType::Submit_Transaction_Request) {}
 
     SubmitTransactionRequest(const Transaction& tx)
-        : IRequest(MessageType::SubmitTransactionRequest), _sentTx(tx) {
+        : IRequest(MessageType::Submit_Transaction_Request), _sentTx(tx) {
     }
 
     nlohmann::json toJson() const override {
@@ -33,5 +33,5 @@ public:
         }
     }
 
-    Transaction getTransaction() { return this->_sentTx; }
+    const Transaction& getTransaction() { return this->_sentTx; }
 };

@@ -246,19 +246,50 @@ void ClientHandler::handleLoginRequest(const LoginRequest& req)
         resp.success = this->_node->loginIntoWallet(req.getUsername(), req.getPassword(), newWallet);
         if (!resp.success)
         {
-            resp.error = "Error Registering New Wallet";
+            throw ("Error loading Wallet");
         }
+        resp.setWallet(newWallet);
+        resp.setNodeInfo("node_main");
     }
     catch (const std::exception& e)
     {
         resp.success = false;
         resp.error = e.what();
-        std::cerr << "[ClientHandler] Error Registering User: " << e.what() << std::endl;
+        std::cerr << "[ClientHandler] Error Loading Wallet for User: " << e.what() << std::endl;
     }
     sendJson(resp.toJson());
 }
 
 void ClientHandler::handleSubmitTransactionRequest(const SubmitTransactionRequest& req) 
 {
+    SubmitTransactionResponse resp;
+    resp.requestId = req.getId();
 
+    try {
+        const Transaction& transaction = req.getTransaction();
+
+        // Use Node to handle new transaction
+        bool accepted = _node->handleNewTransaction(transaction);
+
+        if (accepted) {
+
+            resp.setResults(true, "Transaciton Accepted");
+            std::cout << "[ClientHandler] Transaction accepted from " << _clientId
+                << std::endl;
+        }
+        else {
+            resp.setResults(false,"Transaction validation failed");
+            std::cout << "[ClientHandler] Transaction rejected from " << _clientId << std::endl;
+        }
+
+        resp.success = true;
+
+    }
+    catch (const std::exception& e) {
+        resp.success = false;
+        resp.error = e.what();
+        std::cerr << "[ClientHandler] Error processing Transaction: " << e.what() << std::endl;
+    }
+
+    sendJson(resp.toJson());
 }
