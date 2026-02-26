@@ -33,5 +33,5 @@ public:
         }
     }
 
-    const Transaction& getTransaction() { return this->_sentTx; }
+    const Transaction& getTransaction() const { return this->_sentTx; }
 };

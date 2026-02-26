@@ -62,8 +62,7 @@ int main() {
         WalletManager* walletmanager = new WalletManager("walletsdb");
         
         std::cout << "[Init] Creating node..." << std::endl;
-        Node myNode(blockchain, chainstate, mempool, storage);
-
+        Node myNode(blockchain, chainstate, mempool, storage,walletmanager);
         std::cout << std::endl;
 
         // Start P2P network (port 8080)
