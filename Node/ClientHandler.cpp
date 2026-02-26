@@ -220,7 +220,6 @@ void ClientHandler::handleRegisterRequest(const RegisterRequest& req)
 
     try
     {
-        Wallet* newWallet;
         resp.success = this->_node->createWallet(req.getUsername(), req.getPassword());
         if (!resp.success)
         {
@@ -238,7 +237,7 @@ void ClientHandler::handleRegisterRequest(const RegisterRequest& req)
 
 void ClientHandler::handleLoginRequest(const LoginRequest& req) 
 {
-    RegisterResponse resp;
+    LoginResponse resp;
     resp.requestId = req.getId();
 
     try
