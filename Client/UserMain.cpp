@@ -85,8 +85,8 @@ int main() {
                 Transaction tx(currentWallet.getPublicKey(), to, amt, time(0), "");
                 tx.computeId();
                 tx.setSignature(currentWallet.signMessage(tx.getId()));
-                if (conn->sendTransaction(tx)) std::cout << "Sent successfully!";
-                else std::cout << "Send failed!";
+                //if (User->sendTransaction(tx)) std::cout << "Sent successfully!";
+                //else std::cout << "Send failed!";
                 system("pause"); break;
             }
             case 4: conn.reset(); state = AppState::LOGIN_SCREEN; break;

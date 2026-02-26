@@ -4,52 +4,58 @@
 #include <iostream>
 
 UserConnection::UserConnection(const std::string& userAddress, const std::string& nodeAddress, int port)
-    : _client(std::make_unique<TcpClient>(nodeAddress, port)), _IdUser(userAddress) {}
+    : _client(std::make_unique<TcpClient>(nodeAddress, port)), _userId(userAddress) {}
 
 UserConnection::~UserConnection() { disconnect(); }
 
 bool UserConnection::connect() {
     if (!_client->connect()) return false;
 
-    HelloRequest req(_IdUser);
-    if (!sendJson(req.toJson())) return false;
-
-    nlohmann::json resJson;
-    if (!receiveJson(resJson)) return false;
-
+    HelloRequest req(_userId);
     HelloResponse resp;
-    resp.fromJson(resJson);
 
-    if (resp.success) {
-        std::cout << "[+] Connected to Node: " << resp.getNodeId() << std::endl;
-        return true;
-    }
-    return false;
+    // שימוש ב-sendAndWait כמו ב-Miner
+    return sendAndWait(req, resp) && resp.success;
 }
 
 bool UserConnection::sendTransaction(const Transaction& tx) {
     if (!isConnected()) return false;
 
-    nlohmann::json msg = {
-        {"type", "TRANSACTION_REQUEST"},
-        {"payload", {
-            {"sender", tx.getSender()},
-            {"receiver", tx.getReciever()},
-            {"amount", tx.getAmount()},
-            {"timestamp", tx.getTimestamp()},
-            {"signature", tx.getSignature()},
-            {"id", tx.getId()}
-        }}
-    };
-    return sendJson(msg);
+    // שימוש במחלקות ה-Request/Response ששלחת
+    SubmitTransactionRequest req(tx);
+    SubmitTransactionResponse resp;
+
+    if (sendAndWait(req, resp)) {
+        if (resp.success && resp.isAccepted()) {
+            std::cout << "[+] Transaction accepted by node!" << std::endl;
+            return true;
+        }
+        else {
+            std::cout << "[-] Rejected: " << resp.getReason() << std::endl;
+        }
+    }
+    return false;
 }
 
-// לוגיקת שליחת JSON בדיוק כמו ב-MinerConnection
+// מימוש ה-Template מהחוצב
+template<typename TRequest, typename TResponse>
+bool UserConnection::sendAndWait(TRequest& request, TResponse& response) {
+    nlohmann::json reqJson = request.toJson();
+    if (!sendJson(reqJson)) return false;
+
+    nlohmann::json resJson;
+    if (!receiveJson(resJson)) return false;
+
+    response.fromJson(resJson);
+    return true;
+}
+
 bool UserConnection::sendJson(const nlohmann::json& message) {
     std::string jsonStr = message.dump();
     uint32_t length = static_cast<uint32_t>(jsonStr.size());
     std::vector<uint8_t> packet;
 
+    // Byte Packing - Big Endian (כמו ב-MinerConnection.cpp)
     packet.push_back((length >> 24) & 0xFF);
     packet.push_back((length >> 16) & 0xFF);
     packet.push_back((length >> 8) & 0xFF);
@@ -78,5 +84,5 @@ bool UserConnection::receiveJson(nlohmann::json& message) {
     catch (...) { return false; }
 }
 
-void UserConnection::disconnect() { _client->disconnect(); }
-bool UserConnection::isConnected() const { return _client->isConnected(); }
+void UserConnection::disconnect() { if (_client) _client->disconnect(); }
+bool UserConnection::isConnected() const { return _client && _client->isConnected(); }

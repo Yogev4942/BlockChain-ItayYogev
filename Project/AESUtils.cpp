@@ -58,7 +58,7 @@ static std::vector<unsigned char> derive_key(const std::string& pass, const std:
     return key;
 }
 
-std::string encryptBase64(const std::string& plaintext, const std::string& passphrase, std::string& out_salt_b64, std::string& out_iv_b64) {
+std::string AESUtils::encryptBase64(const std::string& plaintext, const std::string& passphrase, std::string& out_salt_b64, std::string& out_iv_b64) {
     auto salt = genRandom(16);
     auto iv = genRandom(16);
     auto key = derive_key(passphrase, salt);
@@ -85,7 +85,7 @@ std::string encryptBase64(const std::string& plaintext, const std::string& passp
     return to_base64(out);
 }
 
-std::string decryptBase64(const std::string& cipher_b64, const std::string& passphrase, const std::string& salt_b64, const std::string& iv_b64) {
+std::string AESUtils::decryptBase64(const std::string& cipher_b64, const std::string& passphrase, const std::string& salt_b64, const std::string& iv_b64) {
     auto cipher = from_base64(cipher_b64);
     auto salt = from_base64(salt_b64);
     auto iv = from_base64(iv_b64);

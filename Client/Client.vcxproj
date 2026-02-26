@@ -127,10 +127,25 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\Project\IRequest.h" />
+    <ClInclude Include="..\Project\IResponse.h" />
+    <ClInclude Include="..\Project\sqlite3.h" />
     <ClInclude Include="UserConnection.h" />
     <ClInclude Include="TcpClient.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Project\AESUtils.cpp" />
+    <ClCompile Include="..\Project\Block.cpp" />
+    <ClCompile Include="..\Project\CryptoUtils.cpp" />
+    <ClCompile Include="..\Project\KeystoreCrypto.cpp" />
+    <ClCompile Include="..\Project\SerializationUtils.cpp" />
+    <ClCompile Include="..\Project\sqlite3.c">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\Project\Storage.cpp" />
+    <ClCompile Include="..\Project\Transaction.cpp" />
+    <ClCompile Include="..\Project\Wallet.cpp" />
+    <ClCompile Include="..\Project\WalletManager.cpp" />
     <ClCompile Include="UserConnection.cpp" />
     <ClCompile Include="UserMain.cpp" />
     <ClCompile Include="TcpClient.cpp" />
