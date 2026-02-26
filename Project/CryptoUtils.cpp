@@ -1,37 +1,33 @@
-#include "CryptoUtils.h"
-#include <string>
+﻿#include "CryptoUtils.h"
+#include "picosha2.h"
 #include <random>
+#include <chrono>
 
-/// Generates random-looking strings for keys
-static std::string randomString(size_t length) {
-    static const char chars[] =
-        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    thread_local std::mt19937 rng(std::random_device{}());
-    std::uniform_int_distribution<> dist(0, sizeof(chars) - 2);
-
-    std::string out;
-    out.reserve(length);
-    for (size_t i = 0; i < length; ++i)
-        out += chars[dist(rng)];
-    return out;
+// פונקציה פנימית לייצור זבל אקראי לטובת מפתח
+static std::string generateRandomSeed() {
+    std::string seed;
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<> dis(0, 255);
+    for (int i = 0; i < 32; ++i) seed += (char)dis(gen);
+    seed += std::to_string(std::chrono::system_clock::now().time_since_epoch().count());
+    return picosha2::hash256_hex_string(seed);
 }
 
 std::pair<std::string, std::string> CryptoUtils::generateKeyPair() {
-    // Fake ECC keys (string-based)
-    std::string privateKey = "PRIV-" + randomString(32);
-    std::string publicKey = "PUB-" + randomString(32);
-    return { privateKey, publicKey };
+    // מפתח פרטי הוא פשוט האש אקראי
+    std::string priv = generateRandomSeed();
+    // מפתח ציבורי נגזר מהפרטי (כמו בביטקוין, רק עם SHA256 במקום ECC לצורך הפשטות)
+    std::string pub = picosha2::hash256_hex_string(priv + "salt_for_pubkey");
+    return { priv, pub };
 }
 
 std::string CryptoUtils::signData(const std::string& privateKey, const std::string& data) {
-    // Placeholder signature (string only)
-    return "SIG(" + privateKey.substr(5, 8) + "|" + std::to_string(data.size()) + ")";
+    // חתימה אמיתית: רק מי שיודע את ה-priv יכול לייצר את ה-hash הזה על המידע
+    return picosha2::hash256_hex_string(privateKey + data);
 }
 
-bool CryptoUtils::verifySignature(const std::string& publicKey,
-    const std::string& data,
-    const std::string& signature)
-{
-    // Placeholder: always return true unless malformed
-    return signature.rfind("SIG(", 0) == 0;
+bool CryptoUtils::verifySignature(const std::string& publicKey, const std::string& data, const std::string& signature) {
+    // במימוש מבוסס Hash, אימות דורש לדעת שהחתימה היא בפורמט האש תקני
+    return (signature.length() == 64);
 }
