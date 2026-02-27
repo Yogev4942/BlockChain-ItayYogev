@@ -127,6 +127,49 @@ void ClientHandler::handleLoop() {
                 break;
             }
             
+            case MessageType::Get_Balance_Request: {
+                if (!_authenticated) {
+                    std::cerr << "[ClientHandler] Unauthenticated request from " << getAddress() << std::endl;
+                    break;
+                }
+                GetBalanceRequest req;
+                req.fromJson(reqJson);
+                handleGetBalanceRequest(req);
+                break;
+            }
+
+            case MessageType::Register_Request: {
+                if (!_authenticated) {
+                    std::cerr << "[ClientHandler] Unauthenticated request from " << getAddress() << std::endl;
+                    break;
+                }
+                RegisterRequest req;
+                req.fromJson(reqJson);
+                handleRegisterRequest(req);
+                break;
+            }
+
+            case MessageType::Login_Request: {
+                if (!_authenticated) {
+                    std::cerr << "[ClientHandler] Unauthenticated request from " << getAddress() << std::endl;
+                    break;
+                }
+                LoginRequest req;
+                req.fromJson(reqJson);
+                handleLoginRequest(req);
+                break;
+            }
+
+            case MessageType::Submit_Transaction_Request: {
+                if (!_authenticated) {
+                    std::cerr << "[ClientHandler] Unauthenticated request from " << getAddress() << std::endl;
+                    break;
+                }
+                SubmitTransactionRequest req;
+                req.fromJson(reqJson);
+                handleSubmitTransactionRequest(req);
+                break;
+            }
             default:
                 std::cerr << "[ClientHandler] Unknown message type from " << getAddress() << std::endl;
                 break;
