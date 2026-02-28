@@ -63,6 +63,12 @@
     <ClCompile Include="..\Project\Transaction.cpp">
       <Filter>Source Files\From Project</Filter>
     </ClCompile>
+    <ClCompile Include="..\Project\Wallet.cpp">
+      <Filter>Source Files\From Project</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\WalletManager.cpp">
+      <Filter>Source Files\From Project</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Node.h">

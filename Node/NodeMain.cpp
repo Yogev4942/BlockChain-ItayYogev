@@ -58,9 +58,11 @@ int main() {
         Chainstate* chainstate = new Chainstate();
         std::cout << "[Init] Initializing mempool..." << std::endl;
         Mempool* mempool = new Mempool();
+        std::cout << "[Init] Creating wallet manager..." << std::endl;
+        WalletManager* walletmanager = new WalletManager("walletsdb");
+        
         std::cout << "[Init] Creating node..." << std::endl;
-        Node myNode(blockchain, chainstate, mempool, storage);
-
+        Node myNode(blockchain, chainstate, mempool, storage,walletmanager);
         std::cout << std::endl;
 
         // Start P2P network (port 8080)

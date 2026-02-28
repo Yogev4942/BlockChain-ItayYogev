@@ -4,13 +4,14 @@
 
 class LoginRequest : public IRequest {
 private:
-    std::string _publicKey;
+    std::string _username;
+    std::string _password;
 
 public:
     LoginRequest() : IRequest(MessageType::Login_Request) {}
 
-    LoginRequest(const std::string& address)
-        : IRequest(MessageType::Login_Request), _publicKey(address) {
+    LoginRequest(const std::string& username,const std::string& password)
+        : IRequest(MessageType::Login_Request), _username(username),_password(_password) {
     }
 
     nlohmann::json toJson() const override {
@@ -18,7 +19,8 @@ public:
             {"id", id},
             {"type", type},
             {"payload", {
-                {"address", _publicKey},
+                {"username", _username},
+                {"password", _password},
             }}
         };
     }
@@ -27,10 +29,12 @@ public:
         id = j["id"];
         type = j["type"];
         if (j.contains("payload")) {
-            _publicKey = j["payload"]["address"];
+            _username = j["payload"]["username"];
+            _password = j["payload"]["password"];
         }
     }
 
     // Getters
-    const std::string& getMinerId() const { return _publicKey; }
+    const std::string& getUsername() const { return _username; }
+    const std::string& getPassword() const { return _password; }
 };

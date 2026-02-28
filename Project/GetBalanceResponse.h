@@ -6,7 +6,7 @@ class GetBalanceResponse : public IResponse
 private:
 	int _balance;
 public:
-	GetBalanceResponse() : IResponse(MessageType::GetBalanceResponse) {}
+	GetBalanceResponse() : IResponse(MessageType::Get_Balance_Response) {}
 
     nlohmann::json toJson() const override {
         nlohmann::json j = {
@@ -45,5 +45,5 @@ public:
     }
 
     // Getter for miner to use
-    const int getMineData() const { return _balance; }
+    const int getBalance() const { return _balance; }
 };

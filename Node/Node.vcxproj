@@ -28,6 +28,8 @@
     <ClCompile Include="..\Project\sqlite3.c" />
     <ClCompile Include="..\Project\Storage.cpp" />
     <ClCompile Include="..\Project\Transaction.cpp" />
+    <ClCompile Include="..\Project\Wallet.cpp" />
+    <ClCompile Include="..\Project\WalletManager.cpp" />
     <ClCompile Include="ClientHandler.cpp" />
     <ClCompile Include="Node.cpp" />
     <ClCompile Include="NodeMain.cpp" />

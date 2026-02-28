@@ -6,6 +6,16 @@
 #include "..\Project\HelloResponse.h"
 #include "..\Project\MineDataResponse.h"
 #include "..\Project\SubmitBlockResponse.h"
+
+
+#include "..\Project\RegisterRequest.h"
+#include "..\Project\RegisterResponse.h"
+#include "..\Project\LoginRequest.h"
+#include "..\Project\LoginResponse.h"
+#include "..\Project\SubmitTransactionRequest.h"
+#include "..\Project\SubmitTransactionResponse.h"
+#include "..\Project\GetBalanceRequest.h"
+#include "..\Project\GetBalanceResponse.h"
 #include "..\Project\json.h"
 #include <memory>
 #include <thread>
@@ -34,7 +44,11 @@ private:
     void handleHello(const HelloRequest& req);
     void handleMineDataRequest(const MineDataRequest& req);
     void handleSubmitBlock(const SubmitBlockRequest& req);
-
+    // client's message handlers
+    void handleRegisterRequest(const RegisterRequest& req);
+    void handleLoginRequest(const LoginRequest& req);
+    void handleSubmitTransactionRequest(const SubmitTransactionRequest& req);
+    void handleGetBalanceRequest(const GetBalanceRequest& req);
 public:
     ClientHandler(ClientConnection* conn, Node* node);
     ~ClientHandler();

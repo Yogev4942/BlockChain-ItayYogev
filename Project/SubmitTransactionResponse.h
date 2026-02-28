@@ -51,4 +51,9 @@ public:
     bool isAccepted() const { return _accepted; }
     const std::string& getReason() const { return _reason; }
 
+    void setResults(bool accepted, std::string reason) 
+    {
+        this->_accepted = accepted;
+        this->_reason = reason;
+    }
 };
