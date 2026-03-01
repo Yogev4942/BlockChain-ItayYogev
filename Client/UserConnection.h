@@ -29,4 +29,5 @@ public:
 
     // הפונקציה שמשתמשת ב-SubmitTransactionRequest
     bool sendTransaction(const Transaction& tx);
+    bool getBalance();
 };

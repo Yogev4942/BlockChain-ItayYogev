@@ -130,6 +130,7 @@
     <ClInclude Include="..\Project\IRequest.h" />
     <ClInclude Include="..\Project\IResponse.h" />
     <ClInclude Include="..\Project\sqlite3.h" />
+    <ClInclude Include="..\Project\tiny_aes.h" />
     <ClInclude Include="UserConnection.h" />
     <ClInclude Include="TcpClient.h" />
   </ItemGroup>
@@ -143,6 +144,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\Project\Storage.cpp" />
+    <ClCompile Include="..\Project\tiny_aes.c" />
     <ClCompile Include="..\Project\Transaction.cpp" />
     <ClCompile Include="..\Project\Wallet.cpp" />
     <ClCompile Include="..\Project\WalletManager.cpp" />

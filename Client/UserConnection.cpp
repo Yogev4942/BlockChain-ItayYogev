@@ -1,6 +1,8 @@
 ﻿#include "UserConnection.h"
 #include "../Project/HelloRequest.h"
 #include "../Project/HelloResponse.h"
+#include "../Project/GetBalanceRequest.h"
+#include "../Project/GetBalanceResponse.h"
 #include <iostream>
 
 UserConnection::UserConnection(const std::string& userAddress, const std::string& nodeAddress, int port)
@@ -34,6 +36,26 @@ bool UserConnection::sendTransaction(const Transaction& tx) {
             std::cout << "[-] Rejected: " << resp.getReason() << std::endl;
         }
     }
+    return false;
+}
+
+bool UserConnection::getBalance()
+{
+    if (!isConnected()) return false;
+
+    GetBalanceRequest req;
+    GetBalanceResponse resp;
+
+    if (sendAndWait(req, resp)) {
+        if (resp.success) {
+            std::cout << "[+] the balance is:"<< resp.getBalance()<< std::endl;
+            return true;
+        }
+        else {
+            std::cout << "[-] Rejected: " << resp.error << std::endl;
+        }
+    }
+
     return false;
 }
 

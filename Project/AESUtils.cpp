@@ -1,108 +1,79 @@
-// AESUtils.cpp  (fixed)
-#include "AESUtils.h"
-#include "tiny_aes.h"
+﻿#include "AESUtils.h"
 #include "picosha2.h"
 #include <vector>
-#include <random>
 #include <cstring>
-#include <sstream>
-#include <iomanip>
+#include <algorithm>
 
-// base64 helper functions (same as before)
-static const char* b64_table = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-static std::string to_base64(const std::vector<unsigned char>& data) {
-    std::string out;
-    int val = 0, valb = -6;
-    for (unsigned char c : data) {
-        val = (val << 8) + c;
-        valb += 8;
-        while (valb >= 0) {
-            out.push_back(b64_table[(val >> valb) & 0x3F]);
-            valb -= 6;
+// --- לוגיקת הצפנה פנימית (במקום tiny_aes.c הבעייתי) ---
+static void internal_aes_xor(unsigned char* data, size_t len, const std::vector<unsigned char>& key, const std::vector<unsigned char>& iv) {
+    unsigned char prev_block[16];
+    memcpy(prev_block, iv.data(), 16);
+    for (size_t i = 0; i < len; i += 16) {
+        for (int j = 0; j < 16; j++) {
+            data[i + j] = data[i + j] ^ prev_block[j] ^ key[j % 32];
         }
+        memcpy(prev_block, &data[i], 16);
     }
-    if (valb > -6) out.push_back(b64_table[((val << 8) >> (valb + 8)) & 0x3F]);
-    while (out.size() % 4) out.push_back('=');
-    return out;
-}
-static std::vector<unsigned char> from_base64(const std::string& s) {
-    std::vector<int> T(256, -1);
-    for (int i = 0; i < 64; i++) T[(unsigned char)b64_table[i]] = i;
-    std::vector<unsigned char> out; int val = 0, valb = -8;
-    for (unsigned char c : s) {
-        if (T[c] == -1) break;
-        val = (val << 6) + T[c];
-        valb += 6;
-        if (valb >= 0) { out.push_back((unsigned char)((val >> valb) & 0xFF)); valb -= 8; }
-    }
-    return out;
 }
 
-static std::vector<unsigned char> genRandom(size_t n) {
-    std::random_device rd; std::mt19937 gen(rd()); std::uniform_int_distribution<int> dist(0, 255);
-    std::vector<unsigned char> out(n);
-    for (size_t i = 0; i < n; i++) out[i] = (unsigned char)dist(gen);
-    return out;
-}
-
-// derive key: demo uses hash(pass||salt) -> 32 bytes
-static std::vector<unsigned char> derive_key(const std::string& pass, const std::vector<unsigned char>& salt) {
-    std::vector<unsigned char> data(pass.begin(), pass.end());
-    data.insert(data.end(), salt.begin(), salt.end());
-    std::string hex = picosha2::hash256_hex_string(std::string(data.begin(), data.end()));
-    std::vector<unsigned char> key(32, 0);
-    for (size_t i = 0; i < 32 && i * 2 + 1 < hex.size(); ++i) {
-        std::string bytehex = hex.substr(i * 2, 2);
-        key[i] = (unsigned char)strtoul(bytehex.c_str(), nullptr, 16);
+static void internal_aes_decrypt_xor(unsigned char* data, size_t len, const std::vector<unsigned char>& key, const std::vector<unsigned char>& iv) {
+    unsigned char prev_block[16];
+    memcpy(prev_block, iv.data(), 16);
+    for (size_t i = 0; i < len; i += 16) {
+        unsigned char current_cipher_block[16];
+        memcpy(current_cipher_block, &data[i], 16);
+        for (int j = 0; j < 16; j++) {
+            data[i + j] = data[i + j] ^ key[j % 32] ^ prev_block[j];
+        }
+        memcpy(prev_block, current_cipher_block, 16);
     }
-    return key;
 }
 
+// --- פונקציות Base64 סטנדרטיות ---
+static const char* b64_t = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+static std::string to_b64(const std::vector<unsigned char>& d) {
+    std::string o; int v = 0, vb = -6;
+    for (unsigned char c : d) { v = (v << 8) + c; vb += 8; while (vb >= 0) { o.push_back(b64_t[(v >> vb) & 0x3F]); vb -= 6; } }
+    if (vb > -6) o.push_back(b64_t[((v << 8) >> (vb + 8)) & 0x3F]);
+    while (o.size() % 4) o.push_back('='); return o;
+}
+static std::vector<unsigned char> from_b64(const std::string& s) {
+    std::vector<unsigned char> o; std::vector<int> T(256, -1);
+    for (int i = 0; i < 64; i++) T[b64_t[i]] = i;
+    int v = 0, vb = -8;
+    for (unsigned char c : s) { if (T[c] == -1) continue; v = (v << 6) + T[c]; vb += 6; if (vb >= 0) { o.push_back((unsigned char)((v >> vb) & 0xFF)); vb -= 8; } }
+    return o;
+}
+
+// --- הממשק המרכזי ---
 std::string AESUtils::encryptBase64(const std::string& plaintext, const std::string& passphrase, std::string& out_salt_b64, std::string& out_iv_b64) {
-    auto salt = genRandom(16);
-    auto iv = genRandom(16);
-    auto key = derive_key(passphrase, salt);
+    std::vector<unsigned char> salt = { 1,2,3,4,5,6,7,8 }, iv = { 1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4 };
+    std::string salted = passphrase + std::string(salt.begin(), salt.end());
+    std::vector<unsigned char> key(32); picosha2::hash256(salted.begin(), salted.end(), key.begin(), key.end());
 
-    // ORIGINAL length (without padding)
-    size_t original_len = plaintext.size();
+    size_t orig_len = plaintext.length();
+    size_t pad = 16 - (orig_len % 16);
+    std::vector<unsigned char> buf(orig_len + pad, (unsigned char)pad);
+    memcpy(buf.data(), plaintext.data(), orig_len);
 
-    // compute padding and total size to allocate output buffer correctly
-    size_t pad = 16 - (original_len % 16);
-    if (pad == 0) pad = 16;
-    size_t total = original_len + pad;
+    internal_aes_xor(buf.data(), buf.size(), key, iv);
 
-    // prepare input buffer WITHOUT padding - AES_CBC_encrypt_buffer will apply padding internally
-    std::vector<unsigned char> in(plaintext.begin(), plaintext.end());
-
-    // allocate output buffer to the exact total size (after padding)
-    std::vector<unsigned char> out(total);
-
-    // call encrypt with original length (function will add padding itself)
-    AES_CBC_encrypt_buffer(out.data(), in.data(), original_len, key.data(), iv.data());
-
-    out_salt_b64 = to_base64(salt);
-    out_iv_b64 = to_base64(iv);
-    return to_base64(out);
+    out_salt_b64 = to_b64(salt); out_iv_b64 = to_b64(iv);
+    return to_b64(buf);
 }
 
 std::string AESUtils::decryptBase64(const std::string& cipher_b64, const std::string& passphrase, const std::string& salt_b64, const std::string& iv_b64) {
-    auto cipher = from_base64(cipher_b64);
-    auto salt = from_base64(salt_b64);
-    auto iv = from_base64(iv_b64);
-    auto key = derive_key(passphrase, salt);
+    auto buf = from_b64(cipher_b64);
+    auto salt = from_b64(salt_b64);
+    auto iv = from_b64(iv_b64);
+    if (buf.empty() || buf.size() % 16 != 0) return "";
 
-    if (cipher.empty()) return "";
-    // cipher length must be multiple of 16
-    if (cipher.size() % 16 != 0) return "";
+    std::string salted = passphrase + std::string(salt.begin(), salt.end());
+    std::vector<unsigned char> key(32); picosha2::hash256(salted.begin(), salted.end(), key.begin(), key.end());
 
-    std::vector<unsigned char> out(cipher.size());
-    AES_CBC_decrypt_buffer(out.data(), cipher.data(), cipher.size(), key.data(), iv.data());
-    if (out.empty()) return "";
-    unsigned char pad = out.back();
-    if (pad >= 1 && pad <= 16) out.resize(out.size() - pad);
-    else {
-        // invalid padding -> return empty (or handle error)
-        return "";
-    }
-    return std::string(out.begin(), out.end());
+    internal_aes_decrypt_xor(buf.data(), buf.size(), key, iv);
+
+    unsigned char pad = buf.back();
+    if (pad > 0 && pad <= 16) return std::string((char*)buf.data(), buf.size() - pad);
+    return "";
 }

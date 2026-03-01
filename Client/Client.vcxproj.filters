@@ -33,6 +33,9 @@
     <ClInclude Include="..\Project\IResponse.h">
       <Filter>Source Files</Filter>
     </ClInclude>
+    <ClInclude Include="..\Project\tiny_aes.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="UserConnection.cpp">
@@ -72,6 +75,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\Project\AESUtils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\tiny_aes.c">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

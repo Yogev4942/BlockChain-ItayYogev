@@ -78,6 +78,9 @@ int main() {
             printMainMenu(currentWalletName, currentWallet.getPublicKey());
             int choice; std::cin >> choice;
             switch (choice) {
+            case 1: { // Send Transaction
+
+            }
             case 2: { // Send Transaction
                 std::string to; double amt;
                 std::cout << "To: "; std::cin >> to;
@@ -85,8 +88,8 @@ int main() {
                 Transaction tx(currentWallet.getPublicKey(), to, amt, time(0), "");
                 tx.computeId();
                 tx.setSignature(currentWallet.signMessage(tx.getId()));
-                //if (User->sendTransaction(tx)) std::cout << "Sent successfully!";
-                //else std::cout << "Send failed!";
+                if (conn->sendTransaction(tx)) std::cout << "Sent successfully!";
+                else std::cout << "Send failed!";
                 system("pause"); break;
             }
             case 4: conn.reset(); state = AppState::LOGIN_SCREEN; break;
