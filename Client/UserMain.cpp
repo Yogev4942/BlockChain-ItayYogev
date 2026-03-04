@@ -61,9 +61,14 @@ int main() {
                         state = AppState::MAIN_SCREEN;
                     }
                     else {
-                        std::cout << "Conn failed!";
+                        std::cout << "Conn failed!\n";
                         system("pause");
                     }
+                }
+                else
+                {
+                    std::cout << "Wallet not found. Wrong name or password\n";
+                    system("pause");
                 }
             }
             else if (choice == 2) {
