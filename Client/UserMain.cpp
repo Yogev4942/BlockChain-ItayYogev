@@ -30,9 +30,8 @@ void printMainMenu(const std::string& walletName, const std::string& pubKey) {
     std::cout << "----------------------------------------------------" << std::endl;
     std::cout << "|  1. Check Balance                                |" << std::endl;
     std::cout << "|  2. Send Transaction                             |" << std::endl;
-    std::cout << "|  3. View Wallet Info                             |" << std::endl;
-    std::cout << "|  4. Logout                                       |" << std::endl;
-    std::cout << "|  5. Exit                                         |" << std::endl;
+    std::cout << "|  3. Logout                                       |" << std::endl;
+    std::cout << "|  4. Exit                                         |" << std::endl;
     std::cout << "----------------------------------------------------" << std::endl;
     std::cout << "Enter choice: ";
 }
@@ -79,14 +78,27 @@ int main() {
             }
             else if (choice == 3) state = AppState::EXIT;
         }
+
+
+
+
+
+
+
         else if (state == AppState::MAIN_SCREEN) {
             printMainMenu(currentWalletName, currentWallet.getPublicKey());
             int choice; std::cin >> choice;
             switch (choice) {
-            case 1: { // Send Transaction
 
+            //get Balance
+            case 1: {
+                if (conn->getBalance()) std::cout << "Sent successfully!";
+                else std::cout << "failed!";
+                system("pause"); break;
             }
-            case 2: { // Send Transaction
+
+             // Send Transaction
+            case 2: {
                 std::string to; double amt;
                 std::cout << "To: "; std::cin >> to;
                 std::cout << "Amount: "; std::cin >> amt;
@@ -97,8 +109,8 @@ int main() {
                 else std::cout << "Send failed!";
                 system("pause"); break;
             }
-            case 4: conn.reset(); state = AppState::LOGIN_SCREEN; break;
-            case 5: state = AppState::EXIT; break;
+            case 3: conn.reset(); state = AppState::LOGIN_SCREEN; break;
+            case 4: state = AppState::EXIT; break;
             }
         }
     }

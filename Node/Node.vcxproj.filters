@@ -69,6 +69,9 @@
     <ClCompile Include="..\Project\WalletManager.cpp">
       <Filter>Source Files\From Project</Filter>
     </ClCompile>
+    <ClCompile Include="..\Project\AESUtils.cpp">
+      <Filter>Source Files\From Project</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Node.h">

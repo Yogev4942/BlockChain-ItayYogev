@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Project\AESUtils.cpp" />
     <ClCompile Include="..\Project\Block.cpp" />
     <ClCompile Include="..\Project\BlockChain.cpp" />
     <ClCompile Include="..\Project\Chainstate.cpp" />
