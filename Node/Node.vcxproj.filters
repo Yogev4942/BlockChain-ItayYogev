@@ -19,6 +19,9 @@
     <Filter Include="Source Files\From Project">
       <UniqueIdentifier>{3d1a320b-ebc0-4679-98d0-3f2f73b5c66f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\P2PNetwork">
+      <UniqueIdentifier>{c32514dd-399b-4418-bb5e-b0408e229215}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Node.cpp">
@@ -97,6 +100,9 @@
     </ClInclude>
     <ClInclude Include="NodeServer.h">
       <Filter>Header Files\SocketNetwork</Filter>
+    </ClInclude>
+    <ClInclude Include="P2Pprotocol.h">
+      <Filter>Header Files\P2PNetwork</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

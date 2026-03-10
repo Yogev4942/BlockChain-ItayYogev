@@ -45,6 +45,7 @@
     <ClInclude Include="ClientHandler.h" />
     <ClInclude Include="Node.h" />
     <ClInclude Include="NodeServer.h" />
+    <ClInclude Include="P2Pprotocol.h" />
     <ClInclude Include="TcpServer.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
