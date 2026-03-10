@@ -32,10 +32,6 @@ enum class P2PMessageType : uint32_t
     UNKNOWN = 0xFF
 };
 
-// --------------------------------------------------------
-//  P2PMessage — the unit passed around internally after
-//  the ASIO read loop decodes the wire bytes.
-// --------------------------------------------------------
 struct P2PMessage
 {
     P2PMessageType       type = P2PMessageType::UNKNOWN;
