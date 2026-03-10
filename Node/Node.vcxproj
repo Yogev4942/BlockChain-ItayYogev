@@ -35,6 +35,10 @@
     <ClCompile Include="Node.cpp" />
     <ClCompile Include="NodeMain.cpp" />
     <ClCompile Include="NodeServer.cpp" />
+    <ClCompile Include="P2PProtocol.cpp" />
+    <ClCompile Include="P2PServer.cpp" />
+    <ClCompile Include="PeerConnection.cpp" />
+    <ClCompile Include="PeerManager.cpp" />
     <ClCompile Include="TcpServer.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -45,7 +49,10 @@
     <ClInclude Include="ClientHandler.h" />
     <ClInclude Include="Node.h" />
     <ClInclude Include="NodeServer.h" />
-    <ClInclude Include="P2Pprotocol.h" />
+    <ClInclude Include="PeerConnection.h" />
+    <ClInclude Include="P2PProtocol.h" />
+    <ClInclude Include="P2PServer.h" />
+    <ClInclude Include="PeerManager.h" />
     <ClInclude Include="TcpServer.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

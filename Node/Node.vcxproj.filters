@@ -75,6 +75,18 @@
     <ClCompile Include="..\Project\AESUtils.cpp">
       <Filter>Source Files\From Project</Filter>
     </ClCompile>
+    <ClCompile Include="P2PProtocol.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PeerConnection.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="P2PServer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PeerManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Node.h">
@@ -101,7 +113,16 @@
     <ClInclude Include="NodeServer.h">
       <Filter>Header Files\SocketNetwork</Filter>
     </ClInclude>
-    <ClInclude Include="P2Pprotocol.h">
+    <ClInclude Include="P2PProtocol.h">
+      <Filter>Header Files\P2PNetwork</Filter>
+    </ClInclude>
+    <ClInclude Include="P2PServer.h">
+      <Filter>Header Files\P2PNetwork</Filter>
+    </ClInclude>
+    <ClInclude Include="PeerConnection.h">
+      <Filter>Header Files\P2PNetwork</Filter>
+    </ClInclude>
+    <ClInclude Include="PeerManager.h">
       <Filter>Header Files\P2PNetwork</Filter>
     </ClInclude>
   </ItemGroup>

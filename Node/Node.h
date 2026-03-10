@@ -1,5 +1,4 @@
 #pragma once
-#include "..\asio-master\asio\include\asio.hpp" 
 #include "..\Project\BlockChain.h"
 #include "..\Project\Chainstate.h"
 #include "..\Project\Mempool.h"
@@ -14,8 +13,6 @@
 #include <thread>
 #include <mutex>
 
-using asio::ip::tcp;
-
 class Node {
 private:
     Chainstate* _chainstate;
@@ -23,10 +20,6 @@ private:
     Mempool* _mempool;
     Storage* _storage;
     WalletManager* _walletmanager;
-
-    asio::io_context _io_context;
-    std::unique_ptr<tcp::acceptor> _acceptor;
-    std::thread _server_thread;
 
     mutable std::mutex _blockchainMutex;
     mutable std::mutex _mempoolMutex;
@@ -43,7 +36,6 @@ private:
 public:
     Node(Blockchain* bc, Chainstate* cs, Mempool* mp, Storage* st,WalletManager* wm);
 
-    void runServer(int port);
     //handling client
     bool handleNewTransaction(const Transaction& tx);
     bool createWallet(std::string username, std::string password);
