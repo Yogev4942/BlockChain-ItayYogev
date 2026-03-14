@@ -27,8 +27,6 @@ public:
     ~PeerManager();
 
     // ---- Lifecycle ------------------------------------------
-    // Starts io_context threads, P2PServer, keepalive timer,
-    // and connects to all seed peers.
     void start(const std::vector<std::pair<std::string, uint16_t>>& seedPeers = {});
     void stop();
 
@@ -37,13 +35,11 @@ public:
     bool connectToPeer(const std::string& ip, uint16_t port);
 
     // ---- Broadcasting (called by Node after local events) ---
-    // Forwards a new block to all handshaked peers.
     void broadcastNewBlock(const Block& b,
         std::shared_ptr<PeerConnection> except = nullptr);
-
-    // Forwards a new transaction to all handshaked peers.
     void broadcastNewTransaction(const Transaction& tx,
         std::shared_ptr<PeerConnection> except = nullptr);
+    void broadcastMempool(std::shared_ptr<PeerConnection> except = nullptr);
 
     // ---- Status ---------------------------------------------
     uint32_t                 connectedPeerCount() const;
@@ -55,16 +51,12 @@ private:
     void onInboundPeer(std::shared_ptr<PeerConnection> peer);
 
     // ---- Common setup for both inbound and outbound peers ---
-    // Registers message + disconnect callbacks, starts the peer,
-    // sends our HANDSHAKE.
     void setupPeer(std::shared_ptr<PeerConnection> peer);
 
     // ---- Central message router -----------------------------
-    // Called by every PeerConnection for every decoded message.
     void onMessage(std::shared_ptr<PeerConnection> peer, P2PMessage msg);
 
     // ---- Per-type handlers — these mirror ClientHandler's
-    //      handleXxx() methods and call into _node directly. ----
     void handleHandshake(std::shared_ptr<PeerConnection>, const P2PMessage&);
     void handleHandshakeAck(std::shared_ptr<PeerConnection>, const P2PMessage&);
     void handleGetPeers(std::shared_ptr<PeerConnection>, const P2PMessage&);

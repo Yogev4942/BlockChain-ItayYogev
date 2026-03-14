@@ -28,21 +28,32 @@ bool Node::handleNewTransaction(const Transaction& tx) {
     return true;
 }
 
-bool Node::handleNewBlock(const Block& b) {
-    // Lock blockchain for writing
+bool Node::handleNewBlock(const Block& b)
+{
     std::lock_guard<std::mutex> blockchainLock(_blockchainMutex);
     std::lock_guard<std::mutex> mempoolLock(_mempoolMutex);
     std::lock_guard<std::mutex> chainstateLock(_chainstateMutex);
-    
-    if (_blockchain->validateBlock(b)) {
+
+    if (_blockchain->validateBlock(b))
+    {
         std::cout << "[Node Logic] Received new block. Hash: " << b.getHash() << std::endl;
         _blockchain->addBlock(b);
+
+        // Remove every tx included in this block from the mempool
+        const std::vector<Transaction>& txs = b.getTransactions();
+        for (size_t i = 0; i < txs.size(); i++)
+            _mempool->removeTransaction(txs[i].getId());
+
+        // Broadcast to P2P peers if network layer is attached
+        if (_peerManager)
+            _peerManager->broadcastNewBlock(b);
+
         return true;
     }
+
     std::cout << "[Node Logic] Received Invalid block." << std::endl;
     return false;
 }
-
 bool Node::validateTransaction(const Transaction& tx) {
     // Note: Mutexes already locked by caller (handleNewTransaction)
     if (!tx.verifySignature()) return false;
@@ -93,4 +104,25 @@ bool Node::loginIntoWallet(std::string username, std::string password,Wallet& wa
 int Node::getUserBalance(std::string address) {
     std::lock_guard<std::mutex> chainstatemutex(_chainstateMutex);
     return this->_chainstate->calculateBalance(address);
+}
+
+std::vector<Block> Node::getBlockRange(uint32_t fromHeight, uint32_t maxCount)
+{
+    std::lock_guard<std::mutex> lock(_blockchainMutex);
+    std::vector<Block> result;
+    uint32_t chainHeight = _blockchain->getHeight();
+
+    for (uint32_t h = fromHeight;
+        h <= chainHeight && result.size() < maxCount;
+        h++)
+    {
+        result.push_back(_blockchain->getBlockAtHeight(h));
+    }
+    return result;
+}
+
+std::vector<Transaction> Node::getMempoolTransactions()
+{
+    std::lock_guard<std::mutex> lock(_mempoolMutex);
+    return _mempool->getAllTransactions();
 }

@@ -6,6 +6,7 @@
 
 static const uint32_t P2P_HEADER_SIZE = 8;
 static const uint32_t P2P_MAX_PAYLOAD = 32 * 1024 * 1024; // 32 MB hard cap
+static const int     P2P_PEER_TIMEOUT_SECONDS = 120;
 
 enum class P2PMessageType : uint32_t
 {

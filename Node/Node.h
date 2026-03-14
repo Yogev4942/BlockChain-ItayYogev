@@ -7,6 +7,8 @@
 #include "..\Project\Block.h"
 #include "..\Project\WalletManager.h"
 #include "..\Project\MineData.h"
+#include "PeerManager.h"
+
 #include <iostream>
 #include <vector>
 #include <memory>
@@ -20,6 +22,7 @@ private:
     Mempool* _mempool;
     Storage* _storage;
     WalletManager* _walletmanager;
+    PeerManager* _peerManager;
 
     mutable std::mutex _blockchainMutex;
     mutable std::mutex _mempoolMutex;
@@ -30,8 +33,6 @@ private:
     bool validateTransaction(const Transaction& tx);
     bool isDuplicate(const Transaction& tx) const;
     bool hasEnoughFunds(const Transaction& tx) const;
-
-    void do_accept();
 
 public:
     Node(Blockchain* bc, Chainstate* cs, Mempool* mp, Storage* st,WalletManager* wm);
@@ -44,4 +45,8 @@ public:
     //handling miner
     bool handleNewBlock(const Block& b);
     MineData getMiningWorkData();
+    //asio
+    std::vector<Block> getBlockRange(uint32_t fromHeight, uint32_t maxCount);
+    std::vector<Transaction> getMempoolTransactions();
+    void setPeerManager(PeerManager* pm) { _peerManager = pm; }
 };

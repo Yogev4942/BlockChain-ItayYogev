@@ -62,11 +62,12 @@ void PeerConnection::readHeader()
                 self->handleError(ec, "readHeader");
                 return;
             }
-
             try
             {
-                auto [type, length] = P2PMessage::parseHeader(self->_headerBuf.data());
-                self->readPayload(type, length);
+                std::pair<P2PMessageType, uint32_t> parsed =
+                    P2PMessage::parseHeader(self->_headerBuf.data());
+
+                self->readPayload(parsed.first, parsed.second);
             }
             catch (const std::exception& e)
             {

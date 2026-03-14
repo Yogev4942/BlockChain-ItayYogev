@@ -428,7 +428,7 @@ void PeerManager::handleGetBlocks(std::shared_ptr<PeerConnection> peer,
 
         for (const auto& block : blocks)
         {
-            auto blockBytes = block.serialize();
+            std::vector<uint8_t> blockBytes = block.serializeData();
             uint32_t len = static_cast<uint32_t>(blockBytes.size());
             payload.push_back((len >> 24) & 0xFF);
             payload.push_back((len >> 16) & 0xFF);
@@ -591,10 +591,10 @@ void PeerManager::handleReject(std::shared_ptr<PeerConnection> peer,
 void PeerManager::broadcastNewBlock(const Block& b,
     std::shared_ptr<PeerConnection> except)
 {
-    auto blockBytes = b.serialize();
     P2PMessage msg;
     msg.type = P2PMessageType::NEW_BLOCK;
-    msg.payload = std::move(blockBytes);
+    msg.payload = b.serializeData();
+
 
     std::lock_guard<std::mutex> lock(_peersMutex);
     for (auto& [id, peer] : _peers)
@@ -617,6 +617,42 @@ void PeerManager::broadcastNewTransaction(const Transaction& tx,
     for (auto& [id, peer] : _peers)
     {
         if (!peer->info().handshakeDone) continue;
+        if (except && peer->id() == except->id()) continue;
+        peer->send(msg);
+    }
+}
+
+void PeerManager::broadcastMempool(std::shared_ptr<PeerConnection> except)
+{
+    std::vector<Transaction> txs = _node->getMempoolTransactions();
+
+    std::vector<uint8_t> payload;
+    uint32_t count = static_cast<uint32_t>(txs.size());
+    payload.push_back((count >> 24) & 0xFF);
+    payload.push_back((count >> 16) & 0xFF);
+    payload.push_back((count >> 8) & 0xFF);
+    payload.push_back((count) & 0xFF);
+
+    for (size_t i = 0; i < txs.size(); i++)
+    {
+        std::vector<uint8_t> txBytes = txs[i].serialize();
+        uint32_t len = static_cast<uint32_t>(txBytes.size());
+        payload.push_back((len >> 24) & 0xFF);
+        payload.push_back((len >> 16) & 0xFF);
+        payload.push_back((len >> 8) & 0xFF);
+        payload.push_back((len) & 0xFF);
+        payload.insert(payload.end(), txBytes.begin(), txBytes.end());
+    }
+
+    P2PMessage msg;
+    msg.type = P2PMessageType::MEMPOOL;
+    msg.payload = std::move(payload);
+
+    std::lock_guard<std::mutex> lock(_peersMutex);
+    for (auto it = _peers.begin(); it != _peers.end(); ++it)
+    {
+        std::shared_ptr<PeerConnection> peer = it->second;
+        if (!peer->info().handshakeDone)          continue;
         if (except && peer->id() == except->id()) continue;
         peer->send(msg);
     }
