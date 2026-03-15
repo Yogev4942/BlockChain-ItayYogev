@@ -2,10 +2,11 @@
 #include "..\Project\MessageType.h"
 #include <iostream>
 
-ClientHandler::ClientHandler(ClientConnection* conn, Node* node)
+ClientHandler::ClientHandler(ClientConnection* conn, Node* node, PeerManager* peerManager)
     : _connection(conn),
     _authenticated(false),
     _node(node),
+    _peerManager(peerManager),
     _running(false)
 {
 }

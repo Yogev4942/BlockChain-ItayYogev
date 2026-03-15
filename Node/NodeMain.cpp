@@ -34,16 +34,6 @@ int main()
         Node myNode(blockchain, chainstate, mempool, storage, walletmanager);
         std::cout << std::endl;
 
-        // ---- Miner/Client server (port 8334) ----------------
-        std::cout << "[Network] Starting Miner/Client server..." << std::endl;
-        NodeServer clientsServer(8334, &myNode);
-
-        if (!clientsServer.start())
-        {
-            std::cerr << "[FATAL] Failed to start miner/client server!" << std::endl;
-            return 1;
-        }
-
         // ---- P2P network (port 8333) ------------------------
         // Add known seed peers here if you have bootstrap nodes.
         std::vector<std::pair<std::string, uint16_t>> seedPeers = {
@@ -54,6 +44,19 @@ int main()
         std::cout << "[Network] Starting P2P network..." << std::endl;
         PeerManager peerManager(8333, 50, &myNode);
         peerManager.start(seedPeers);
+
+
+
+        // ---- Miner/Client server (port 8334) ----------------
+        std::cout << "[Network] Starting Miner/Client server..." << std::endl;
+        NodeServer clientsServer(8334, &myNode,&peerManager);
+
+        if (!clientsServer.start())
+        {
+            std::cerr << "[FATAL] Failed to start miner/client server!" << std::endl;
+            return 1;
+        }
+
 
         // ---- Running ----------------------------------------
         std::cout << std::endl;

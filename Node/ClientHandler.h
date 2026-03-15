@@ -50,7 +50,7 @@ private:
     void handleSubmitTransactionRequest(const SubmitTransactionRequest& req);
     void handleGetBalanceRequest(const GetBalanceRequest& req);
 public:
-    ClientHandler(ClientConnection* conn, Node* node);
+    ClientHandler(ClientConnection* conn, Node* node, PeerManager* peerManager);
     ~ClientHandler();
 
     void start();

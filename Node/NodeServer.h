@@ -13,6 +13,7 @@ class NodeServer {
 private:
     std::unique_ptr<TcpServer> _server;
     Node* _node;
+    PeerManager* _peerManager;
 
     std::vector<std::unique_ptr<ClientHandler>> _clients;
     std::mutex _clientsMutex;
@@ -24,7 +25,7 @@ private:
     void cleanupDisconnectedClients();
 
 public:
-    NodeServer(int port, Node* node);
+    NodeServer(int port, Node* node, PeerManager* peermanager);
     ~NodeServer();
 
     bool start();
