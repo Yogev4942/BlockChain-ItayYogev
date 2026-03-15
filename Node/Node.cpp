@@ -43,11 +43,6 @@ bool Node::handleNewBlock(const Block& b)
         const std::vector<Transaction>& txs = b.getTransactions();
         for (size_t i = 0; i < txs.size(); i++)
             _mempool->removeTransaction(txs[i].getId());
-
-        // Broadcast to P2P peers if network layer is attached
-        if (_peerManager)
-            _peerManager->broadcastNewBlock(b);
-
         return true;
     }
 

@@ -22,7 +22,6 @@ private:
     Mempool* _mempool;
     Storage* _storage;
     WalletManager* _walletmanager;
-    PeerManager* _peerManager;
 
     mutable std::mutex _blockchainMutex;
     mutable std::mutex _mempoolMutex;
@@ -48,5 +47,4 @@ public:
     //asio
     std::vector<Block> getBlockRange(uint32_t fromHeight, uint32_t maxCount);
     std::vector<Transaction> getMempoolTransactions();
-    void setPeerManager(PeerManager* pm) { _peerManager = pm; }
 };

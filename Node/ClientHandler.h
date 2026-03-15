@@ -6,8 +6,6 @@
 #include "..\Project\HelloResponse.h"
 #include "..\Project\MineDataResponse.h"
 #include "..\Project\SubmitBlockResponse.h"
-
-
 #include "..\Project\RegisterRequest.h"
 #include "..\Project\RegisterResponse.h"
 #include "..\Project\LoginRequest.h"
@@ -17,6 +15,7 @@
 #include "..\Project\GetBalanceRequest.h"
 #include "..\Project\GetBalanceResponse.h"
 #include "..\Project\json.h"
+#include "PeerManager.h"
 #include <memory>
 #include <thread>
 #include <atomic>
@@ -30,6 +29,7 @@ private:
     bool _authenticated;
 
     Node* _node;  // Uses Node instead of individual pointers
+    PeerManager* _peerManager; //uses peermanager to complete certain events
 
     std::thread _thread;
     std::atomic<bool> _running;

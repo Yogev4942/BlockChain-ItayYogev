@@ -224,30 +224,39 @@ void ClientHandler::handleMineDataRequest(const MineDataRequest& req) {
     sendJson(resp.toJson());
 }
 
-void ClientHandler::handleSubmitBlock(const SubmitBlockRequest& req) {
+void ClientHandler::handleSubmitBlock(const SubmitBlockRequest& req)
+{
     SubmitBlockResponse resp;
     resp.requestId = req.getId();
 
-    try {
+    try
+    {
         const Block& block = req.getBlock();
 
-        // Use Node to handle block submission
         bool accepted = _node->handleNewBlock(block);
 
-        if (accepted) {
+        if (accepted)
+        {
             resp.setResult(true, block.getHash(), "Block accepted");
             std::cout << "[ClientHandler] Block accepted from " << _clientId
                 << ": " << block.getHash() << std::endl;
+
+            // Broadcast the new block to all P2P peers
+            if (_peerManager)
+            {
+                _peerManager->broadcastNewBlock(block);
+            }
         }
-        else {
+        else
+        {
             resp.setResult(false, "", "Block validation failed");
             std::cout << "[ClientHandler] Block rejected from " << _clientId << std::endl;
         }
 
         resp.success = true;
-
     }
-    catch (const std::exception& e) {
+    catch (const std::exception& e)
+    {
         resp.success = false;
         resp.error = e.what();
         std::cerr << "[ClientHandler] Error processing block: " << e.what() << std::endl;
@@ -303,32 +312,36 @@ void ClientHandler::handleLoginRequest(const LoginRequest& req)
     sendJson(resp.toJson());
 }
 
-void ClientHandler::handleSubmitTransactionRequest(const SubmitTransactionRequest& req) 
+void ClientHandler::handleSubmitTransactionRequest(const SubmitTransactionRequest& req)
 {
     SubmitTransactionResponse resp;
     resp.requestId = req.getId();
 
-    try {
+    try
+    {
         const Transaction& transaction = req.getTransaction();
 
-        // Use Node to handle new transaction
         bool accepted = _node->handleNewTransaction(transaction);
 
-        if (accepted) {
+        if (accepted)
+        {
+            resp.setResults(true, "Transaction Accepted");
+            std::cout << "[ClientHandler] Transaction accepted from " << _clientId << std::endl;
 
-            resp.setResults(true, "Transaciton Accepted");
-            std::cout << "[ClientHandler] Transaction accepted from " << _clientId
-                << std::endl;
+            // Broadcast the new transaction to all P2P peers
+            if (_peerManager)
+                _peerManager->broadcastNewTransaction(transaction);
         }
-        else {
-            resp.setResults(false,"Transaction validation failed");
+        else
+        {
+            resp.setResults(false, "Transaction validation failed");
             std::cout << "[ClientHandler] Transaction rejected from " << _clientId << std::endl;
         }
 
         resp.success = true;
-
     }
-    catch (const std::exception& e) {
+    catch (const std::exception& e)
+    {
         resp.success = false;
         resp.error = e.what();
         std::cerr << "[ClientHandler] Error processing Transaction: " << e.what() << std::endl;
@@ -336,6 +349,7 @@ void ClientHandler::handleSubmitTransactionRequest(const SubmitTransactionReques
 
     sendJson(resp.toJson());
 }
+
 
 void ClientHandler::handleGetBalanceRequest(const GetBalanceRequest& req) 
 {
