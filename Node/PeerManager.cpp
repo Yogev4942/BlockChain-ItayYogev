@@ -1,4 +1,5 @@
 #include "PeerManager.h"
+#include "Node.h"
 #include <iostream>
 #include <sstream>
 #include <random>

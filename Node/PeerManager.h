@@ -5,7 +5,6 @@
 #include "P2PServer.h"
 #include "..\Project\Block.h"
 #include "..\Project\Transaction.h"
-#include "Node.h"
 #include <vector>
 #include <unordered_map>
 #include <memory>
@@ -16,7 +15,7 @@
 #include <utility>
 
 using asio::ip::tcp;
-
+class Node;
 
 class PeerManager
 {
@@ -88,7 +87,7 @@ private:
     uint32_t    _maxPeers;
     std::string _nodeId;   // unique string id for this node instance
 
-    Node* _node;           // business logic — same pattern as ClientHandler
+    Node* _node;         
 
     // ASIO
     asio::io_context _io_context;
