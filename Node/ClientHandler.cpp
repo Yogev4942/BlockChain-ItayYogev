@@ -302,7 +302,6 @@ void ClientHandler::handleLoginRequest(const LoginRequest& req)
             throw ("Error loading Wallet");
         }
         resp.setWallet(newWallet);
-        resp.setNodeInfo("node_main");
     }
     catch (const std::exception& e)
     {
