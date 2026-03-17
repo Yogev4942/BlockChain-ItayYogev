@@ -1,10 +1,12 @@
 #pragma once
 #include "..\Project\Block.h"
 #include "..\Project\MineData.h"
+#include "..\Project\Wallet.h"
 
 class Miner 
 {
 private:
+	Wallet* _minerWallet;
 	Block _blockInConstruction;
 	std::string _minerAddress;
 	std::string _minerSignature;
