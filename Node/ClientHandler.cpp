@@ -140,10 +140,6 @@ void ClientHandler::handleLoop() {
             }
 
             case MessageType::Register_Request: {
-                if (!_authenticated) {
-                    std::cerr << "[ClientHandler] Unauthenticated request from " << getAddress() << std::endl;
-                    break;
-                }
                 RegisterRequest req;
                 req.fromJson(reqJson);
                 handleRegisterRequest(req);
@@ -151,10 +147,6 @@ void ClientHandler::handleLoop() {
             }
 
             case MessageType::Login_Request: {
-                if (!_authenticated) {
-                    std::cerr << "[ClientHandler] Unauthenticated request from " << getAddress() << std::endl;
-                    break;
-                }
                 LoginRequest req;
                 req.fromJson(reqJson);
                 handleLoginRequest(req);
@@ -278,6 +270,9 @@ void ClientHandler::handleRegisterRequest(const RegisterRequest& req)
         {
             resp.error = "Error Registering New Wallet";
         }
+        else {
+            std::cout << "[ClientHandler] User Registered successfuly";
+        }
     }
     catch (const std::exception& e)
     {
@@ -301,7 +296,13 @@ void ClientHandler::handleLoginRequest(const LoginRequest& req)
         {
             throw ("Error loading Wallet");
         }
-        resp.setWallet(newWallet);
+        else 
+        {
+            _authenticated = true;
+            resp.setWallet(newWallet);
+            std::cout << "[ClientHandler] User Logged in successfuly";
+        }
+
     }
     catch (const std::exception& e)
     {
@@ -331,7 +332,8 @@ void ClientHandler::handleSubmitTransactionRequest(const SubmitTransactionReques
             // Broadcast the new transaction to all P2P peers
             if (_peerManager)
                 _peerManager->broadcastNewTransaction(transaction);
-        }
+
+        }   
         else
         {
             resp.setResults(false, "Transaction validation failed");
@@ -360,6 +362,8 @@ void ClientHandler::handleGetBalanceRequest(const GetBalanceRequest& req)
     {
         resp.setBalance(this->_node->getUserBalance(req.getAddress()));
         resp.success = true;
+        std::cout << "[ClientHandler] Sent balance to user successfuly";
+
     }
     catch (const std::exception& e)
     {

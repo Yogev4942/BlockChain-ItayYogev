@@ -16,6 +16,9 @@
     <Filter Include="fromproject">
       <UniqueIdentifier>{388ed7a2-1e1d-4166-8e79-6b2aee3ce68b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\other sources">
+      <UniqueIdentifier>{ff6dd604-1cd4-41bb-87f7-1eb5f10bcfb6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="UserConnection.h">
@@ -24,17 +27,17 @@
     <ClInclude Include="TcpClient.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\Project\sqlite3.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
     <ClInclude Include="..\Project\IRequest.h">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\other sources</Filter>
     </ClInclude>
     <ClInclude Include="..\Project\IResponse.h">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\other sources</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Project\sqlite3.h">
+      <Filter>Source Files\other sources</Filter>
     </ClInclude>
     <ClInclude Include="..\Project\tiny_aes.h">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\other sources</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -47,38 +50,38 @@
     <ClCompile Include="TcpClient.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Project\SerializationUtils.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Project\KeystoreCrypto.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Project\CryptoUtils.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="..\Project\AESUtils.cpp">
+      <Filter>Source Files\other sources</Filter>
     </ClCompile>
     <ClCompile Include="..\Project\Block.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\other sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\CryptoUtils.cpp">
+      <Filter>Source Files\other sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\KeystoreCrypto.cpp">
+      <Filter>Source Files\other sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\SerializationUtils.cpp">
+      <Filter>Source Files\other sources</Filter>
     </ClCompile>
     <ClCompile Include="..\Project\sqlite3.c">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\other sources</Filter>
     </ClCompile>
     <ClCompile Include="..\Project\Storage.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Project\Transaction.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Project\Wallet.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Project\WalletManager.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Project\AESUtils.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\other sources</Filter>
     </ClCompile>
     <ClCompile Include="..\Project\tiny_aes.c">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\other sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\Transaction.cpp">
+      <Filter>Source Files\other sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\WalletManager.cpp">
+      <Filter>Source Files\other sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\Wallet.cpp">
+      <Filter>Source Files\other sources</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

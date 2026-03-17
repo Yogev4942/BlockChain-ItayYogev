@@ -48,6 +48,5 @@ public:
     void setWallet(const Wallet& wallet) { _wallet = wallet; }
 
     // Getters
-    const std::string& getNodeId() const { return _nodeId; }
     Wallet getWallet() const { return _wallet; }
 };

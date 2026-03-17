@@ -12,7 +12,7 @@ enum class AppState { LOGIN_SCREEN, MAIN_SCREEN, EXIT };
 void clearScreen() { system("cls"); }
 
 void printMenuLogin() {
-    std::cout << "----------------------------------------------------" << std::endl;
+    std::cout << "\n----------------------------------------------------" << std::endl;
     std::cout << "|                WALLET LOGIN MENU                 |" << std::endl;
     std::cout << "----------------------------------------------------" << std::endl;
     std::cout << "|  1. Login                                        |" << std::endl;
@@ -24,7 +24,7 @@ void printMenuLogin() {
 
 void printMainMenu(const std::string& walletName, const std::string& pubKey) {
     std::string shortKey = (pubKey.length() > 20) ? pubKey.substr(0, 20) + "..." : pubKey;
-    std::cout << "----------------------------------------------------" << std::endl;
+    std::cout << "\n----------------------------------------------------" << std::endl;
     std::cout << "|  CONNECTED: " << std::left << std::setw(35) << walletName << "  |" << std::endl;
     std::cout << "|  ADDR: " << std::left << std::setw(40) << shortKey << "   |" << std::endl;
     std::cout << "----------------------------------------------------" << std::endl;
@@ -42,17 +42,17 @@ int main() {
     std::unique_ptr<UserConnection> conn = nullptr;
     AppState state = AppState::LOGIN_SCREEN;
     conn = std::make_unique<UserConnection>("127.0.0.1", 8334);
+    if (conn->connect())
+    {
+        std::cout << "Connected to Node:  127.0.0.1:8334";
+    }
+    else
+    {
+        std::cout << "Connection failed";
+        system("exit");
+    }
 
-    while (state != AppState::EXIT) {
-        if (conn->connect()) {
-        }
-        else
-        {
-            std::cout << "Connection failed";
-            system("exit");
-
-        }
-        clearScreen();
+    while (state != AppState::EXIT) { 
         if (state == AppState::LOGIN_SCREEN) {
             printMenuLogin();
             int choice; std::cin >> choice;
@@ -78,7 +78,6 @@ int main() {
 
                 if (conn->sendRegisterRequest(n, p))
                 {
-                    state = AppState::MAIN_SCREEN;
                 }
                 else {
                     std::cout << "something went wrong!\n";
@@ -87,9 +86,6 @@ int main() {
             }
             else if (choice == 3) state = AppState::EXIT;
         }
-
-
-
         else if (state == AppState::MAIN_SCREEN) {
             printMainMenu(currentWalletName, currentWallet.getPublicKey());
             int choice; std::cin >> choice;

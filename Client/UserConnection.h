@@ -11,7 +11,6 @@ class UserConnection {
 private:
     std::unique_ptr<TcpClient> _client;
 
-    // פונקציות תקשורת זהות ל-MinerConnection
     bool sendJson(const nlohmann::json& message);
     bool receiveJson(nlohmann::json& message);
 

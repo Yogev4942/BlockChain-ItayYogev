@@ -121,7 +121,7 @@ int main(int argc, char* argv[])
             std::this_thread::sleep_for(std::chrono::seconds(10));
             std::cout << "[Status]"
                 << " Height: " << blockchain->getHeight()
-                << " | Miners: " << clientsServer.getClientCount()
+                << " | Clients: " << clientsServer.getClientCount()
                 << " | Peers: " << peerManager.connectedPeerCount()
                 << " | Mempool: " << mempool->getAllTransactions().size() << " txs"
                 << std::endl;

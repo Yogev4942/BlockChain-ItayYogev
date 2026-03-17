@@ -15,11 +15,7 @@ UserConnection::UserConnection(const std::string& nodeAddress, int port)
 UserConnection::~UserConnection() { disconnect(); }
 
 bool UserConnection::connect() {
-    if (!_client->connect())
-    {
-        return true;
-    }
-    return false;
+    return _client->connect();
 }
 
 bool UserConnection::sendTransaction(const Transaction& tx) {
