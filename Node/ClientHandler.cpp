@@ -294,13 +294,15 @@ void ClientHandler::handleLoginRequest(const LoginRequest& req)
         resp.success = this->_node->loginIntoWallet(req.getUsername(), req.getPassword(), newWallet);
         if (!resp.success)
         {
-            throw ("Error loading Wallet");
+            resp.error = ("Error loading Wallet");
+            resp.success = false;
+            std::cerr << "[ClientHandler] Error Loading Wallet for User: " << std::endl;
         }
         else 
         {
             _authenticated = true;
             resp.setWallet(newWallet);
-            std::cout << "[ClientHandler] User Logged in successfuly";
+            std::cout << "[ClientHandler] User Logged in successfuly" << std::endl;
         }
 
     }
@@ -362,7 +364,7 @@ void ClientHandler::handleGetBalanceRequest(const GetBalanceRequest& req)
     {
         resp.setBalance(this->_node->getUserBalance(req.getAddress()));
         resp.success = true;
-        std::cout << "[ClientHandler] Sent balance to user successfuly";
+        std::cout << "[ClientHandler] Sent balance to user successfuly" << std::endl;
 
     }
     catch (const std::exception& e)
