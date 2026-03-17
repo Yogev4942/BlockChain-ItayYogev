@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -43,13 +43,35 @@
     <ClInclude Include="BlockChain.h" />
     <ClInclude Include="Chainstate.h" />
     <ClInclude Include="CryptoUtils.h" />
+    <ClInclude Include="GetBalanceRequest.h" />
+    <ClInclude Include="GetBalanceResponse.h" />
+    <ClInclude Include="HelloRequest.h" />
+    <ClInclude Include="HelloResponse.h" />
+    <ClInclude Include="IRequest.h" />
+    <ClInclude Include="IResponse.h" />
+    <ClInclude Include="Json.h" />
+    <ClInclude Include="JsonDeserializer.h" />
+    <ClInclude Include="JsonSerializer.h" />
     <ClInclude Include="KeystoreCrypto.h" />
+    <ClInclude Include="LoginRequest.h" />
+    <ClInclude Include="LoginResponse.h" />
     <ClInclude Include="Mempool.h" />
+    <ClInclude Include="Message.h" />
+    <ClInclude Include="MessageType.h" />
+    <ClInclude Include="MineData.h" />
+    <ClInclude Include="MineDataRequest.h" />
+    <ClInclude Include="MineDataResponse.h" />
     <ClInclude Include="picosha2.h" />
     <ClInclude Include="Protocol.h" />
+    <ClInclude Include="RegisterRequest.h" />
+    <ClInclude Include="RegisterResponse.h" />
     <ClInclude Include="SerializationUtils.h" />
     <ClInclude Include="sqlite3.h" />
     <ClInclude Include="Storage.h" />
+    <ClInclude Include="SubmitBlockRequest.h" />
+    <ClInclude Include="SubmitBlockResponse.h" />
+    <ClInclude Include="SubmitTransactionRequest.h" />
+    <ClInclude Include="SubmitTransactionResponse.h" />
     <ClInclude Include="tiny_aes.h" />
     <ClInclude Include="Transaction.h" />
     <ClInclude Include="Wallet.h" />

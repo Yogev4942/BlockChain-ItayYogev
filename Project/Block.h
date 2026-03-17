@@ -5,7 +5,7 @@
 #include "Transaction.h"
 
 /**
- * @brief Simple block structure (no PoW yet).
+ * @brief Simple block structure.
  * This block only groups transactions and links to the previous block.
  */
 
@@ -21,6 +21,7 @@ private:
     // Proof-of-Work fields
     uint32_t _nonce;
     unsigned int _difficulty;
+    NLOHMANN_DEFINE_TYPE_INTRUSIVE(Block, _prevHash, _hash, _merkelroot, _timestamp, _transactions,_nonce,_difficulty)
 
 public:
     // Constructor

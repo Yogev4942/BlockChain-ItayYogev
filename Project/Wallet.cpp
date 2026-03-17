@@ -17,6 +17,7 @@ std::string Wallet::signMessage(const std::string& data) const {
     if (m_privBase64.empty()) return "";
     return CryptoUtils::signData(m_privBase64, data);
 }
+
 void Wallet::setKeys(const std::string& privBase64, const std::string& pubBase64) {
     m_privBase64 = privBase64; m_pubBase64 = pubBase64;
 }
@@ -24,7 +25,7 @@ bool Wallet::saveToStorage(const std::string& dbPath, const std::string& name, c
     Storage st(dbPath);
     if (!st.init()) return false;
     std::string salt_b64, iv_b64;
-    std::string enc_priv_b64 = encryptBase64(m_privBase64, passphrase, salt_b64, iv_b64);
+    std::string enc_priv_b64 = AESUtils::encryptBase64(m_privBase64, passphrase, salt_b64, iv_b64);
     int outId = 0;
     return st.saveWallet(name, m_pubBase64, enc_priv_b64, salt_b64, iv_b64, outId);
 }
@@ -33,7 +34,7 @@ bool Wallet::loadFromStorage(const std::string& dbPath, const std::string& name,
     if (!st.init()) return false;
     StoredWallet w;
     if (!st.loadWalletByName(name, w)) return false;
-    std::string priv = decryptBase64(w.enc_priv_b64, passphrase, w.salt_b64, w.iv_b64);
+    std::string priv = AESUtils::decryptBase64(w.enc_priv_b64, passphrase, w.salt_b64, w.iv_b64);
     if (priv.empty()) return false;
     m_privBase64 = priv;
     m_pubBase64 = w.pubkey_base64;

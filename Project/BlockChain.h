@@ -37,6 +37,10 @@ public:
     //get latest block height
     int getHeight() const;
 
+    const Block& getBlockAtHeight(uint32_t height) const;
+
+    uint32_t getDifficulty() const { return this->_currentDifficulty; }
+
     // Get full chain
     const std::vector<Block>& getChain() const { return _chain; }
 };

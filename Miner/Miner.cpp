@@ -1,15 +1,16 @@
-#include "Miner.hpp"
-#include "picosha2.h"
+#include "Miner.h"
+#include "..\Project\picosha2.h"
 #include <chrono>
 #include <iostream>
 
-Miner::Miner(const std::string& address) : _minerAddress(address) 
+Miner::Miner() 
 {}
 
 Transaction Miner::createCoinbaseTx()
 {
     double reward = calculateBlockReward(); 
-    Transaction coinbaseTx("", this->_minerAddress, reward, time(nullptr), "");
+    Transaction coinbaseTx("", this->_minerWallet.getPublicKey(), reward, time(nullptr), "");
+    coinbaseTx.setSignature("SIG");
     coinbaseTx.computeId();
     return coinbaseTx;
 
@@ -63,17 +64,22 @@ std::string Miner::buildMerkleTree(std::vector<Transaction> allTransactions)
     return allHashes[0]; //eventually only one will remain which is the merkle root
 }
 
-void Miner::constructblock()
+void Miner::constructBlock()
 {
     Transaction coinbaseTx = createCoinbaseTx();
     std::vector<Transaction> blockTransactions;
     blockTransactions.push_back(coinbaseTx);
-    blockTransactions.insert(blockTransactions.end(), _currentData.transactions.begin(), _currentData.transactions.end());
+    // Add mempool transactions (already validated by the node)
+    for (const auto& tx : _currentData.transactions)
+    {
+        blockTransactions.push_back(tx);
+    }
+
     this->_blockInConstruction = Block(_currentData.previousBlockHash, "",buildMerkleTree(blockTransactions), time(nullptr), blockTransactions, 0, _currentData.difficulty);
 }
 
 /*
-* @brief: "mining" the block, calculating proper hashes until the number of 0s is good
+* @brief: "mining" the block, calculating proper hashes until the number of 0s in the beginning is the same as difficulty
 */
 void Miner::mineBlock() 
 {
@@ -99,7 +105,7 @@ void Miner::mineBlock()
                 << "\nFinal Hash: " << hash << "\nTime Taken: " << duration.count() << " milliseconds\n" <<  std::endl;
             break;
         }
-        if (attempts % 10    == 0)
+        if (attempts % 100    == 0)
             std::cout << "Attempt: " << attempts << " Current hash: " << hash << std::endl;
 
         nonce++;

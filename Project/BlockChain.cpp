@@ -26,7 +26,7 @@ uint32_t Blockchain::calculateNewDifficulty()
  */
 void Blockchain::createGenesisBlock()
 {
-    Block genesis("0","","", static_cast<uint64_t>(time(nullptr)), {}, 0, this->_currentDifficulty);
+    Block genesis("0","","", 0, {}, 0, this->_currentDifficulty);
     genesis.computeHash();
     _chain.push_back(genesis);
     _hashToHeight[genesis.getHash()] = 0;
@@ -71,6 +71,7 @@ bool Blockchain::validateBlock(const Block& block) const
             return false;  // Invalid transaction
         }
     }
+    return true;
 }
 
 
@@ -101,4 +102,11 @@ const Block& Blockchain::getLatestBlock() const
 int Blockchain::getHeight() const
 {
     return _chain.empty() ? 0 : _chain.size() - 1;
+}
+
+const Block& Blockchain::getBlockAtHeight(uint32_t height) const
+{
+    if (height >= _chain.size())
+        throw std::runtime_error("Blockchain: height out of range");
+    return _chain[height];
 }
