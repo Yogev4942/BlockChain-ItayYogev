@@ -59,6 +59,11 @@ std::vector<uint8_t> Block::serializeData() const
     SerializationUtils::appendBytes(out, &hashLen, sizeof(hashLen));
     SerializationUtils::appendBytes(out, _hash.data(), hashLen);
 
+    // merkelroot  ← THIS WAS MISSING
+    uint32_t merkelLen = (uint32_t)_merkelroot.size();
+    SerializationUtils::appendBytes(out, &merkelLen, sizeof(merkelLen));
+    SerializationUtils::appendBytes(out, _merkelroot.data(), merkelLen);
+
     // timestamp
     SerializationUtils::appendBytes(out, &_timestamp, sizeof(_timestamp));
 
@@ -75,7 +80,6 @@ std::vector<uint8_t> Block::serializeData() const
     {
         std::vector<uint8_t> tbytes = tx.serialize();
         uint32_t txlen = (uint32_t)tbytes.size();
-
         SerializationUtils::appendBytes(out, &txlen, sizeof(txlen));
         SerializationUtils::appendBytes(out, tbytes.data(), txlen);
     }

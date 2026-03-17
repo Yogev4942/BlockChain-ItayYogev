@@ -242,12 +242,12 @@ void PeerManager::handleHandshake(std::shared_ptr<PeerConnection> peer,
             << " nodeId=" << hs.nodeId
             << " height=" << hs.chainHeight << "\n";
 
-        // If the peer is ahead of us, request missing blocks.
+        // in handleHandshake
         uint32_t ourHeight = _node->getMiningWorkData().blockHeight;
         if (hs.chainHeight > ourHeight)
         {
             P2PGetBlocksRequest req;
-            req.fromHeight = ourHeight + 1;
+            req.fromHeight = ourHeight;   // was ourHeight + 1
             req.maxCount = 500;
 
             P2PMessage getBlocks;
@@ -283,11 +283,12 @@ void PeerManager::handleHandshakeAck(std::shared_ptr<PeerConnection> peer,
             << " nodeId=" << hs.nodeId
             << " height=" << hs.chainHeight << "\n";
 
+        // in handleHandshake
         uint32_t ourHeight = _node->getMiningWorkData().blockHeight;
         if (hs.chainHeight > ourHeight)
         {
             P2PGetBlocksRequest req;
-            req.fromHeight = ourHeight + 1;
+            req.fromHeight = ourHeight;   // was ourHeight + 1
             req.maxCount = 500;
 
             P2PMessage getBlocks;
