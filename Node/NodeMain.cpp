@@ -12,8 +12,8 @@ int main(int argc, char* argv[])
     // Genesis node:        Node.exe 8333 8334
     // Second node same PC: Node.exe 8335 8336 127.0.0.1 8333
 
-    uint16_t p2pPort = 8333;
-    uint16_t clientPort = 8334;
+    uint16_t p2pPort = 8333; //8333->8334..
+    uint16_t clientPort = 8080; //8080->8081
     std::string seedIp = "";
     uint16_t seedPort = 0;
 
