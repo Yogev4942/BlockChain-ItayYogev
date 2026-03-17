@@ -15,7 +15,7 @@ void printMenuLogin() {
     std::cout << "----------------------------------------------------" << std::endl;
     std::cout << "|                WALLET LOGIN MENU                 |" << std::endl;
     std::cout << "----------------------------------------------------" << std::endl;
-    std::cout << "|  1. Login - Open existing wallet                 |" << std::endl;
+    std::cout << "|  1. Login                                        |" << std::endl;
     std::cout << "|  2. Create New Wallet                            |" << std::endl;
     std::cout << "|  3. Exit                                         |" << std::endl;
     std::cout << "----------------------------------------------------" << std::endl;
@@ -37,13 +37,21 @@ void printMainMenu(const std::string& walletName, const std::string& pubKey) {
 }
 
 int main() {
-    WalletManager wm("wallets.db");
     Wallet currentWallet;
     std::string currentWalletName = "";
     std::unique_ptr<UserConnection> conn = nullptr;
     AppState state = AppState::LOGIN_SCREEN;
+    conn = std::make_unique<UserConnection>("127.0.0.1", 8334);
 
     while (state != AppState::EXIT) {
+        if (conn->connect()) {
+        }
+        else
+        {
+            std::cout << "Connection failed";
+            system("exit");
+
+        }
         clearScreen();
         if (state == AppState::LOGIN_SCREEN) {
             printMenuLogin();
@@ -52,36 +60,33 @@ int main() {
                 std::string n, p;
                 std::cout << "Name: "; std::cin >> n;
                 std::cout << "Pass: "; std::cin >> p;
-                if (wm.loadWalletByName(n, p, currentWallet)) {
 
-                    conn = std::make_unique<UserConnection>(currentWallet.getPublicKey(), "127.0.0.1", 8334);
-                    if (conn->connect()) {
-                        currentWalletName = n;
-                        state = AppState::MAIN_SCREEN;
-                    }
-                    else {
-                        std::cout << "Conn failed!\n";
-                        system("pause");
-                    }
-                }
-                else
+                if (conn->sendLoginRequest(n, p, currentWallet))
                 {
-                    std::cout << "Wallet not found. Wrong name or password\n";
+                    state = AppState::MAIN_SCREEN;
+                }
+                else {
+                    std::cout << "something went wrong!\n";
                     system("pause");
                 }
+                
             }
             else if (choice == 2) {
                 std::string n, p;
-                std::cout << "New Name: "; std::cin >> n;
-                std::cout << "New Pass: "; std::cin >> p;
-                wm.createAndSave(n, p);
+                std::cout << "Name: "; std::cin >> n;
+                std::cout << "Pass: "; std::cin >> p;
+
+                if (conn->sendRegisterRequest(n, p))
+                {
+                    state = AppState::MAIN_SCREEN;
+                }
+                else {
+                    std::cout << "something went wrong!\n";
+                    system("pause");
+                }
             }
             else if (choice == 3) state = AppState::EXIT;
         }
-
-
-
-
 
 
 

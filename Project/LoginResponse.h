@@ -74,5 +74,5 @@ public:
 
     // Getters
     const std::string& getNodeId() const { return _nodeId; }
-    const Wallet& getWallet() const { return _wallet; }
+    Wallet getWallet() const { return _wallet; }
 };

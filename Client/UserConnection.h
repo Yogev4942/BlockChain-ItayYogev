@@ -6,11 +6,10 @@
 #include "../Project/json.h"
 #include <memory>
 #include <string>
-
+class Wallet;
 class UserConnection {
 private:
     std::unique_ptr<TcpClient> _client;
-    std::string _userId;
 
     // פונקציות תקשורת זהות ל-MinerConnection
     bool sendJson(const nlohmann::json& message);
@@ -20,7 +19,7 @@ private:
     bool sendAndWait(TRequest& request, TResponse& response);
 
 public:
-    UserConnection(const std::string& userAddress, const std::string& nodeAddress, int port);
+    UserConnection(const std::string& nodeAddress, int port);
     ~UserConnection();
 
     bool connect();
@@ -30,4 +29,7 @@ public:
     // הפונקציה שמשתמשת ב-SubmitTransactionRequest
     bool sendTransaction(const Transaction& tx);
     bool getBalance();
+    bool sendLoginRequest(std::string username, std::string pass, Wallet& wallet);
+
+    bool sendRegisterRequest(std::string username, std::string pass);
 };
