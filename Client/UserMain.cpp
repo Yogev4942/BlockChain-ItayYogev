@@ -26,7 +26,7 @@ void printMainMenu(const std::string& walletName, const std::string& pubKey) {
     std::string shortKey = (pubKey.length() > 20) ? pubKey.substr(0, 20) + "..." : pubKey;
     std::cout << "\n----------------------------------------------------" << std::endl;
     std::cout << "|  CONNECTED: " << std::left << std::setw(35) << walletName << "  |" << std::endl;
-    std::cout << "|  ADDR: " << std::left << std::setw(40) << shortKey << "   |" << std::endl;
+    std::cout << "|  ADDR: " << pubKey << "   |" << std::endl;
     std::cout << "----------------------------------------------------" << std::endl;
     std::cout << "|  1. Check Balance                                |" << std::endl;
     std::cout << "|  2. Send Transaction                             |" << std::endl;
@@ -93,7 +93,7 @@ int main() {
 
             //get Balance
             case 1: {
-                if (conn->getBalance()) std::cout << "Sent successfully!";
+                if (conn->getBalance(currentWallet.getPublicKey())) std::cout << "Balance retrieved!";
                 else std::cout << "failed!";
                 system("pause"); break;
             }

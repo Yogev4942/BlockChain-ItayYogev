@@ -27,7 +27,7 @@ public:
 
     // הפונקציה שמשתמשת ב-SubmitTransactionRequest
     bool sendTransaction(const Transaction& tx);
-    bool getBalance();
+    bool getBalance(const std::string& address);
     bool sendLoginRequest(std::string username, std::string pass, Wallet& wallet);
 
     bool sendRegisterRequest(std::string username, std::string pass);

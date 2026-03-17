@@ -26,7 +26,7 @@ uint32_t Blockchain::calculateNewDifficulty()
  */
 void Blockchain::createGenesisBlock()
 {
-    Block genesis("0","","", static_cast<uint64_t>(time(nullptr)), {}, 0, this->_currentDifficulty);
+    Block genesis("0","","", 0, {}, 0, this->_currentDifficulty);
     genesis.computeHash();
     _chain.push_back(genesis);
     _hashToHeight[genesis.getHash()] = 0;

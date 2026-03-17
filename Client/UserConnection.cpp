@@ -37,11 +37,11 @@ bool UserConnection::sendTransaction(const Transaction& tx) {
     return false;
 }
 
-bool UserConnection::getBalance()
+bool UserConnection::getBalance(const std::string& address)
 {
     if (!isConnected()) return false;
 
-    GetBalanceRequest req;
+    GetBalanceRequest req(address);
     GetBalanceResponse resp;
 
     if (sendAndWait(req, resp)) {

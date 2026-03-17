@@ -4,7 +4,7 @@
 class GetBalanceResponse : public IResponse 
 {
 private:
-	int _balance;
+	double _balance;
 public:
 	GetBalanceResponse() : IResponse(MessageType::Get_Balance_Response) {}
 
@@ -40,10 +40,10 @@ public:
     }
 
     // Setter for node to use
-    void setBalance(const int data) {
+    void setBalance(const double data) {
         _balance = data;
     }
 
-    // Getter for miner to use
-    const int getBalance() const { return _balance; }
+    // Getter for client to use
+    const double getBalance() const { return _balance; }
 };

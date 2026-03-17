@@ -71,7 +71,6 @@ int main(int argc, char* argv[])
         if (seedPeers.empty())
         {
             std::cout << "[Init] No seed peers, starting as genesis node..." << std::endl;
-            blockchain->createGenesisBlock();
             std::cout << "[Init] Genesis block created." << std::endl;
         }
         else
@@ -87,7 +86,6 @@ int main(int argc, char* argv[])
             if (peerManager.connectedPeerCount() == 0)
             {
                 std::cout << "[Init] No peers responded, starting as genesis node..." << std::endl;
-                blockchain->createGenesisBlock();
             }
             else
             {
