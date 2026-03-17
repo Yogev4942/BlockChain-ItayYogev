@@ -19,6 +19,9 @@
     <Filter Include="Source Files\From Project">
       <UniqueIdentifier>{3d1a320b-ebc0-4679-98d0-3f2f73b5c66f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\P2PNetwork">
+      <UniqueIdentifier>{c32514dd-399b-4418-bb5e-b0408e229215}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Node.cpp">
@@ -72,6 +75,18 @@
     <ClCompile Include="..\Project\AESUtils.cpp">
       <Filter>Source Files\From Project</Filter>
     </ClCompile>
+    <ClCompile Include="P2PProtocol.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PeerConnection.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="P2PServer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PeerManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Node.h">
@@ -97,6 +112,18 @@
     </ClInclude>
     <ClInclude Include="NodeServer.h">
       <Filter>Header Files\SocketNetwork</Filter>
+    </ClInclude>
+    <ClInclude Include="P2PProtocol.h">
+      <Filter>Header Files\P2PNetwork</Filter>
+    </ClInclude>
+    <ClInclude Include="P2PServer.h">
+      <Filter>Header Files\P2PNetwork</Filter>
+    </ClInclude>
+    <ClInclude Include="PeerConnection.h">
+      <Filter>Header Files\P2PNetwork</Filter>
+    </ClInclude>
+    <ClInclude Include="PeerManager.h">
+      <Filter>Header Files\P2PNetwork</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

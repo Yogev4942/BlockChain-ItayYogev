@@ -14,9 +14,8 @@ void clearScreen() {
 }
 
 void printMenu() {
-    std::cout << "┌──────────────────────────────────────────────────┐" << std::endl;
-    std::cout << "│                   MAIN MENU                      │" << std::endl;
-    std::cout << "├──────────────────────────────────────────────────┤" << std::endl;
+    std::cout << "                    MAIN MENU                       " << std::endl;
+    std::cout << "====================================================" << std::endl;
     std::cout << "│  1. Mine single block                            │" << std::endl;
     std::cout << "│  2. Start automatic mining (continuous)          │" << std::endl;
     std::cout << "│  3. View miner status                            │" << std::endl;

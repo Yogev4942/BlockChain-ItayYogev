@@ -2,9 +2,10 @@
 #include <iostream>
 #include <algorithm>
 
-NodeServer::NodeServer(int port, Node* node)
+NodeServer::NodeServer(int port, Node* node,PeerManager* peermanager)
     : _server(std::make_unique<TcpServer>(port)),
     _node(node),
+    _peerManager(peermanager),
     _running(false)
 {
 }
@@ -47,7 +48,7 @@ void NodeServer::acceptLoop() {
         ClientConnection* clientConn = _server->acceptClient();
 
         if (clientConn) {
-            auto handler = std::make_unique<ClientHandler>(clientConn, _node);
+            auto handler = std::make_unique<ClientHandler>(clientConn, _node, _peerManager);
             handler->start();
 
             std::lock_guard<std::mutex> lock(_clientsMutex);

@@ -1,5 +1,4 @@
 #pragma once
-#include "..\asio-master\asio\include\asio.hpp" 
 #include "..\Project\BlockChain.h"
 #include "..\Project\Chainstate.h"
 #include "..\Project\Mempool.h"
@@ -8,13 +7,13 @@
 #include "..\Project\Block.h"
 #include "..\Project\WalletManager.h"
 #include "..\Project\MineData.h"
+#include "PeerManager.h"
+
 #include <iostream>
 #include <vector>
 #include <memory>
 #include <thread>
 #include <mutex>
-
-using asio::ip::tcp;
 
 class Node {
 private:
@@ -23,10 +22,6 @@ private:
     Mempool* _mempool;
     Storage* _storage;
     WalletManager* _walletmanager;
-
-    asio::io_context _io_context;
-    std::unique_ptr<tcp::acceptor> _acceptor;
-    std::thread _server_thread;
 
     mutable std::mutex _blockchainMutex;
     mutable std::mutex _mempoolMutex;
@@ -38,12 +33,9 @@ private:
     bool isDuplicate(const Transaction& tx) const;
     bool hasEnoughFunds(const Transaction& tx) const;
 
-    void do_accept();
-
 public:
     Node(Blockchain* bc, Chainstate* cs, Mempool* mp, Storage* st,WalletManager* wm);
 
-    void runServer(int port);
     //handling client
     bool handleNewTransaction(const Transaction& tx);
     bool createWallet(std::string username, std::string password);
@@ -52,4 +44,7 @@ public:
     //handling miner
     bool handleNewBlock(const Block& b);
     MineData getMiningWorkData();
+    //asio
+    std::vector<Block> getBlockRange(uint32_t fromHeight, uint32_t maxCount);
+    std::vector<Transaction> getMempoolTransactions();
 };

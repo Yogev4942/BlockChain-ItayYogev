@@ -103,3 +103,10 @@ int Blockchain::getHeight() const
 {
     return _chain.empty() ? 0 : _chain.size() - 1;
 }
+
+const Block& Blockchain::getBlockAtHeight(uint32_t height) const
+{
+    if (height >= _chain.size())
+        throw std::runtime_error("Blockchain: height out of range");
+    return _chain[height];
+}

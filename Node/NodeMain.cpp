@@ -1,105 +1,134 @@
 #include "Node.h"
-#include <iostream>
 #include "NodeServer.h"
+#include "PeerManager.h"
+#include <iostream>
+#include <thread>
+#include <chrono>
 
-/**
- * Entry point for the Blockchain Node application.
- * Responsibility: Initialize core systems and start the network server.
- */
-int main() {
-    /*try {
-        std::cout << "========= Blockchain Node Starting =========" << std::endl;
+int main(int argc, char* argv[])
+{
+    // Usage: Node.exe <p2p_port> <client_port> [seed_ip] [seed_p2p_port]
+    //
+    // Genesis node:        Node.exe 8333 8334
+    // Second node same PC: Node.exe 8335 8336 127.0.0.1 8333
 
-        // 1. Initialize the Blockchain (In-memory vector based)
-        // Matches your class constructor: Blockchain()
-        Blockchain* blockchain = new Blockchain();
+    uint16_t p2pPort = 8080; //8333->8334..
+    uint16_t clientPort = 8334; //8080->8081
+    std::string seedIp = "";
+    uint16_t seedPort = 0;
 
-        // 2. Initialize persistent storage (Database) 
-        // Note: Used by Node but not by the Blockchain class directly
-        Storage* storage = new Storage("Blockchain.db");
-
-        // 3. Initialize the global state (UTXOs/Balances)
-        Chainstate* chainstate = new Chainstate();
-
-        // 4. Initialize the transaction memory pool
-        Mempool* mempool = new Mempool();
-
-        // 5. Create the Node instance
-        // Passing all components as required by your Node constructor
-        Node myNode(blockchain, chainstate, mempool, storage);
-
-        // 6. Start the TCP server on port 8080
-        int server_port = 8080;
-        std::cout << "[Network] Node is listening on port: " << server_port << std::endl;
-        myNode.runServer(server_port);
-
-        // 7. Keep the main thread alive
-        while (true) {
-            std::this_thread::sleep_for(std::chrono::hours(1));
-        }
+    if (argc >= 3)
+    {
+        p2pPort = static_cast<uint16_t>(std::atoi(argv[1]));
+        clientPort = static_cast<uint16_t>(std::atoi(argv[2]));
     }
-    catch (const std::exception& e) {
-        std::cerr << "[CRITICAL ERROR] Node failed to start: " << e.what() << std::endl;
-        return 1;
-    }*/
+    if (argc >= 5)
+    {
+        seedIp = argv[3];
+        seedPort = static_cast<uint16_t>(std::atoi(argv[4]));
+    }
 
-    try {
+    try
+    {
         std::cout << "========================================" << std::endl;
         std::cout << "     BLOCKCHAIN NODE" << std::endl;
         std::cout << "========================================" << std::endl;
+        std::cout << "P2P    port : " << p2pPort << std::endl;
+        std::cout << "Client port : " << clientPort << std::endl;
         std::cout << std::endl;
 
-        // Initialize core systems
+        // ---- Core systems -----------------------------------
         std::cout << "[Init] Initializing blockchain..." << std::endl;
         Blockchain* blockchain = new Blockchain();
+
+        // Each instance gets its own DB files so they don't collide on same PC
+        std::string dbName = "Blockchain_" + std::to_string(p2pPort) + ".db";
+        std::string walletName = "wallets_" + std::to_string(p2pPort);
+
         std::cout << "[Init] Initializing storage..." << std::endl;
-        Storage* storage = new Storage("Blockchain.db");
+        Storage* storage = new Storage(dbName);
         std::cout << "[Init] Initializing chainstate..." << std::endl;
         Chainstate* chainstate = new Chainstate();
         std::cout << "[Init] Initializing mempool..." << std::endl;
         Mempool* mempool = new Mempool();
         std::cout << "[Init] Creating wallet manager..." << std::endl;
-        WalletManager* walletmanager = new WalletManager("walletsdb");
-        
+        WalletManager* walletmanager = new WalletManager(walletName);
         std::cout << "[Init] Creating node..." << std::endl;
-        Node myNode(blockchain, chainstate, mempool, storage,walletmanager);
+        Node myNode(blockchain, chainstate, mempool, storage, walletmanager);
         std::cout << std::endl;
 
-        // Start P2P network (port 8080)
-        std::cout << "[Network] Starting P2P network (ASIO)..." << std::endl;
-        myNode.runServer(8080);
-        std::cout << "[Network] P2P network listening on port 8080" << std::endl;
+        // ---- Seed peers -------------------------------------
+        std::vector<std::pair<std::string, uint16_t>> seedPeers;
+        if (!seedIp.empty() && seedPort != 0)
+            seedPeers.push_back({ seedIp, seedPort });
 
-        // Start Miner/Client server (port 8334)
-        std::cout << "[Network] Starting Miner/Client server..." << std::endl;
-        NodeServer minerServer(8334, &myNode);
+        // ---- P2P network ------------------------------------
+        std::cout << "[Network] Starting P2P network on port " << p2pPort << "..." << std::endl;
+        PeerManager peerManager(p2pPort, 50, &myNode);
+        peerManager.start(seedPeers);
 
-        if (!minerServer.start()) {
-            std::cerr << "[FATAL] Failed to start miner server!" << std::endl;
+        // ---- Genesis or sync --------------------------------
+        if (seedPeers.empty())
+        {
+            std::cout << "[Init] No seed peers, starting as genesis node..." << std::endl;
+            blockchain->createGenesisBlock();
+            std::cout << "[Init] Genesis block created." << std::endl;
+        }
+        else
+        {
+            std::cout << "[Init] Waiting for peer connection..." << std::endl;
+            int waited = 0;
+            while (peerManager.connectedPeerCount() == 0 && waited < 10)
+            {
+                std::this_thread::sleep_for(std::chrono::seconds(1));
+                waited++;
+            }
+
+            if (peerManager.connectedPeerCount() == 0)
+            {
+                std::cout << "[Init] No peers responded, starting as genesis node..." << std::endl;
+                blockchain->createGenesisBlock();
+            }
+            else
+            {
+                std::cout << "[Init] Connected to " << peerManager.connectedPeerCount()
+                    << " peer(s), syncing..." << std::endl;
+            }
+        }
+
+        // ---- Miner/Client server ----------------------------
+        std::cout << "[Network] Starting Miner/Client server on port " << clientPort << "..." << std::endl;
+        NodeServer clientsServer(clientPort, &myNode, &peerManager);
+        if (!clientsServer.start())
+        {
+            std::cerr << "[FATAL] Failed to start miner/client server!" << std::endl;
             return 1;
         }
 
+        // ---- Running ----------------------------------------
         std::cout << std::endl;
         std::cout << "========================================" << std::endl;
         std::cout << "          NODE IS RUNNING" << std::endl;
         std::cout << "========================================" << std::endl;
-        std::cout << "Port 8080: P2P Network (Node <-> Node)" << std::endl;
-        std::cout << "Port 8334: Miner/Client Server (Miner/Client <-> Node)" << std::endl;
+        std::cout << "Port " << p2pPort << ": P2P Network  (Node <-> Node)" << std::endl;
+        std::cout << "Port " << clientPort << ": Miner/Client (Miner/Client <-> Node)" << std::endl;
         std::cout << "========================================" << std::endl;
         std::cout << std::endl;
 
-        // Status monitoring
-        while (true) {
+        // ---- Status loop ------------------------------------
+        while (true)
+        {
             std::this_thread::sleep_for(std::chrono::seconds(10));
-
-            std::cout << "[Status] Height: " << blockchain->getHeight()
-                << " | Miners: " << minerServer.getClientCount()
-                << " | Mempool: " << mempool->getAllTransactions().capacity() << " txs"
+            std::cout << "[Status]"
+                << " Height: " << blockchain->getHeight()
+                << " | Miners: " << clientsServer.getClientCount()
+                << " | Peers: " << peerManager.connectedPeerCount()
+                << " | Mempool: " << mempool->getAllTransactions().size() << " txs"
                 << std::endl;
         }
-
     }
-    catch (const std::exception& e) {
+    catch (const std::exception& e)
+    {
         std::cerr << "[FATAL] " << e.what() << std::endl;
         return 1;
     }
