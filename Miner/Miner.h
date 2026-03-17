@@ -6,13 +6,11 @@
 class Miner 
 {
 private:
-	Wallet* _minerWallet;
+	Wallet _minerWallet;
 	Block _blockInConstruction;
-	std::string _minerAddress;
-	std::string _minerSignature;
 	MineData _currentData;
 public:
-	Miner(const std::string& address);
+	Miner();
 
 	//block builder
 	Transaction createCoinbaseTx();
@@ -26,8 +24,9 @@ public:
 
 	//Setters
 	void setMineData(MineData dataForTest) { this->_currentData = dataForTest; }
+	void setWallet(Wallet wallet) { this->_minerWallet = wallet; }
 	//Getters
 	Block getMinedBlock() { return this->_blockInConstruction; }
-	std::string getMinerAddress() const { return _minerAddress; }
+	std::string getMinerAddress() const { return _minerWallet.getPublicKey(); }
 	const MineData& getCurrentMineData() const { return _currentData; }
 };

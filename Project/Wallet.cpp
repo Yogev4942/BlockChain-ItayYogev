@@ -17,6 +17,7 @@ std::string Wallet::signMessage(const std::string& data) const {
     if (m_privBase64.empty()) return "";
     return CryptoUtils::signData(m_privBase64, data);
 }
+
 void Wallet::setKeys(const std::string& privBase64, const std::string& pubBase64) {
     m_privBase64 = privBase64; m_pubBase64 = pubBase64;
 }

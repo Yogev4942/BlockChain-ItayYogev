@@ -3,13 +3,13 @@
 #include <chrono>
 #include <iostream>
 
-Miner::Miner(const std::string& address) : _minerAddress(address) 
+Miner::Miner() 
 {}
 
 Transaction Miner::createCoinbaseTx()
 {
     double reward = calculateBlockReward(); 
-    Transaction coinbaseTx("", this->_minerAddress, reward, time(nullptr), "");
+    Transaction coinbaseTx("", this->_minerWallet.getPublicKey(), reward, time(nullptr), "");
     coinbaseTx.setSignature("SIG");
     coinbaseTx.computeId();
     return coinbaseTx;
