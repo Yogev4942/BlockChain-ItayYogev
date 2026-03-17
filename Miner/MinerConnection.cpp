@@ -1,10 +1,9 @@
 #include "MinerConnection.h"
 #include <iostream>
 
-MinerConnection::MinerConnection(const std::string& minerAddress, const std::string& nodeAddress, int port)
+MinerConnection::MinerConnection(const std::string& nodeAddress, int port)
     : _client(std::make_unique<TcpClient>(nodeAddress, port)),
-    _miner(std::make_unique<Miner>(minerAddress)),
-    _minerId(minerAddress)
+    _miner(std::make_unique<Miner>())   
 {
 }
 
@@ -66,23 +65,7 @@ bool MinerConnection::connect() {
         std::cerr << "Failed to connect to node" << std::endl;
         return false;
     }
-
-    HelloRequest req(_minerId);
-    HelloResponse resp;
-
-    if (!sendAndWait(req, resp)) {
-        std::cerr << "Handshake failed" << std::endl;
-        disconnect();
-        return false;
-    }
-
-    if (resp.isError()) {
-        std::cerr << "Handshake rejected: " << resp.error << std::endl;
-        disconnect();
-        return false;
-    }
-
-    std::cout << "Connected to node: " << resp.getNodeId() << std::endl;
+    std::cout << "Connected to node successfuly " << std::endl;
     return true;
 }
 
@@ -127,6 +110,22 @@ bool MinerConnection::submitBlock(const Block& block, BlockSubmitResult& resultO
 
     return !resp.isError();
 }
+
+bool MinerConnection::loginToWallet(const std::string username, const std::string password) 
+{
+    LoginRequest req(username, password);
+    LoginResponse resp;
+    if (!sendAndWait(req, resp)) {
+        std::cerr << "Failed to submit block" << std::endl;
+        return false;
+    }
+
+    _miner->setWallet(resp.getWallet());
+
+    return !resp.isError();
+}
+
+
 
 bool MinerConnection::mineNextBlock() {
 

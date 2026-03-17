@@ -3,13 +3,13 @@
 #include <chrono>
 #include <iostream>
 
-Miner::Miner(const std::string& address) : _minerAddress(address) 
+Miner::Miner() 
 {}
 
 Transaction Miner::createCoinbaseTx()
 {
     double reward = calculateBlockReward(); 
-    Transaction coinbaseTx("", this->_minerAddress, reward, time(nullptr), "");
+    Transaction coinbaseTx("", this->_minerWallet.getPublicKey(), reward, time(nullptr), "");
     coinbaseTx.setSignature("SIG");
     coinbaseTx.computeId();
     return coinbaseTx;
@@ -69,13 +69,10 @@ void Miner::constructBlock()
     Transaction coinbaseTx = createCoinbaseTx();
     std::vector<Transaction> blockTransactions;
     blockTransactions.push_back(coinbaseTx);
-    blockTransactions.insert(blockTransactions.end(), _currentData.transactions.begin(), _currentData.transactions.end());
-    for (const auto& tx : blockTransactions)
+    // Add mempool transactions (already validated by the node)
+    for (const auto& tx : _currentData.transactions)
     {
-        if (tx.verifySignature()) //extra verifiction although mempool txs should be verified
-        {
-            blockTransactions.push_back(tx);
-        }
+        blockTransactions.push_back(tx);
     }
 
     this->_blockInConstruction = Block(_currentData.previousBlockHash, "",buildMerkleTree(blockTransactions), time(nullptr), blockTransactions, 0, _currentData.difficulty);

@@ -33,14 +33,14 @@ void Chainstate::updateUTXO(const Block& block)
         const double amount = tx.getAmount();
         const std::string txid = tx.getId();
 
-        double remaining = amount;
+        double consumed = 0.0;
 
-        //searching for a match between the new tx owner and the utxos, and then updates accrodingly
-        for (auto it = _utxos.begin(); it != _utxos.end() && remaining > 0; )
+        //searching for a match between the new tx owner and the utxos, and then updates accordingly
+        for (auto it = _utxos.begin(); it != _utxos.end() && consumed < amount; )
         {
             if (it->second.owner == sender)
             {
-                remaining -= it->second.amount;
+                consumed += it->second.amount;
                 it = _utxos.erase(it);
             }
             else
@@ -58,5 +58,19 @@ void Chainstate::updateUTXO(const Block& block)
 
         std::string key = txid + ":0";
         _utxos[key] = newUtxo;
+
+        // Create change UTXO back to sender if consumed > amount
+        double change = consumed - amount;
+        if (change > 0.0001 && !sender.empty())
+        {
+            UTXOEntry changeUtxo;
+            changeUtxo.txid = txid;
+            changeUtxo.index = 1;
+            changeUtxo.owner = sender;
+            changeUtxo.amount = change;
+
+            std::string changeKey = txid + ":1";
+            _utxos[changeKey] = changeUtxo;
+        }
     }
 }

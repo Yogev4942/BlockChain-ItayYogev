@@ -3,21 +3,19 @@
 #include "../Project/HelloResponse.h"
 #include "../Project/GetBalanceRequest.h"
 #include "../Project/GetBalanceResponse.h"
+#include "../Project/LoginRequest.h"
+#include "../Project/LoginResponse.h"
+#include "../Project/RegisterRequest.h"
+#include "../Project/RegisterResponse.h"
 #include <iostream>
 
-UserConnection::UserConnection(const std::string& userAddress, const std::string& nodeAddress, int port)
-    : _client(std::make_unique<TcpClient>(nodeAddress, port)), _userId(userAddress) {}
+UserConnection::UserConnection(const std::string& nodeAddress, int port)
+    : _client(std::make_unique<TcpClient>(nodeAddress, port)) {}
 
 UserConnection::~UserConnection() { disconnect(); }
 
 bool UserConnection::connect() {
-    if (!_client->connect()) return false;
-
-    HelloRequest req(_userId);
-    HelloResponse resp;
-
-    // שימוש ב-sendAndWait כמו ב-Miner
-    return sendAndWait(req, resp) && resp.success;
+    return _client->connect();
 }
 
 bool UserConnection::sendTransaction(const Transaction& tx) {
@@ -39,11 +37,11 @@ bool UserConnection::sendTransaction(const Transaction& tx) {
     return false;
 }
 
-bool UserConnection::getBalance()
+bool UserConnection::getBalance(const std::string& address)
 {
     if (!isConnected()) return false;
 
-    GetBalanceRequest req;
+    GetBalanceRequest req(address);
     GetBalanceResponse resp;
 
     if (sendAndWait(req, resp)) {
@@ -58,6 +56,50 @@ bool UserConnection::getBalance()
 
     return false;
 }
+
+bool UserConnection::sendLoginRequest(std::string username, std::string pass, Wallet& wallet)
+{
+    if (!isConnected()) return false;
+
+    LoginRequest req(username, pass);
+    LoginResponse resp;
+
+    if (sendAndWait(req, resp)) {
+        if (resp.success) {
+            std::cout << "successed";
+            wallet = resp.getWallet();
+            return true;
+        }
+        else {
+            std::cout << "[-] Rejected: " << resp.error << std::endl;
+        }
+    }
+    return false;
+}
+
+
+bool UserConnection::sendRegisterRequest(std::string username, std::string pass)
+{
+    if (!isConnected()) return false;
+
+    RegisterRequest req(username, pass);
+    RegisterResponse resp;
+
+    if (sendAndWait(req, resp)) {
+        if (resp.success) {
+            std::cout << "successed";
+            return true;
+        }
+        else {
+            std::cout << "[-] Rejected: " << resp.error << std::endl;
+        }
+    }
+    return false;
+}
+
+
+
+
 
 // מימוש ה-Template מהחוצב
 template<typename TRequest, typename TResponse>

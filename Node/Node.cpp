@@ -38,6 +38,7 @@ bool Node::handleNewBlock(const Block& b)
     {
         std::cout << "[Node Logic] Received new block. Hash: " << b.getHash() << std::endl;
         _blockchain->addBlock(b);
+        _chainstate->updateUTXO(b);
 
         // Remove every tx included in this block from the mempool
         const std::vector<Transaction>& txs = b.getTransactions();
@@ -77,7 +78,7 @@ MineData Node::getMiningWorkData() {
     std::lock_guard<std::mutex> mempoolLock(_mempoolMutex);
 
     MineData currData;
-    currData.blockHeight = _blockchain->getHeight();
+    currData.blockHeight = _blockchain->getHeight() + 1;
     currData.difficulty = _blockchain->getDifficulty();
     currData.previousBlockHash = _blockchain->getLatestBlock().getHash();
     currData.transactions = _mempool->getAllTransactions();
@@ -96,7 +97,7 @@ bool Node::loginIntoWallet(std::string username, std::string password,Wallet& wa
     std::lock_guard<std::mutex> walletmanagermutex(_walletmanagerMutex);
     return this->_walletmanager->loadWalletByName(username, password, wallet);
 }
-int Node::getUserBalance(std::string address) {
+double Node::getUserBalance(std::string address) {
     std::lock_guard<std::mutex> chainstatemutex(_chainstateMutex);
     return this->_chainstate->calculateBalance(address);
 }

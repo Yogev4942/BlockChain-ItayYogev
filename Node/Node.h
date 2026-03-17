@@ -40,7 +40,7 @@ public:
     bool handleNewTransaction(const Transaction& tx);
     bool createWallet(std::string username, std::string password);
     bool loginIntoWallet(std::string username, std::string password, Wallet& wallet);
-    int getUserBalance(std::string address);
+    double getUserBalance(std::string address);
     //handling miner
     bool handleNewBlock(const Block& b);
     MineData getMiningWorkData();

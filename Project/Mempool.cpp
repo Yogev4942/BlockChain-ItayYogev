@@ -4,8 +4,7 @@
 bool Mempool::addTransaction(const fulltx& fulltx)
 {
 	std::size_t old_size = this->m_transactions.size();
-	std::string idtx = std::to_string(old_size);
-
+	std::string idtx = fulltx.tx.getId();
 	this->m_transactions.emplace(idtx, fulltx);
 
 	return this->m_transactions.size() > old_size;

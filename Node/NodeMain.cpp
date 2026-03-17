@@ -12,8 +12,8 @@ int main(int argc, char* argv[])
     // Genesis node:        Node.exe 8333 8334
     // Second node same PC: Node.exe 8335 8336 127.0.0.1 8333
 
-    uint16_t p2pPort = 8080; //8333->8334..
-    uint16_t clientPort = 8334; //8080->8081
+    uint16_t p2pPort = 8080; 
+    uint16_t clientPort = 8334; 
     std::string seedIp = "";
     uint16_t seedPort = 0;
 
@@ -71,7 +71,6 @@ int main(int argc, char* argv[])
         if (seedPeers.empty())
         {
             std::cout << "[Init] No seed peers, starting as genesis node..." << std::endl;
-            blockchain->createGenesisBlock();
             std::cout << "[Init] Genesis block created." << std::endl;
         }
         else
@@ -87,7 +86,6 @@ int main(int argc, char* argv[])
             if (peerManager.connectedPeerCount() == 0)
             {
                 std::cout << "[Init] No peers responded, starting as genesis node..." << std::endl;
-                blockchain->createGenesisBlock();
             }
             else
             {
@@ -121,7 +119,7 @@ int main(int argc, char* argv[])
             std::this_thread::sleep_for(std::chrono::seconds(10));
             std::cout << "[Status]"
                 << " Height: " << blockchain->getHeight()
-                << " | Miners: " << clientsServer.getClientCount()
+                << " | Clients: " << clientsServer.getClientCount()
                 << " | Peers: " << peerManager.connectedPeerCount()
                 << " | Mempool: " << mempool->getAllTransactions().size() << " txs"
                 << std::endl;

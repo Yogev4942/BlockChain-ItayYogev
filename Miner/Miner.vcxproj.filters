@@ -1,7 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="..\Project\Block.cpp" />
     <ClCompile Include="Miner.cpp" />
     <ClCompile Include="TcpClient.cpp" />
     <ClCompile Include="MinerConnection.cpp" />
@@ -13,6 +12,21 @@
       <Filter>FromProject</Filter>
     </ClCompile>
     <ClCompile Include="..\Project\Transaction.cpp">
+      <Filter>FromProject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\Wallet.cpp">
+      <Filter>FromProject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\Block.cpp">
+      <Filter>FromProject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\Storage.cpp">
+      <Filter>FromProject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\AESUtils.cpp">
+      <Filter>FromProject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Project\sqlite3.c">
       <Filter>FromProject</Filter>
     </ClCompile>
   </ItemGroup>

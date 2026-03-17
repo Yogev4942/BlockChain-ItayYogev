@@ -7,6 +7,7 @@ private:
     std::string _address;
 public:
     GetBalanceRequest() : IRequest(MessageType::Get_Balance_Request) {}
+    GetBalanceRequest(const std::string& address) : IRequest(MessageType::Get_Balance_Request), _address(address) {}
 
     nlohmann::json toJson() const override {
         return {
