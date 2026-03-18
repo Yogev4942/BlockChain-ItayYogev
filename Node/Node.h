@@ -38,7 +38,8 @@ public:
 
     //handling client
     bool handleNewTransaction(const Transaction& tx);
-    bool createWallet(std::string username, std::string password);
+    bool createWallet(std::string username, std::string password, std::string& outPubkey, std::string& outEncPriv, std::string& outSalt, std::string& outIv);
+    bool saveExternalWallet(const std::string& name, const std::string& pubkey, const std::string& enc_priv, const std::string& salt, const std::string& iv);
     bool loginIntoWallet(std::string username, std::string password, Wallet& wallet);
     double getUserBalance(std::string address);
     //handling miner

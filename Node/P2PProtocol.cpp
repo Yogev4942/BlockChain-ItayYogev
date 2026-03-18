@@ -149,3 +149,30 @@ P2PGetBlocksRequest P2PGetBlocksRequest::deserialize(const std::vector<uint8_t>&
     r.maxCount = readU32(data.data() + 4);
     return r;
 }
+
+// --------------------------------------------------------
+//  P2PNewWallet
+//  [ 2+N: name ][ 2+N: pubkey ][ 2+N: enc_priv ][ 2+N: salt ][ 2+N: iv ]
+// --------------------------------------------------------
+std::vector<uint8_t> P2PNewWallet::serialize() const
+{
+    std::vector<uint8_t> buf;
+    writeString(buf, name);
+    writeString(buf, pubkey_base64);
+    writeString(buf, enc_priv_b64);
+    writeString(buf, salt_b64);
+    writeString(buf, iv_b64);
+    return buf;
+}
+
+P2PNewWallet P2PNewWallet::deserialize(const std::vector<uint8_t>& data)
+{
+    P2PNewWallet w;
+    size_t offset = 0;
+    w.name = readString(data.data(), offset, data.size());
+    w.pubkey_base64 = readString(data.data(), offset, data.size());
+    w.enc_priv_b64 = readString(data.data(), offset, data.size());
+    w.salt_b64 = readString(data.data(), offset, data.size());
+    w.iv_b64 = readString(data.data(), offset, data.size());
+    return w;
+}

@@ -265,13 +265,17 @@ void ClientHandler::handleRegisterRequest(const RegisterRequest& req)
 
     try
     {
-        resp.success = this->_node->createWallet(req.getUsername(), req.getPassword());
+        std::string pubkey, enc_priv, salt, iv;
+        resp.success = this->_node->createWallet(req.getUsername(), req.getPassword(), pubkey, enc_priv, salt, iv);
         if (!resp.success)
         {
             resp.error = "Error Registering New Wallet";
         }
         else {
-            std::cout << "[ClientHandler] User Registered successfuly";
+            std::cout << "[ClientHandler] User Registered successfully\n";
+            if (_peerManager) {
+                _peerManager->broadcastNewWallet(req.getUsername(), pubkey, enc_priv, salt, iv);
+            }
         }
     }
     catch (const std::exception& e)

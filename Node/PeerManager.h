@@ -39,6 +39,7 @@ public:
     void broadcastNewTransaction(const Transaction& tx,
         std::shared_ptr<PeerConnection> except = nullptr);
     void broadcastMempool(std::shared_ptr<PeerConnection> except = nullptr);
+    void broadcastNewWallet(const std::string& name, const std::string& pubkey, const std::string& enc_priv, const std::string& salt, const std::string& iv, std::shared_ptr<PeerConnection> except = nullptr);
 
     // ---- Status ---------------------------------------------
     uint32_t                 connectedPeerCount() const;
@@ -55,7 +56,7 @@ private:
     // ---- Central message router -----------------------------
     void onMessage(std::shared_ptr<PeerConnection> peer, P2PMessage msg);
 
-    // ---- Per-type handlers — these mirror ClientHandler's
+    // ---- Per-type handlers â€” these mirror ClientHandler's
     void handleHandshake(std::shared_ptr<PeerConnection>, const P2PMessage&);
     void handleHandshakeAck(std::shared_ptr<PeerConnection>, const P2PMessage&);
     void handleGetPeers(std::shared_ptr<PeerConnection>, const P2PMessage&);
@@ -69,6 +70,7 @@ private:
     void handlePing(std::shared_ptr<PeerConnection>, const P2PMessage&);
     void handlePong(std::shared_ptr<PeerConnection>, const P2PMessage&);
     void handleReject(std::shared_ptr<PeerConnection>, const P2PMessage&);
+    void handleNewWallet(std::shared_ptr<PeerConnection> peer, const P2PMessage& msg);
 
     // ---- Disconnect path ------------------------------------
     void onPeerDisconnected(std::shared_ptr<PeerConnection> peer);

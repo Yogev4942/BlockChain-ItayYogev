@@ -108,7 +108,7 @@ bool PeerManager::connectToPeer(const std::string& ip, uint16_t port)
     if (ec)
     {
         std::cerr << "[PeerManager] resolve error for " << ip << ":" << port
-            << " — " << ec.message() << "\n";
+            << " â€” " << ec.message() << "\n";
         return false;
     }
 
@@ -120,7 +120,7 @@ bool PeerManager::connectToPeer(const std::string& ip, uint16_t port)
             if (ec)
             {
                 std::cerr << "[PeerManager] connect failed to "
-                    << ip << ":" << port << " — " << ec.message() << "\n";
+                    << ip << ":" << port << " â€” " << ec.message() << "\n";
                 return;
             }
 
@@ -187,7 +187,7 @@ void PeerManager::onMessage(std::shared_ptr<PeerConnection> peer,
         msg.type != P2PMessageType::HANDSHAKE_ACK)
     {
         std::cerr << "[PeerManager] peer " << peer->id()
-            << " sent data before handshake — dropping\n";
+            << " sent data before handshake â€” dropping\n";
         return;
     }
 
@@ -206,6 +206,7 @@ void PeerManager::onMessage(std::shared_ptr<PeerConnection> peer,
     case P2PMessageType::PING:          handlePing(peer, msg); break;
     case P2PMessageType::PONG:          handlePong(peer, msg); break;
     case P2PMessageType::REJECT:        handleReject(peer, msg); break;
+    case P2PMessageType::NEW_WALLET:    handleNewWallet(peer, msg); break;
     default:
         std::cerr << "[PeerManager] unknown message type from peer "
             << peer->id() << "\n";
@@ -358,10 +359,10 @@ void PeerManager::handleNewBlock(std::shared_ptr<PeerConnection> peer,
     {
         Block block = Block::deserialize(msg.payload);
 
-        // Push to Node — same as ClientHandler calling _node->handleNewBlock().
+        // Push to Node â€” same as ClientHandler calling _node->handleNewBlock().
         if (_node->handleNewBlock(block))
         {
-            // Valid new block — gossip to all other peers.
+            // Valid new block â€” gossip to all other peers.
             broadcastNewBlock(block, peer);
         }
     }
@@ -385,10 +386,10 @@ void PeerManager::handleNewTx(std::shared_ptr<PeerConnection> peer,
     {
         Transaction tx = Transaction::deserialize(msg.payload);
 
-        // Push to Node — same pattern as handleSubmitTransactionRequest.
+        // Push to Node â€” same pattern as handleSubmitTransactionRequest.
         if (_node->handleNewTransaction(tx))
         {
-            // Valid new tx — gossip to all other peers.
+            // Valid new tx â€” gossip to all other peers.
             broadcastNewTransaction(tx, peer);
         }
     }
@@ -589,6 +590,32 @@ void PeerManager::handleReject(std::shared_ptr<PeerConnection> peer,
         << ": " << reason << "\n";
 }
 
+void PeerManager::handleNewWallet(std::shared_ptr<PeerConnection> peer,
+    const P2PMessage& msg)
+{
+    try
+    {
+        P2PNewWallet p2pWallet = P2PNewWallet::deserialize(msg.payload);
+
+        bool isNew = _node->saveExternalWallet(p2pWallet.name, p2pWallet.pubkey_base64, p2pWallet.enc_priv_b64, p2pWallet.salt_b64, p2pWallet.iv_b64);
+        if (isNew)
+        {
+            // Valid new wallet that we didn't have before â€” gossip to all other peers.
+            broadcastNewWallet(p2pWallet.name, p2pWallet.pubkey_base64, p2pWallet.enc_priv_b64, p2pWallet.salt_b64, p2pWallet.iv_b64, peer);
+        }
+    }
+    catch (const std::exception& e)
+    {
+        std::cerr << "[PeerManager] bad NEW_WALLET from peer "
+            << peer->id() << ": " << e.what() << "\n";
+
+        P2PMessage reject;
+        reject.type = P2PMessageType::REJECT;
+        reject.payload = std::vector<uint8_t>(e.what(), e.what() + strlen(e.what()));
+        peer->send(reject);
+    }
+}
+
 // ---- Broadcast ----------------------------------------------
 void PeerManager::broadcastNewBlock(const Block& b,
     std::shared_ptr<PeerConnection> except)
@@ -655,6 +682,28 @@ void PeerManager::broadcastMempool(std::shared_ptr<PeerConnection> except)
     {
         std::shared_ptr<PeerConnection> peer = it->second;
         if (!peer->info().handshakeDone)          continue;
+        if (except && peer->id() == except->id()) continue;
+        peer->send(msg);
+    }
+}
+
+void PeerManager::broadcastNewWallet(const std::string& name, const std::string& pubkey, const std::string& enc_priv, const std::string& salt, const std::string& iv, std::shared_ptr<PeerConnection> except)
+{
+    P2PNewWallet p2pWallet;
+    p2pWallet.name = name;
+    p2pWallet.pubkey_base64 = pubkey;
+    p2pWallet.enc_priv_b64 = enc_priv;
+    p2pWallet.salt_b64 = salt;
+    p2pWallet.iv_b64 = iv;
+
+    P2PMessage msg;
+    msg.type = P2PMessageType::NEW_WALLET;
+    msg.payload = p2pWallet.serialize();
+
+    std::lock_guard<std::mutex> lock(_peersMutex);
+    for (auto& [id, peer] : _peers)
+    {
+        if (!peer->info().handshakeDone) continue;
         if (except && peer->id() == except->id()) continue;
         peer->send(msg);
     }

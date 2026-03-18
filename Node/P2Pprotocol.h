@@ -29,6 +29,8 @@ enum class P2PMessageType : uint32_t
     PONG = 0x0C,   // keepalive reply (no payload)
 
     REJECT = 0x0D,   // payload: UTF-8 reason string
+    
+    NEW_WALLET = 0x0E, // gossip: serialized P2PNewWallet
 
     UNKNOWN = 0xFF
 };
@@ -113,6 +115,18 @@ struct P2PGetBlocksRequest
 
     std::vector<uint8_t> serialize()                                    const;
     static P2PGetBlocksRequest deserialize(const std::vector<uint8_t>&);
+};
+
+struct P2PNewWallet
+{
+    std::string name;
+    std::string pubkey_base64;
+    std::string enc_priv_b64;
+    std::string salt_b64;
+    std::string iv_b64;
+
+    std::vector<uint8_t> serialize()                                    const;
+    static P2PNewWallet deserialize(const std::vector<uint8_t>&);
 };
 
 // --------------------------------------------------------

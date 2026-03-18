@@ -86,10 +86,16 @@ MineData Node::getMiningWorkData() {
     return currData; 
 }
 
-bool Node::createWallet(std::string username, std::string password) 
+bool Node::createWallet(std::string username, std::string password, std::string& outPubkey, std::string& outEncPriv, std::string& outSalt, std::string& outIv) 
 {
     std::lock_guard<std::mutex> walletmanagermutex(_walletmanagerMutex);
-    return this->_walletmanager->createAndSave(username, password);
+    return this->_walletmanager->createAndSave(username, password, outPubkey, outEncPriv, outSalt, outIv);
+}
+
+bool Node::saveExternalWallet(const std::string& name, const std::string& pubkey, const std::string& enc_priv, const std::string& salt, const std::string& iv)
+{
+    std::lock_guard<std::mutex> walletmanagermutex(_walletmanagerMutex);
+    return this->_walletmanager->saveExternalWallet(name, pubkey, enc_priv, salt, iv);
 }
 
 bool Node::loginIntoWallet(std::string username, std::string password,Wallet& wallet)
