@@ -37,6 +37,7 @@ void printMainMenu(const std::string& walletName, const std::string& pubKey) {
 }
 
 int main() {
+    clearScreen();
     Wallet currentWallet;
     std::string currentWalletName = "";
     std::unique_ptr<UserConnection> conn = nullptr;
@@ -44,15 +45,17 @@ int main() {
     conn = std::make_unique<UserConnection>("127.0.0.1", 8334);
     if (conn->connect())
     {
-        std::cout << "Connected to Node:  127.0.0.1:8334";
+        std::cout << "Connected to Node:  127.0.0.1:8334" << std::endl;
     }
     else
     {
-        std::cout << "Connection failed";
-        system("exit");
+        std::cout << "Connection failed" << std::endl;
+        system("pause");
+        return 1;
     }
 
-    while (state != AppState::EXIT) { 
+    while (state != AppState::EXIT) {
+        clearScreen();
         if (state == AppState::LOGIN_SCREEN) {
             printMenuLogin();
             int choice; std::cin >> choice;
@@ -63,13 +66,13 @@ int main() {
 
                 if (conn->sendLoginRequest(n, p, currentWallet))
                 {
+                    currentWalletName = n;
                     state = AppState::MAIN_SCREEN;
                 }
                 else {
                     std::cout << "something went wrong!\n";
                     system("pause");
                 }
-                
             }
             else if (choice == 2) {
                 std::string n, p;
@@ -78,6 +81,8 @@ int main() {
 
                 if (conn->sendRegisterRequest(n, p))
                 {
+                    std::cout << "Wallet created successfully!" << std::endl;
+                    system("pause");
                 }
                 else {
                     std::cout << "something went wrong!\n";
@@ -91,15 +96,15 @@ int main() {
             int choice; std::cin >> choice;
             switch (choice) {
 
-            //get Balance
             case 1: {
+                clearScreen();
                 if (conn->getBalance(currentWallet.getPublicKey())) std::cout << "Balance retrieved!";
                 else std::cout << "failed!";
                 system("pause"); break;
             }
 
-             // Send Transaction
             case 2: {
+                clearScreen();
                 std::string to; double amt;
                 std::cout << "To: "; std::cin >> to;
                 std::cout << "Amount: "; std::cin >> amt;
@@ -110,10 +115,19 @@ int main() {
                 else std::cout << "Send failed!";
                 system("pause"); break;
             }
-            case 3: conn.reset(); state = AppState::LOGIN_SCREEN; break;
+            case 3: {
+                currentWallet = Wallet();
+                currentWalletName = "";
+                conn.reset();
+                conn = std::make_unique<UserConnection>("127.0.0.1", 8334);
+                conn->connect();
+                state = AppState::LOGIN_SCREEN;
+                break;
+            }
             case 4: state = AppState::EXIT; break;
             }
         }
     }
+    clearScreen();
     return 0;
 }
